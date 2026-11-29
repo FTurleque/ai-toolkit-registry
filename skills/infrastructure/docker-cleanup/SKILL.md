@@ -87,8 +87,8 @@ Le script applique ces règles dans l'ordre ; la première qui s'applique l'empo
 | 1 | contenu illisible | MOYEN (anonyme) / ÉLEVÉ (nommé) | on ne supprime pas ce qu'on n'a pas pu regarder |
 | 2 | volume vide | FAIBLE | rien à perdre |
 | 3 | marqueur de base trouvé (`PG_VERSION`, `ibdata1`, `WiredTiger`, `dump.rdb`, `raft_state.json`, `.minio.sys`, `*.sqlite`, `*.db`) | ÉLEVÉ | données probablement uniques |
-| 4 | nom contenant `prod`, `backup`, `bak`, `secret`, `cert`, `key` | ÉLEVÉ | le nom annonce de la valeur |
-| 5 | nom de base (`postgres`, `pg`, `mysql`, `mongo`, `redis`, `qdrant`, `db`…) sans marqueur | ÉLEVÉ | disposition inconnue, prudence |
+| 4 | volume nommé dont le nom contient `prod`, `backup`, `bak`, `secret`, `cert`, `key` | ÉLEVÉ | le nom annonce de la valeur |
+| 5 | volume nommé au nom de base (`postgres`, `pg`, `mysql`, `mongo`, `redis`, `qdrant`, `db`…) sans marqueur | ÉLEVÉ | disposition inconnue, prudence |
 | 6 | anonyme créé il y a moins de 24 h | MOYEN | peut appartenir à un conteneur sur le point d'être recréé |
 | 7 | anonyme, sans marqueur | FAIBLE | créé par un `VOLUME` d'image, typiquement du cache |
 | 8 | nom comportant le segment `cache`, `tmp` ou `temp` | FAIBLE | régénérable |

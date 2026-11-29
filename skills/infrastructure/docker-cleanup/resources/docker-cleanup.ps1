@@ -172,9 +172,11 @@ function Select-RiskRule($Name, $Anonymous, $AgeHours, $Probe, $Db) {
     $rules = @(
         @{ When = { $Probe.Entries -eq 0 }; Risk = 'FAIBLE'; Reason = 'vide' }
         @{ When = { $Db.Count -gt 0 }; Risk = 'ELEVE'; Reason = 'base de donnees detectee : ' + ($Db -join ', ') }
-        @{ When = { $Name -match '(?i)(prod|backup|bak|secret|cert|key)' }
+        # Regles de nom reservees aux volumes nommes : un nom anonyme (64 caracteres hexadecimaux)
+        # contient souvent 'db' par hasard.
+        @{ When = { -not $Anonymous -and $Name -match '(?i)(prod|backup|bak|secret|cert|key)' }
             Risk = 'ELEVE'; Reason = 'nom evoquant des donnees sensibles ou de production' }
-        @{ When = { $Name -match '(?i)(postgres|pg|mysql|maria|mongo|redis|qdrant|elastic|db|database)' }
+        @{ When = { -not $Anonymous -and $Name -match '(?i)(postgres|pg|mysql|maria|mongo|redis|qdrant|elastic|db|database)' }
             Risk = 'ELEVE'; Reason = 'nom de base de donnees, sans marqueur reconnu' }
         @{ When = { $Anonymous -and $AgeHours -lt 24 }; Risk = 'MOYEN'; Reason = 'anonyme mais cree il y a moins de 24 h' }
         @{ When = { $Anonymous }; Risk = 'FAIBLE'; Reason = 'anonyme, sans marqueur de base de donnees' }
