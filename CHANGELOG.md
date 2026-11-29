@@ -9,6 +9,13 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Ajouté — skill `pr-autopilot` 0.1.0 (`experimental`)
+
+- Mène une implémentation terminée jusqu'à la branche par défaut : pull request décrite, correction de la CI et des remontées de revue (défaut du code corrigé à la source, panne passagère relancée, trois tentatives au plus sur un même échec), fusion automatique quand les contrôles obligatoires passent, ménage de la branche distante, du worktree et de la branche locale.
+- Méthode de fusion reprise du dépôt ; PR dépendantes fusionnées une à la fois, les suivantes en brouillon.
+- Vérifie que la branche par défaut exige la CI avant d'activer la fusion automatique de GitHub, qui fusionne sinon immédiatement ; activer un réglage du dépôt demande l'accord de l'utilisateur.
+- Enchaînement exercé sur un dépôt réel avant d'être écrit ; le skill n'a pas encore livré une PR de bout en bout.
+
 ### Corrigé — `code-supervisor` 1.4.1 : échantillon de référence de la duplication déterministe
 
 - La recherche de doublons dans le reste du dépôt parcourt les dossiers et les fichiers dans l'ordre alphabétique. `os.walk` les rend dans l'ordre du système de fichiers (alphabétique sous NTFS, arbitraire sous ext4) : sous la limite `duplication_corpus_files`, l'échantillon retenu, donc les doublons signalés, variait d'une machine à l'autre, et la suite `rules` échouait par intermittence en CI Linux.

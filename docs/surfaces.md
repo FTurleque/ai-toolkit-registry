@@ -75,6 +75,7 @@ artefact déclare cette surface quand il ne suppose rien de l'environnement d'ex
 | `arc42-architecture` | skill | ✅ | ⬜ | ❌ | ❌ |
 | `setup-app-documentation` | skill | ✅ | ⬜ | ❌ | ❌ |
 | `docker-cleanup` | skill | ✅ | ⬜ | ❌ | ❌ |
+| `pr-autopilot` | skill | ✅ | ⬜ | ❌ | ❌ |
 | `code-supervisor` | plugin | ✅ | ❌ | ❌ | ❌ |
 | `rtk` | hook | ✅ | ❌ | ❌ | ❌ |
 | `user-global-rules` | instructions | ✅ | ⬜ | ❌ | ❌ |
