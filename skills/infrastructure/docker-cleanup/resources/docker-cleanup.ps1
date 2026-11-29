@@ -51,7 +51,9 @@ $DbMarkers = @{
 
 function Write-Log([string]$Message) {
     $line = '{0:HH:mm:ss} {1}' -f (Get-Date), $Message
-    Write-Host $line
+    # Flux d'information et non pipeline : Write-Log est appele dans des fonctions qui renvoient
+    # une valeur (Wait-Until), qu'une sortie Write-Output polluerait.
+    Write-Information $line -InformationAction Continue
     Add-Content -Path $LogPath -Value $line -Encoding UTF8
 }
 
@@ -153,38 +155,89 @@ function Get-VolumeRisk($Vol, $Probe, $NowUtc) {
         return @{ Risk = $risk; Reason = $reason; Anonymous = $anonymous; Bytes = $null; Markers = @() }
     }
 
-    $db = @($p.Markers | ForEach-Object {
+    $db = Get-DbKinds $p.Markers
+    $rule = Select-RiskRule $name $anonymous $ageHours $p $db
+    return @{ Risk = $rule.Risk; Reason = $rule.Reason; Anonymous = $anonymous; Bytes = $p.Bytes; Markers = $db }
+}
+
+function Get-DbKinds($Markers) {
+    return @($Markers | ForEach-Object {
             if ($DbMarkers.ContainsKey($_)) { $DbMarkers[$_] }
             elseif ($_ -match '\.(sqlite3?|db)$') { 'sqlite' }
         } | Sort-Object -Unique)
-    $models = $p.Markers -contains 'manifests'
+}
 
-    $risk = 'MOYEN'; $reason = 'volume nomme : donnees applicatives possibles'
-    if ($p.Entries -eq 0) {
-        $risk = 'FAIBLE'; $reason = 'vide'
+function Select-RiskRule($Name, $Anonymous, $AgeHours, $Probe, $Db) {
+    # Grille de SKILL.md, dans l'ordre : la premiere regle vraie l'emporte.
+    $rules = @(
+        @{ When = { $Probe.Entries -eq 0 }; Risk = 'FAIBLE'; Reason = 'vide' }
+        @{ When = { $Db.Count -gt 0 }; Risk = 'ELEVE'; Reason = 'base de donnees detectee : ' + ($Db -join ', ') }
+        @{ When = { $Name -match '(?i)(prod|backup|bak|secret|cert|key)' }
+            Risk = 'ELEVE'; Reason = 'nom evoquant des donnees sensibles ou de production' }
+        @{ When = { $Name -match '(?i)(postgres|pg|mysql|maria|mongo|redis|qdrant|elastic|db|database)' }
+            Risk = 'ELEVE'; Reason = 'nom de base de donnees, sans marqueur reconnu' }
+        @{ When = { $Anonymous -and $AgeHours -lt 24 }; Risk = 'MOYEN'; Reason = 'anonyme mais cree il y a moins de 24 h' }
+        @{ When = { $Anonymous }; Risk = 'FAIBLE'; Reason = 'anonyme, sans marqueur de base de donnees' }
+        @{ When = { $Name -match '(?i)(^|[-_])(cache|tmp|temp)([-_]|$)' }; Risk = 'FAIBLE'; Reason = 'cache regenerable' }
+        @{ When = { $Probe.Markers -contains 'manifests' }; Risk = 'MOYEN'; Reason = 'modeles re-telechargeables mais volumineux' }
+    )
+    foreach ($r in $rules) {
+        if (& $r.When) { return $r }
     }
-    elseif ($db.Count -gt 0) {
-        $risk = 'ELEVE'; $reason = 'base de donnees detectee : ' + ($db -join ', ')
+    return @{ Risk = 'MOYEN'; Reason = 'volume nomme : donnees applicatives possibles' }
+}
+
+function Get-DockerUsage {
+    $df = @(docker system df --format '{{json .}}' | ForEach-Object { $_ | ConvertFrom-Json })
+    foreach ($row in $df) {
+        [pscustomobject]@{ Type = $row.Type; Size = $row.Size; Reclaimable = $row.Reclaimable; Bytes = (ConvertTo-Bytes $row.Size) }
     }
-    elseif ($name -match '(?i)(prod|backup|bak|secret|cert|key)') {
-        $risk = 'ELEVE'; $reason = 'nom evoquant des donnees sensibles ou de production'
+}
+
+function Get-VolumeProject($Vol) {
+    if ($Vol.Labels -and $Vol.Labels.PSObject.Properties.Name -contains 'com.docker.compose.project') {
+        return $Vol.Labels.'com.docker.compose.project'
     }
-    elseif ($name -match '(?i)(postgres|pg|mysql|maria|mongo|redis|qdrant|elastic|db|database)') {
-        $risk = 'ELEVE'; $reason = 'nom de base de donnees, sans marqueur reconnu'
+    return $null
+}
+
+function Get-DanglingVolumes($Probe) {
+    $names = @(docker volume ls -q -f dangling=true)
+    if ($names.Count -eq 0) { return @() }
+    $now = (Get-Date).ToUniversalTime()
+    # '{{.Labels}}' plutot qu'un gabarit avec guillemets : PowerShell 5.1 retire les guillemets
+    # internes des arguments passes a une commande native.
+    $activeProjects = @(docker ps -a --format '{{.Labels}}' | ForEach-Object {
+            if ($_ -match '(?:^|,)com\.docker\.compose\.project=([^,]+)') { $Matches[1] }
+        } | Sort-Object -Unique)
+
+    # Sans @() : sous PowerShell 5.1, ConvertFrom-Json emet le tableau JSON comme un seul objet,
+    # et @() en ferait un tableau a un element.
+    $inspected = (docker volume inspect $names) -join "`n" | ConvertFrom-Json
+    $vols = foreach ($v in $inspected) {
+        $r = Get-VolumeRisk $v $Probe $now
+        $project = Get-VolumeProject $v
+        [pscustomobject]@{
+            Name          = $v.Name
+            Risk          = $r.Risk
+            Reason        = $r.Reason
+            Size          = if ($null -ne $r.Bytes) { Format-Size $r.Bytes } else { '?' }
+            Bytes         = $r.Bytes
+            CreatedAt     = $v.CreatedAt
+            Anonymous     = $r.Anonymous
+            Project       = $project
+            ProjectActive = [bool]($project -and ($activeProjects -contains $project))
+        }
     }
-    elseif ($anonymous -and $ageHours -lt 24) {
-        $risk = 'MOYEN'; $reason = 'anonyme mais cree il y a moins de 24 h'
+    $order = @{ 'FAIBLE' = 0; 'MOYEN' = 1; 'ELEVE' = 2 }
+    return @($vols | Sort-Object @{ e = { $order[$_.Risk] } }, @{ e = { - [double]$_.Bytes } })
+}
+
+function Get-RiskSummary($Vols) {
+    foreach ($level in 'FAIBLE', 'MOYEN', 'ELEVE') {
+        $set = @($Vols | Where-Object Risk -eq $level)
+        [pscustomobject]@{ Risk = $level; Count = $set.Count; Size = Format-Size (($set | Measure-Object -Property Bytes -Sum).Sum) }
     }
-    elseif ($anonymous) {
-        $risk = 'FAIBLE'; $reason = 'anonyme, sans marqueur de base de donnees'
-    }
-    elseif ($name -match '(?i)(^|[-_])(cache|tmp|temp)([-_]|$)') {
-        $risk = 'FAIBLE'; $reason = 'cache regenerable'
-    }
-    elseif ($models) {
-        $risk = 'MOYEN'; $reason = 'modeles re-telechargeables mais volumineux'
-    }
-    return @{ Risk = $risk; Reason = $reason; Anonymous = $anonymous; Bytes = $p.Bytes; Markers = $db }
 }
 
 function Invoke-Report {
@@ -195,52 +248,11 @@ function Invoke-Report {
         throw 'Docker ne repond pas : demarrer Docker Desktop puis relancer le rapport.'
     }
 
-    $df = @(docker system df --format '{{json .}}' | ForEach-Object { $_ | ConvertFrom-Json })
-    $usage = foreach ($row in $df) {
-        [pscustomobject]@{ Type = $row.Type; Size = $row.Size; Reclaimable = $row.Reclaimable; Bytes = (ConvertTo-Bytes $row.Size) }
-    }
+    $usage = @(Get-DockerUsage)
     $usedBytes = ($usage | Measure-Object -Property Bytes -Sum).Sum
-
-    $names = @(docker volume ls -q -f dangling=true)
     $probe = Get-VolumeProbe
-    $now = (Get-Date).ToUniversalTime()
-    # '{{.Labels}}' plutot qu'un gabarit avec guillemets : PowerShell 5.1 retire les guillemets
-    # internes des arguments passes a une commande native.
-    $activeProjects = @(docker ps -a --format '{{.Labels}}' | ForEach-Object {
-            if ($_ -match '(?:^|,)com\.docker\.compose\.project=([^,]+)') { $Matches[1] }
-        } | Sort-Object -Unique)
-
-    $vols = @()
-    if ($names.Count -gt 0) {
-        # Sans @() : sous PowerShell 5.1, ConvertFrom-Json emet le tableau JSON comme un seul objet,
-        # et @() en ferait un tableau a un element.
-        $inspected = (docker volume inspect $names) -join "`n" | ConvertFrom-Json
-        foreach ($v in $inspected) {
-            $r = Get-VolumeRisk $v $probe $now
-            $project = $null
-            if ($v.Labels -and $v.Labels.PSObject.Properties.Name -contains 'com.docker.compose.project') {
-                $project = $v.Labels.'com.docker.compose.project'
-            }
-            $vols += [pscustomobject]@{
-                Name          = $v.Name
-                Risk          = $r.Risk
-                Reason        = $r.Reason
-                Size          = if ($null -ne $r.Bytes) { Format-Size $r.Bytes } else { '?' }
-                Bytes         = $r.Bytes
-                CreatedAt     = $v.CreatedAt
-                Anonymous     = $r.Anonymous
-                Project       = $project
-                ProjectActive = [bool]($project -and ($activeProjects -contains $project))
-            }
-        }
-    }
-    $order = @{ 'FAIBLE' = 0; 'MOYEN' = 1; 'ELEVE' = 2 }
-    $vols = @($vols | Sort-Object @{ e = { $order[$_.Risk] } }, @{ e = { - [double]$_.Bytes } })
-
-    $summary = foreach ($level in 'FAIBLE', 'MOYEN', 'ELEVE') {
-        $set = @($vols | Where-Object Risk -eq $level)
-        [pscustomobject]@{ Risk = $level; Count = $set.Count; Size = Format-Size (($set | Measure-Object -Property Bytes -Sum).Sum) }
-    }
+    $vols = @(Get-DanglingVolumes $probe)
+    $summary = @(Get-RiskSummary $vols)
 
     $result = [pscustomobject]@{
         Vhdx               = $vhdx
@@ -254,17 +266,19 @@ function Invoke-Report {
     }
 
     if ($Json) { $result | ConvertTo-Json -Depth 5; return }
+    Show-Report $result
+}
 
-    if (-not $result.ContentProbe) {
+function Show-Report($Result) {
+    if (-not $Result.ContentProbe) {
         Write-Warning 'Contenu des volumes illisible : classement conservateur (aucun volume en FAIBLE).'
     }
-
-    Write-Host "VHDX           : $vhdx"
-    Write-Host "Taille VHDX    : $($result.VhdxSize)   occupe par Docker : $($result.DockerUsedSize)"
-    Write-Host "Gain du compactage (estimation) : $($result.CompactableEstimate)"
-    $usage | Format-Table Type, Size, Reclaimable -AutoSize | Out-Host
-    $summary | Format-Table -AutoSize | Out-Host
-    $vols | Format-Table Risk, Size, Name, Reason, Project, ProjectActive -AutoSize | Out-Host
+    Write-Host "VHDX           : $($Result.Vhdx)"
+    Write-Host "Taille VHDX    : $($Result.VhdxSize)   occupe par Docker : $($Result.DockerUsedSize)"
+    Write-Host "Gain du compactage (estimation) : $($Result.CompactableEstimate)"
+    $Result.Usage | Format-Table Type, Size, Reclaimable -AutoSize | Out-Host
+    $Result.Summary | Format-Table -AutoSize | Out-Host
+    $Result.DanglingVolumes | Format-Table Risk, Size, Name, Reason, Project, ProjectActive -AutoSize | Out-Host
 }
 
 # ---------------------------------------------------------------- suppression
