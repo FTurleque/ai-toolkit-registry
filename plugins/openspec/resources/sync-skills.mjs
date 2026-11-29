@@ -7,8 +7,8 @@
 //
 // Usage: node resources/sync-skills.mjs [--check]
 //   --check  exit 1 if skills/ differs from what the installed CLI would write; write nothing.
+// The package is looked up in npm's global folders; OPENSPEC_PACKAGE_DIR names it explicitly.
 
-import { execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -18,12 +18,28 @@ const pluginRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '.
 const skillsDir = path.join(pluginRoot, 'skills');
 const checkOnly = process.argv.includes('--check');
 
+// Global node_modules folders where npm installs packages, found without running any program.
+function globalModuleRoots() {
+  const nodePrefix = path.dirname(path.dirname(process.execPath));
+  const roots = [
+    process.env.npm_config_prefix && path.join(process.env.npm_config_prefix, 'node_modules'),
+    process.env.npm_config_prefix && path.join(process.env.npm_config_prefix, 'lib', 'node_modules'),
+    process.env.APPDATA && path.join(process.env.APPDATA, 'npm', 'node_modules'),
+    path.join(path.dirname(process.execPath), 'node_modules'),
+    path.join(nodePrefix, 'lib', 'node_modules'),
+  ];
+  return [...new Set(roots.filter(Boolean))];
+}
+
 function locateOpenSpecPackage() {
-  // A single command string: on Windows npm is a .cmd script that only a shell can run.
-  const globalRoot = execSync('npm root -g', { encoding: 'utf8' }).trim();
-  const packageDir = path.join(globalRoot, '@fission-ai', 'openspec');
-  if (!existsSync(path.join(packageDir, 'package.json'))) {
-    throw new Error(`OpenSpec CLI not found in ${globalRoot}. Install it: npm install -g @fission-ai/openspec@latest`);
+  const explicitDir = process.env.OPENSPEC_PACKAGE_DIR;
+  const candidates = explicitDir
+    ? [explicitDir]
+    : globalModuleRoots().map((root) => path.join(root, '@fission-ai', 'openspec'));
+  const packageDir = candidates.find((candidate) => existsSync(path.join(candidate, 'package.json')));
+  if (!packageDir) {
+    throw new Error(`OpenSpec CLI not found in:\n  ${candidates.join('\n  ')}\n` +
+      'Install it (npm install -g @fission-ai/openspec@latest) or set OPENSPEC_PACKAGE_DIR to its folder.');
   }
   return packageDir;
 }

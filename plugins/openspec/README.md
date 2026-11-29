@@ -97,7 +97,7 @@ node plugins/openspec/resources/sync-skills.mjs          # réécrit skills/
 node plugins/openspec/resources/sync-skills.mjs --check  # sortie 1 si skills/ n'est pas à jour
 ```
 
-Le script lit le texte des skills dans le paquet npm installé (aucun accès réseau), ajoute les
+Le script lit le texte des skills dans le paquet npm installé, cherché dans les dossiers globaux de npm sans lancer de programme (`OPENSPEC_PACKAGE_DIR` le désigne explicitement), sans accès réseau, ajoute les
 nouveaux, réécrit les modifiés et supprime ceux que la version ne livre plus. Relancé deux fois, il
 ne change rien. Ensuite : mettre à jour la version d'OpenSpec citée en tête de ce README, la
 version du plugin dans `plugin.json` et `metadata.yaml`, et le `CHANGELOG.md`.
