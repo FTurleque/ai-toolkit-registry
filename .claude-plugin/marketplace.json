@@ -13,7 +13,7 @@
     },
     {
       "name": "openspec",
-      "description": "Les skills OpenSpec installes une fois pour tous les projets, au lieu d'une copie par depot.",
+      "description": "Les skills et commandes OpenSpec installes une fois pour tous les projets, au lieu d'une copie par depot.",
       "source": "./plugins/openspec"
     }
   ]
