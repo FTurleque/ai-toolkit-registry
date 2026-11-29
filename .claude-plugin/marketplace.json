@@ -10,6 +10,11 @@
       "name": "code-supervisor",
       "description": "Supervision automatique du code produit par un agent : securite, bugs introduits, duplication, complexite, nommage, conventions. Renvoie l'agent corriger sur un probleme bloquant.",
       "source": "./plugins/code-supervisor"
+    },
+    {
+      "name": "openspec",
+      "description": "Les skills OpenSpec installes une fois pour tous les projets, au lieu d'une copie par depot.",
+      "source": "./plugins/openspec"
     }
   ]
 }

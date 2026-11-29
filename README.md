@@ -57,6 +57,7 @@ Les plugins s'installent en deux commandes, parce que le dépôt est aussi une m
 ```bash
 claude plugin marketplace add FTurleque/ai-toolkit-registry
 claude plugin install code-supervisor@ai-toolkit-registry
+claude plugin install openspec@ai-toolkit-registry
 ```
 
 Les skills s'installent par copie, avec vérification de la copie contre le dépôt :

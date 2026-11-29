@@ -1,0 +1,20 @@
+kind: plugin
+name: openspec
+displayName: OpenSpec
+description: Les skills du flux OpenSpec installés une fois pour tous les projets, générés depuis la CLI OpenSpec.
+version: 1.0.0
+status: experimental
+category: development
+tags:
+  - openspec
+  - spec-driven
+  - specifications
+  - workflow
+compatibility:
+  - claude-code
+requires:
+  - openspec>=2.2.0
+  - node>=22.20
+authors:
+  - Fabrice Turleque
+license: MIT

@@ -9,6 +9,16 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Ajouté — plugin `openspec` 1.0.0 (`experimental`)
+
+- Livre les 13 skills du flux OpenSpec 2.2.0 (point d'entrée `openspec` et douze workflows) une fois pour tout le poste, à la place des copies `.claude/skills/openspec-*` et `.claude/commands/opsx/` de chaque dépôt.
+- Le texte des skills est produit par la CLI OpenSpec installée : `resources/sync-skills.mjs` le régénère, supprime ce que la version ne livre plus, et `--check` signale tout écart.
+- Chargement vérifié avec `claude -p --plugin-dir` ; `claude plugin validate --strict` passe.
+
+### Retiré — copies des skills et commandes OpenSpec du dépôt
+
+- `.claude/skills/openspec-*` et `.claude/commands/opsx/` (six de chaque, d'une version antérieure) : le plugin `openspec` les fournit.
+
 ### Ajouté — skill `pr-autopilot` 0.1.0 (`experimental`)
 
 - Mène une implémentation terminée jusqu'à la branche par défaut : pull request décrite, correction de la CI et des remontées de revue (défaut du code corrigé à la source, panne passagère relancée, trois tentatives au plus sur un même échec), fusion automatique quand les contrôles obligatoires passent, ménage de la branche distante, du worktree et de la branche locale.
