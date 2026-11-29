@@ -44,7 +44,7 @@ Catalogue de tous les artefacts du depot, par type.
 | Artefact | Description | Version | Statut | Surfaces |
 |----------|-------------|---------|--------|----------|
 | [`code-supervisor`](plugins/code-supervisor) | Supervision automatique du code produit par un agent, avec renvoi en correction sur probleme bloquant. | 1.4.1 | experimental | Code |
-| [`openspec`](plugins/openspec) | Les skills du flux OpenSpec installés une fois pour tous les projets, générés depuis la CLI OpenSpec. | 1.0.0 | experimental | Code |
+| [`openspec`](plugins/openspec) | Les skills et commandes du flux OpenSpec installés une fois pour tous les projets, générés depuis la CLI OpenSpec. | 1.1.0 | experimental | Code |
 
 ## Hooks
 

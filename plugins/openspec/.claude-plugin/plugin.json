@@ -1,8 +1,8 @@
 {
   "name": "openspec",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "displayName": "OpenSpec",
-  "description": "Les skills OpenSpec installes une fois pour tous les projets, au lieu d'une copie par depot. Generes depuis la CLI OpenSpec 2.2.0.",
+  "description": "Les skills et commandes OpenSpec installes une fois pour tous les projets. Generes depuis la CLI OpenSpec 2.2.0.",
   "author": {
     "name": "Fabrice Turleque",
     "url": "https://github.com/FTurleque"

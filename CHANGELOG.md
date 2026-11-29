@@ -9,6 +9,12 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Ajouté — `openspec` 1.1.0 : les commandes courtes
+
+- Le plugin livre aussi les 12 commandes OpenSpec, enregistrées sous `/openspec:propose`, `/openspec:apply`, `/openspec:archive`…, équivalents des `/opsx:*` qu'écrit `openspec init` dans un projet. Leurs renvois `/opsx:<id>` sont réécrits en `/openspec:<id>`.
+- `resources/sync-skills.mjs` devient `resources/sync-openspec.mjs` et régénère `skills/` et `commands/` ; `--check` couvre les deux, et un fichier périmé de l'un ou l'autre est signalé puis supprimé.
+- Chargement vérifié avec `claude -p --plugin-dir` : 12 commandes sous `openspec:<id>`, 13 skills sous `openspec:openspec*`.
+
 ### Ajouté — plugin `openspec` 1.0.0 (`experimental`)
 
 - Livre les 13 skills du flux OpenSpec 2.2.0 (point d'entrée `openspec` et douze workflows) une fois pour tout le poste, à la place des copies `.claude/skills/openspec-*` et `.claude/commands/opsx/` de chaque dépôt.
