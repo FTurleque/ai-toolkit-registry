@@ -1,0 +1,30 @@
+kind: skill
+name: pr-autopilot
+displayName: PR Autopilot
+description: >-
+  Mène une implémentation terminée jusqu'à main sans intervention : ouvre la pull request,
+  corrige la CI et les remontées de revue en cas d'échec, fusionne automatiquement quand la CI est
+  verte (une PR à la fois quand plusieurs dépendent l'une de l'autre), puis supprime la branche, la
+  branche locale et le worktree devenus inutiles. À utiliser dès qu'une implémentation, un
+  correctif ou un lot de travail est fini dans un dépôt GitHub, même sans que le mot « PR » soit
+  prononcé : « c'est fini », « livre », « pousse », « ouvre la PR », « merge quand c'est vert »,
+  « fusionne », une CI rouge à réparer sur une PR ouverte, ou des PR à fusionner dans l'ordre.
+version: 0.1.0
+status: experimental
+category: development
+tags:
+  - git
+  - github
+  - pull-request
+  - ci
+  - auto-merge
+  - branch-cleanup
+compatibility:
+  - claude-code
+requires:
+  - git
+  - GitHub CLI (gh) authentifiée
+  - dépôt hébergé sur github.com
+authors:
+  - Fabrice Turleque
+license: MIT
