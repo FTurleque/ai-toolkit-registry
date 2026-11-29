@@ -9,6 +9,10 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Corrigé — `code-supervisor` 1.4.1 : échantillon de référence de la duplication déterministe
+
+- La recherche de doublons dans le reste du dépôt parcourt les dossiers et les fichiers dans l'ordre alphabétique. `os.walk` les rend dans l'ordre du système de fichiers (alphabétique sous NTFS, arbitraire sous ext4) : sous la limite `duplication_corpus_files`, l'échantillon retenu, donc les doublons signalés, variait d'une machine à l'autre, et la suite `rules` échouait par intermittence en CI Linux.
+
 ### Ajouté — skill `docker-cleanup` 0.1.0 (`experimental`)
 
 - Récupère l'espace disque de Docker Desktop sous Windows (WSL 2) : rapport en lecture seule, suppression des volumes orphelins désignés par leur nom, compactage du VHDX (`fstrim`, `wsl --shutdown`, `Optimize-VHD` ou `diskpart` sous UAC).
