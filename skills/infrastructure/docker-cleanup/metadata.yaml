@@ -1,0 +1,32 @@
+kind: skill
+name: docker-cleanup
+displayName: Docker Cleanup
+description: >-
+  Récupère l'espace disque de Docker Desktop sous Windows (backend WSL 2) — rapport en lecture
+  seule, suppression des seuls volumes orphelins à risque faible après accord, puis compactage du
+  VHDX (docker_data.vhdx). À utiliser dès qu'il est question de Docker qui prend trop de place, d'un
+  disque C plein à cause de Docker, d'un fichier vhdx qui grossit sans jamais rétrécir, de volumes
+  orphelins ou dangling, de docker system prune, ou de libérer de l'espace Docker, même sans les
+  mots VHDX ou compactage. Ne supprime jamais un volume à risque moyen ou élevé sans demande
+  nominative.
+version: 0.1.0
+status: experimental
+category: infrastructure
+tags:
+  - docker
+  - docker-desktop
+  - wsl2
+  - vhdx
+  - disk-space
+  - volumes
+  - windows
+compatibility:
+  - claude-code
+requires:
+  - Windows 10/11
+  - Docker Desktop (backend WSL 2)
+  - PowerShell 5.1+
+  - droits administrateur (élévation UAC) pour le compactage
+authors:
+  - Fabrice Turleque
+license: MIT

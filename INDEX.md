@@ -8,7 +8,7 @@ Catalogue de tous les artefacts du depot, par type.
 
 | Type | Nombre |
 |------|-------:|
-| Skills | 14 |
+| Skills | 15 |
 | Plugins | 1 |
 | Sous-agents | 0 |
 | Commandes | 0 |
@@ -16,7 +16,7 @@ Catalogue de tous les artefacts du depot, par type.
 | Instructions de projet | 1 |
 | Serveurs MCP | 4 |
 | Styles de sortie | 0 |
-| **Total** | **21** |
+| **Total** | **22** |
 
 ## Skills
 
@@ -29,6 +29,7 @@ Catalogue de tous les artefacts du depot, par type.
 | [`arc42-architecture`](skills/architecture/arc42-architecture) | Audite la conformité d'une application au standard arc42, puis crée, complète ou corrige sa documentation d'architecture dans docs/architecture/ : les 12 sec... | 3.0.0 | experimental | Code |
 | [`audit-application`](skills/development/audit-application) | Audit de code complet d'une application (architecture, qualité, sécurité, tests, performance, dépendances, CI/CD) produisant un rapport versionné dans le dép... | 1.1.0 | experimental | Code, Desktop |
 | [`code-to-openspec`](skills/development/code-to-openspec) | Rétro-ingénierie d'une application existante à partir de son code, puis préparation de changements OpenSpec traçables (constats, exigences, scénarios, tâches... | 1.0.0 | experimental | Code, Desktop |
+| [`docker-cleanup`](skills/infrastructure/docker-cleanup) | Récupère l'espace disque de Docker Desktop sous Windows (backend WSL 2) — rapport en lecture seule, suppression des seuls volumes orphelins à risque faible a... | 0.1.0 | experimental | Code |
 | [`generate-uml-diagrams`](skills/architecture/generate-uml-diagrams) | Génère un jeu de diagrammes UML pertinent, en Mermaid, pour un module, un sous-module ou l'application (vue d'ensemble globale dans docs/diagrams/application... | 1.0.1 | experimental | Code |
 | [`generate-windows-exe`](skills/development/generate-windows-exe) | Empaquette une application en executable Windows (.exe) via Inno Setup ou jpackage, avec un driver reproductible. | 1.1.0 | stable | Code, Desktop |
 | [`git-submodule-common`](skills/development/git-submodule-common) | Module Python partagé par les skills publish-git-submodule et install-git-submodule : exécution de git sans shell, validation des chemins, branches et URL, a... | 1.0.0 | experimental | Code |
@@ -41,7 +42,7 @@ Catalogue de tous les artefacts du depot, par type.
 
 | Artefact | Description | Version | Statut | Surfaces |
 |----------|-------------|---------|--------|----------|
-| [`code-supervisor`](plugins/code-supervisor) | Supervision automatique du code produit par un agent, avec renvoi en correction sur probleme bloquant. | 1.4.0 | experimental | Code |
+| [`code-supervisor`](plugins/code-supervisor) | Supervision automatique du code produit par un agent, avec renvoi en correction sur probleme bloquant. | 1.4.1 | experimental | Code |
 
 ## Hooks
 

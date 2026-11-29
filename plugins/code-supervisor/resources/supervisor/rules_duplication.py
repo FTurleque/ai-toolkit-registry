@@ -144,10 +144,14 @@ def _reference_path(root: str, dirpath: str, filename: str, extensions, target_p
 
 
 def _collect_candidates(root: str, base: str, extensions, target_paths, cfg, candidates: List[str], limit: int) -> None:
-    """Ajoute a `candidates` les fichiers de reference sous `base`, dans l'ordre du parcours, jusqu'a `limit`."""
+    """Ajoute a `candidates` les fichiers de reference sous `base`, dans l'ordre alphabetique, jusqu'a `limit`.
+
+    os.walk rend les entrees dans l'ordre du systeme de fichiers (alphabetique sous NTFS, arbitraire sous ext4) :
+    sans tri, l'echantillon retenu sous la limite changerait d'une machine a l'autre.
+    """
     for dirpath, dirnames, filenames in os.walk(base):
-        dirnames[:] = [d for d in dirnames if d not in cfg.excluded_dirs]
-        for filename in filenames:
+        dirnames[:] = sorted(d for d in dirnames if d not in cfg.excluded_dirs)
+        for filename in sorted(filenames):
             rel = _reference_path(root, dirpath, filename, extensions, target_paths, cfg)
             if rel is None:
                 continue

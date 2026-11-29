@@ -9,6 +9,17 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Corrigé — `code-supervisor` 1.4.1 : échantillon de référence de la duplication déterministe
+
+- La recherche de doublons dans le reste du dépôt parcourt les dossiers et les fichiers dans l'ordre alphabétique. `os.walk` les rend dans l'ordre du système de fichiers (alphabétique sous NTFS, arbitraire sous ext4) : sous la limite `duplication_corpus_files`, l'échantillon retenu, donc les doublons signalés, variait d'une machine à l'autre, et la suite `rules` échouait par intermittence en CI Linux.
+
+### Ajouté — skill `docker-cleanup` 0.1.0 (`experimental`)
+
+- Récupère l'espace disque de Docker Desktop sous Windows (WSL 2) : rapport en lecture seule, suppression des volumes orphelins désignés par leur nom, compactage du VHDX (`fstrim`, `wsl --shutdown`, `Optimize-VHD` ou `diskpart` sous UAC).
+- Grille de risque FAIBLE / MOYEN / ÉLEVÉ fondée sur le contenu réel des volumes (marqueurs de bases de données), leur nom et leur âge ; seuls les volumes FAIBLE sont proposés à la suppression.
+- Nouvelle catégorie de skills `infrastructure/`, ajoutée à `docs/architecture.md`.
+- Rapport et suppression vérifiés sur un poste réel ; compactage pas encore exécuté de bout en bout.
+
 ### Ajouté — `code-supervisor` 1.4.0 : accepter un faux positif, avec sa raison
 
 - **`accepted_findings`** : une configuration de projet écarte un constat précis (règle, chemin ou motif, symbole facultatif) en écrivant pourquoi il est faux. Une entrée sans raison n'écarte rien et est signalée sur stderr. Le message du hook et le rapport disent combien de constats sont acceptés, le rapport avec leur raison. Une entrée qui n'écarte plus rien dans un fichier relu devient un constat MINOR `SUP.STALE_ACCEPTANCE` ; une entrée pour un fichier non relu n'est pas jugée. Le seul autre levier, `exclude`, retire un fichier entier de la relecture.
