@@ -9,24 +9,44 @@ La suite `precision` affirme, elle, un résultat attendu : aucun CRITICAL sur du
 
 ```bash
 python plugins/code-supervisor/tests/run_tests.py                # compare le moteur aux références
-python plugins/code-supervisor/tests/run_tests.py --only rules   # une seule suite : manifest, precision, hook, rules, install ou llm
+python plugins/code-supervisor/tests/run_tests.py --only rules   # une seule suite : manifest, precision, security, hook, rules, install, isolation ou llm
 python plugins/code-supervisor/tests/run_tests.py --update       # régénère golden/ après un changement voulu
 python plugins/code-supervisor/tests/run_tests.py --script ~/.claude/hooks/supervisor.py   # moteur installé
 ```
 
-Aucune dépendance en dehors de Python et de `git`. La CI les rejoue sur Linux. La suite `llm` est ignorée
-sauf si `SUPERVISOR_LLM_IT=1` (voir plus bas) : la CI ne la lance jamais.
+Aucune dépendance en dehors de Python et de `git`. La CI les rejoue sur Linux. Les suites `isolation` et `llm`
+demandent le CLI `claude` et sont ignorées sauf si `SUPERVISOR_CLI_IT=1` ou `SUPERVISOR_LLM_IT=1` (voir plus
+bas) : la CI ne les lance jamais.
 
-## Six suites
+## Huit suites
 
 | Suite | Ce qu'elle exerce | Référence |
 |---|---|---|
 | `manifest` | la cohérence de `hooks/hooks.json` avec le README et `install.py` | aucune : assertions |
 | `precision` | le moteur complet sur `precision/`, du code propre : zéro CRITICAL attendu | aucune : assertions |
+| `security` | la frontière de confiance : ce qui n'est pas le projet n'exécute rien et n'est pas lu | aucune : assertions |
 | `hook` | le hook de bout en bout : charge utile sur stdin, sortie sur stdout, dans des dépôts git jetables | `golden/hook_scenarios.json` |
 | `rules` | toutes les règles de détection sur `corpus/` : par ligne, par bloc, par fichier, sécurité, nommage, imports, complexité et bugs par fonction, extraction des fonctions, duplication | `golden/rules.json` |
 | `install` | l'installeur `install.py` : installation, réinstallation, désinstallation, dans un dossier de configuration jetable | `golden/install_scenarios.json` |
+| `isolation` | ce que le relecteur charge du dépôt relu, avec le vrai CLI `claude` et sans modèle, sur option | aucune : assertions |
 | `llm` | la couche modèle avec le vrai CLI `claude`, sur option | aucune : assertions |
+
+**`security`** : des dépôts git jetables dont la configuration, les réglages ou les fichiers déclarent des
+commandes témoins, qui ne font que créer un fichier dans le bac à sable. La suite passe par le hook et par
+`--check` et vérifie qu'aucun témoin n'apparaît, que rien n'est écrit hors du projet, que ce qui doit rester
+supervisé le reste (sous-dossier, worktree, git-dir séparé) et que le relecteur, remplacé par un faux CLI, est
+lancé avec ses options d'isolation. Il en va de même des hooks git, des dépôts imbriqués, des programmes déposés
+sous le nom d'un outil et des chemins de conventions refusés. Les liens symboliques sont éprouvés là où le système
+permet d'en créer.
+
+**`isolation`** : le CLI `claude` parle à une fausse API sur `127.0.0.1`, avec une clé factice et un dossier de
+configuration vide : aucun appel au modèle, aucun quota. La fausse API lui fait demander des outils et note les
+requêtes. Attendu : aucun réglage ni `CLAUDE.md` du dépôt chargé, `Read`, `Grep` et `Glob` seuls, lecture du dépôt acceptée,
+lecture hors du dépôt et commande refusées.
+
+```bash
+SUPERVISOR_CLI_IT=1 python plugins/code-supervisor/tests/run_tests.py --only isolation
+```
 
 **`manifest`** : `hooks/hooks.json` déclare exactement `Stop` et `SubagentStop`, un handler `command` chacun,
 dont le timeout couvre `llm.timeout_seconds` plus `time_budget_seconds` du `supervisor.config.json` livré ;

@@ -10,6 +10,8 @@ import acceptance
 
 # Cles de premier niveau qu'une configuration de projet ne peut pas fixer (voir _drop_untrusted_keys).
 PROJECT_FORBIDDEN_KEYS = ("external_tools", "log_dir")
+# Dossier de Claude Code, dans le profil de l'utilisateur comme a la racine d'un projet.
+CLAUDE_DIR = ".claude"
 # Sous-dossier des rapports, relatif a la racine Git du projet (cle `log_subdir`).
 DEFAULT_LOG_SUBDIR = "docs/rapport-supervisor"
 _GLOB_CHARS = "*?[]"
@@ -50,7 +52,7 @@ DEFAULTS = {
     "excluded_dirs": [
         ".git", "target", "build", "out", "bin", "dist", "node_modules", ".venv",
         "venv", "__pycache__", ".idea", ".gradle", ".mvn", "generated", "vendor",
-        ".claude", ".github",
+        CLAUDE_DIR, ".github",
     ],
     "llm": {
         "enabled": True,
@@ -166,8 +168,28 @@ def _drop_untrusted_keys(config: dict):
     return cleaned, dropped
 
 
+def _llm_switched_off(llm) -> bool:
+    """La revue par modele est coupee : `llm.enabled` faux, ou `llm` qui n'est pas un objet."""
+    return not isinstance(llm, dict) or not llm.get("enabled", True)
+
+
+def _keep_switched_off(trusted: dict, merged: dict) -> dict:
+    """Ce que la configuration de l'utilisateur ou du moteur coupe (`enabled`, `llm.enabled`) reste coupe,
+    quoi qu'en dise le depot supervise."""
+    kept = dict(merged)
+    if not trusted.get("enabled", True):
+        kept["enabled"] = False
+    if _llm_switched_off(trusted.get("llm")):
+        llm = merged.get("llm")
+        kept["llm"] = dict(llm if isinstance(llm, dict) else DEFAULTS["llm"], enabled=False)
+    return kept
+
+
 def _merge_project_config(data: dict, path: str, user_dir: str) -> dict:
     cleaned, dropped = _drop_untrusted_keys(_read_json(path))
+    if "llm" in cleaned and not isinstance(cleaned["llm"], dict):
+        sys.stderr.write("superviseur : %s : `llm` n'est pas un objet, ignore\n" % path)
+        del cleaned["llm"]
     if dropped:
         sys.stderr.write(
             "superviseur : %s declare %s : ignore, une configuration de projet ne peut pas lancer "
@@ -177,22 +199,29 @@ def _merge_project_config(data: dict, path: str, user_dir: str) -> dict:
     return _deep_merge(data, cleaned)
 
 
+def user_config_dir() -> str:
+    """Dossier de configuration de Claude Code de la personne qui lance le superviseur."""
+    return os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(os.path.expanduser("~"), CLAUDE_DIR)
+
+
 def load_config(project_dir: str, user_dir: str, script_dir: str = "") -> Config:
     """Fusionne, du plus general au plus specifique :
     valeurs par defaut du code, configuration livree a cote du script (installation
-    plugin), configuration utilisateur, configuration du projet (privee de ses cles sensibles)."""
-    merged = DEFAULTS
-    trusted = [os.path.join(user_dir, "supervisor.config.json")]
+    plugin), configuration utilisateur, configuration du projet (privee de ses cles sensibles, et sans
+    pouvoir rallumer ce que les precedentes coupent)."""
+    trusted = DEFAULTS
+    trusted_paths = [os.path.join(user_dir, "supervisor.config.json")]
     if script_dir:
-        trusted.insert(0, os.path.join(script_dir, "supervisor.config.json"))
-    for path in trusted:
+        trusted_paths.insert(0, os.path.join(script_dir, "supervisor.config.json"))
+    for path in trusted_paths:
         if os.path.isfile(path):
-            merged = _deep_merge(merged, _read_json(path))
-    for path in (os.path.join(project_dir, ".claude", "supervisor.config.json"),
+            trusted = _deep_merge(trusted, _read_json(path))
+    merged = trusted
+    for path in (os.path.join(project_dir, CLAUDE_DIR, "supervisor.config.json"),
                  os.path.join(project_dir, ".supervisor.json")):
         if os.path.isfile(path):
             merged = _merge_project_config(merged, path, user_dir)
-    config = Config(merged)
+    config = Config(_keep_switched_off(trusted, merged))
     for problem in config.acceptance_problems:
         sys.stderr.write("superviseur : %s\n" % problem)
     return config

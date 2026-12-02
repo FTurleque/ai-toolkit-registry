@@ -3,14 +3,16 @@
 
   python tests/run_tests.py                  compare le moteur aux references de golden/
   python tests/run_tests.py --update         regenere les references (apres un changement voulu)
-  python tests/run_tests.py --only rules     une seule suite : `manifest`, `precision`, `hook`, `rules`, `install` ou `llm`
+  python tests/run_tests.py --only rules     une seule suite : `manifest`, `precision`, `security`, `hook`,
+                                             `rules`, `install`, `isolation` ou `llm`
   python tests/run_tests.py --script ~/.claude/hooks/supervisor.py    teste un moteur installe
 
-Six suites : la coherence du manifeste de hooks avec la documentation, l'absence de CRITICAL sur du code propre,
-les scenarios de bout en bout du hook, toutes les regles de detection sur un corpus statique, les scenarios de
-l'installeur, et la couche modele avec le vrai CLI `claude` (sur option : SUPERVISOR_LLM_IT=1). Les suites hook,
-rules et install comparent a une reference et servent de filet de securite aux refactorisations : une sortie qui
-change sans qu'on l'ait voulu fait echouer le test."""
+Huit suites : la coherence du manifeste de hooks avec la documentation, l'absence de CRITICAL sur du code propre,
+la frontiere de confiance (ce qui n'est pas le projet n'execute rien), les scenarios de bout en bout du hook,
+toutes les regles de detection sur un corpus statique, les scenarios de l'installeur, l'isolation du relecteur
+avec le vrai CLI `claude` sans appel au modele (sur option : SUPERVISOR_CLI_IT=1) et la couche modele avec ce CLI
+(sur option : SUPERVISOR_LLM_IT=1). Les suites hook, rules et install comparent a une reference et servent de filet
+de securite aux refactorisations : une sortie qui change sans qu'on l'ait voulu fait echouer le test."""
 from __future__ import annotations
 
 import argparse
@@ -26,7 +28,9 @@ import llm_integration
 import manifest_checks
 import precision_checks
 import install_scenarios
+import reviewer_isolation
 import rules_corpus
+import security_checks
 
 PLUGIN_DIR = os.path.dirname(HERE)
 DEFAULT_SCRIPT = os.path.join(PLUGIN_DIR, "resources", "supervisor.py")
@@ -128,14 +132,9 @@ def _precision_passes(script: str) -> bool:
 
 
 
-def _llm_passes(script: str) -> bool:
-    print("[llm]")
-    if not llm_integration.enabled():
-        print("  ignoree : %s=1 pour l'activer (appelle le vrai modele)" % llm_integration.ENABLE_VAR)
-        return True
-    found = llm_integration.problems(script)
+def _assertions_pass(found: list, success: str) -> bool:
     if not found:
-        print("  OK : revue par modele et chemins d'erreur conformes")
+        print("  OK : %s" % success)
         return True
     print("  ECHEC : %d probleme(s)" % len(found))
     for problem in found:
@@ -143,25 +142,56 @@ def _llm_passes(script: str) -> bool:
     return False
 
 
+def _security_passes(script: str) -> bool:
+    print("[security]")
+    return _assertions_pass(security_checks.problems(script),
+                            "%d controles de la frontiere de confiance" % len(security_checks.CHECKS))
+
+
+def _isolation_passes(script: str) -> bool:
+    print("[isolation]")
+    if not reviewer_isolation.enabled():
+        print("  ignoree : %s=1 pour l'activer (lance le vrai CLI, sans appel au modele)"
+              % reviewer_isolation.ENABLE_VAR)
+        return True
+    return _assertions_pass(reviewer_isolation.problems(script),
+                            "le relecteur ne charge rien du depot et ne lit que lui")
+
+
+def _llm_passes(script: str) -> bool:
+    print("[llm]")
+    if not llm_integration.enabled():
+        print("  ignoree : %s=1 pour l'activer (appelle le vrai modele)" % llm_integration.ENABLE_VAR)
+        return True
+    return _assertions_pass(llm_integration.problems(script), "revue par modele et chemins d'erreur conformes")
+
+
 SUITES = {"hook": ("hook_scenarios", _suite_hook), "rules": ("rules", _suite_rules),
           "install": ("install_scenarios", _suite_install)}
+# Suites a assertions, sans reference : avant et apres les suites de caracterisation.
+CHECKS_FIRST = (("manifest", lambda script: _manifest_passes()), ("precision", _precision_passes),
+                ("security", _security_passes))
+CHECKS_LAST = (("isolation", _isolation_passes), ("llm", _llm_passes))
+
+
+def _run_checks(checks, script: str, only) -> bool:
+    """Lance les suites demandees ; vrai si toutes passent."""
+    results = [passes(script) for name, passes in checks if only in (None, name)]
+    return all(results)
 
 
 def main(argv) -> int:
     parser = argparse.ArgumentParser(description="Tests de caracterisation du superviseur de code.")
     parser.add_argument("--update", action="store_true", help="regenere les references")
-    parser.add_argument("--only", choices=sorted(list(SUITES) + ["manifest", "precision", "llm"]), help="une seule suite")
+    parser.add_argument("--only", help="une seule suite",
+                        choices=sorted(list(SUITES) + [name for name, _ in CHECKS_FIRST + CHECKS_LAST]))
     parser.add_argument("--script", default=DEFAULT_SCRIPT, help="supervisor.py a tester")
     args = parser.parse_args(argv)
     script = os.path.abspath(args.script)
     if not os.path.isfile(script):
         print("supervisor.py introuvable : %s" % script)
         return 2
-    failed = False
-    if args.only in (None, "manifest"):
-        failed = not _manifest_passes()
-    if args.only in (None, "precision") and not _precision_passes(script):
-        failed = True
+    failed = not _run_checks(CHECKS_FIRST, script, args.only)
     for key, (golden_name, suite) in SUITES.items():
         if args.only and args.only != key:
             continue
@@ -175,7 +205,7 @@ def main(argv) -> int:
             print("  reference golden/%s.json ecrite (%d entrees)" % (golden_name, len(actual)))
         elif not _compare(golden_name, actual):
             failed = True
-    if args.only in (None, "llm") and not _llm_passes(script):
+    if not _run_checks(CHECKS_LAST, script, args.only):
         failed = True
     return 1 if failed else 0
 

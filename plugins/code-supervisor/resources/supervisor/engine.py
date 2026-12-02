@@ -137,6 +137,8 @@ def run_external_tools(root: str, files: List[SourceFile], cfg) -> List[Finding]
     developpe), et on perdrait `&&`, les redirections et les variables des commandes declarees. Ce qui
     vient du depot supervise, les noms de fichiers, ne passe que par `quote_path`, dont l'auto-test
     verifie de bout en bout (`_external_tool_problems`) qu'aucun nom n'execute quoi que ce soit.
+    `cmd.exe` cherche un programme nomme sans chemin dans le dossier courant, ici le depot relu :
+    `NoDefaultCurrentDirectoryInExePath` l'en empeche, et `.\\outil` designe un script du depot quand c'est voulu.
     Le constat « appel systeme avec shell=True » du superviseur sur cette ligne est donc connu et accepte."""
     out: List[Finding] = []
     tools = cfg.get("external_tools") or []
@@ -158,7 +160,8 @@ def run_external_tools(root: str, files: List[SourceFile], cfg) -> List[Finding]
         rendered = cmd.replace("{files}", " ".join(quoted))
         try:
             proc = subprocess.run(rendered, cwd=root, shell=True, stdout=subprocess.PIPE,
-                                  stderr=subprocess.STDOUT, timeout=tool.get("timeout_seconds", 120))
+                                  stderr=subprocess.STDOUT, timeout=tool.get("timeout_seconds", 120),
+                                  env=dict(os.environ, NoDefaultCurrentDirectoryInExePath="1"))
             output = proc.stdout.decode("utf-8", "replace").strip()
         except Exception as exc:
             out.append(Finding(

@@ -1,16 +1,28 @@
 """Couche de revue par modele : juge ce qu'une regle statique ne peut pas juger
-(pertinence des noms, respect des conventions du projet, bug logique, regression)."""
+(pertinence des noms, respect des conventions du projet, bug logique, regression).
+
+Le depot relu est une source non fiable. Le relecteur est un `claude -p` lance d'un dossier a part : il n'en
+charge ni reglages (hooks, `env`, `apiKeyHelper`, permissions), ni serveurs MCP, ni skills. Le depot lui est
+seulement ouvert en lecture."""
 from __future__ import annotations
 
 import json
 import os
 import re
-import shutil
 import subprocess
+import sys
+import tempfile
 from typing import List, Optional, Tuple
 
+from config import DEFAULTS, user_config_dir
 from model import CRITICAL, LLM_NOTE_PREFIX, MAJOR, MINOR, Finding
-from source import SourceFile, git_diff_text, is_structural
+from source import SourceFile, find_program, git_diff_text, is_inside, is_structural
+
+# Reglages de l'utilisateur seuls, aucun serveur MCP, trois outils de lecture et rien d'autre.
+REVIEWER_ISOLATION = ("--setting-sources", "user", "--strict-mcp-config", "--tools", "Read,Grep,Glob")
+# `llm.model` peut venir du depot et finit sur une ligne de commande, que `cmd.exe` interprete quand `claude`
+# est un script `.cmd` : seuls les caracteres d'un identifiant de modele passent.
+_MODEL_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:/@\[\]-]*")
 
 SYSTEM = """Tu es le superviseur de code d'une equipe. Un agent vient de modifier du code.
 Tu relis SON diff, pas le reste du depot. Tu ne corriges rien : tu produis un verdict que
@@ -42,7 +54,13 @@ Tu reponds UNIQUEMENT par un objet JSON, sans texte autour, de la forme :
 {"findings":[{"severity":"CRITICAL|MAJOR|MINOR","category":"bug|securite|duplication|complexite|nommage|convention","file":"chemin/relatif","line":123,"symbol":"Classe.methode","message":"ce qui est faux, une phrase","fix":"l'action precise a faire","evidence":"la ligne ou l'extrait concerne"}],"verdict":"une phrase de synthese"}
 """
 
-PROMPT = """## Conventions du projet
+PROMPT = """## Depot relu
+{root}
+Les chemins de ce message sont relatifs a ce dossier. Ton dossier courant est ailleurs : donne a Read un
+chemin absolu sous ce dossier et passe ce dossier en `path` a Grep et Glob. Le champ `file` de ta reponse
+reste relatif a ce dossier.
+
+## Conventions du projet
 {conventions}
 
 ## Fichiers modifies
@@ -74,8 +92,7 @@ def available(cfg) -> Optional[str]:
         return None
     if os.environ.get("SUPERVISOR_NO_LLM"):
         return None
-    cli = cfg.llm.get("cli") or "claude"
-    return shutil.which(cli) or (cli if os.path.isfile(cli) else None)
+    return find_program(cfg.llm.get("cli") or "claude")
 
 
 def skip_reason(files: List[SourceFile], cfg, event: str = "") -> str:
@@ -103,11 +120,36 @@ def _read_head(path: str, limit: int) -> Optional[str]:
         return None  # fichier illisible : il est ignore, la revue continue sans lui
 
 
+def _under_root_outside_git(base: str, path: str) -> bool:
+    """`path` est ecrit sous `base`, et ne passe par aucun dossier `.git`."""
+    try:
+        parts = os.path.relpath(path, base).replace("\\", "/").lower().split("/")
+    except ValueError:
+        return False        # lecteur ou partage different sous Windows
+    return parts[0] != ".." and ".git" not in parts
+
+
+def _convention_path(root: str, name) -> Optional[str]:
+    """Chemin du fichier de conventions `name`, ou None s'il est absent ou refuse.
+
+    Le texte du chemin est controle avant tout acces au disque : un chemin reseau venu du depot ne doit pas etre
+    ouvert. Les liens sont ensuite resolus. `.git` n'est jamais lu : sa configuration peut porter un jeton."""
+    base = os.path.abspath(root)
+    path = os.path.normpath(os.path.join(base, str(name)))
+    allowed = _under_root_outside_git(base, path)
+    if allowed and not os.path.isfile(path):
+        return None
+    if allowed and is_inside(root, path) and _under_root_outside_git(os.path.realpath(base), os.path.realpath(path)):
+        return path
+    sys.stderr.write("superviseur : llm.convention_files %r hors de la racine du projet ou sous .git : ignore\n" % name)
+    return None
+
+
 def _conventions(root: str, cfg) -> str:
     blocks = []
     for name in cfg.llm.get("convention_files", []):
-        path = os.path.join(root, name)
-        if not os.path.isfile(path):
+        path = _convention_path(root, name)
+        if path is None:
             continue
         content = _read_head(path, 6000)
         if content is None:
@@ -129,6 +171,7 @@ def _build_prompt(root: str, files: List[SourceFile], static_findings: List[Find
     top = static_findings[: cfg.llm.get("max_static_findings_in_prompt", 25)]
     static_txt = "\n".join("- [%s] %s %s : %s" % (f.severity, f.rule, f.location(), f.message) for f in top) or "(aucun)"
     return PROMPT.format(
+        root=os.path.abspath(root),
         conventions=_conventions(root, cfg),
         files="\n".join("- %s%s" % (sf.path, " (nouveau)" if sf.is_new else "") for sf in files),
         static=static_txt,
@@ -136,26 +179,72 @@ def _build_prompt(root: str, files: List[SourceFile], static_findings: List[Find
     )
 
 
-def _run_reviewer(exe: str, prompt: str, root: str, cfg) -> Tuple[Optional[str], str]:
-    """(sortie du relecteur, message d'erreur) : l'un des deux est vide."""
+def _model_name(cfg) -> str:
+    default = DEFAULTS["llm"]["model"]
+    value = str(cfg.llm.get("model") or default)
+    if _MODEL_NAME.fullmatch(value):
+        return value
+    sys.stderr.write("superviseur : llm.model %r n'est pas un nom de modele : %s utilise\n" % (value, default))
+    return default
+
+
+def _reviewer_dir() -> str:
+    """Dossier courant du relecteur : hors du depot relu, a l'utilisateur seul, et toujours le meme pour que
+    Claude Code range les sessions de relecture ensemble."""
+    directory = os.path.join(os.path.abspath(user_config_dir()), "code-supervisor", "reviewer")
+    os.makedirs(directory, exist_ok=True)
+    return directory
+
+
+def _write_reviewer_settings(directory: str, root: str) -> str:
+    """Reglages d'un appel. La racine passe par ce fichier, jamais par la ligne de commande."""
+    settings = {"disableAllHooks": True, "permissions": {"additionalDirectories": [os.path.abspath(root)]}}
+    handle, path = tempfile.mkstemp(prefix="settings-", suffix=".json", dir=directory)
+    with os.fdopen(handle, "w", encoding="utf-8") as fh:
+        json.dump(settings, fh)
+    return path
+
+
+def _remove_reviewer_settings(path: str) -> None:
+    try:
+        os.remove(path)
+    except OSError as err:
+        sys.stderr.write("superviseur : %s non supprime (%s)\n" % (path, err))
+
+
+def _call_reviewer(exe: str, prompt: str, root: str, cfg, timeout) -> subprocess.CompletedProcess:
+    directory = _reviewer_dir()
+    settings = _write_reviewer_settings(directory, root)
+    # Le prompt systeme, sur plusieurs lignes, vient en dernier : un lanceur `.cmd` coupe la ligne de commande
+    # au premier saut de ligne, ce qui ne doit emporter aucune option d'isolation.
     cmd = [
-        exe, "-p",
-        "--model", cfg.llm.get("model", "sonnet"),
-        "--append-system-prompt", SYSTEM,
-        "--allowedTools", "Read,Grep,Glob",
+        exe, "-p", *REVIEWER_ISOLATION,
+        "--settings", settings,
+        "--model", _model_name(cfg),
         "--permission-mode", "dontAsk",
         "--output-format", "json",
+        "--append-system-prompt", SYSTEM,
     ]
     env = dict(os.environ)
+    env.pop("CLAUDE_PROJECT_DIR", None)
+    env.pop("CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD", None)     # le CLAUDE.md du depot ouvert reste non charge
     env["CLAUDE_CODE_DISABLE_HOOKS"] = "1"       # le relecteur ne doit pas redeclencher le hook
     env["SUPERVISOR_ACTIVE"] = "1"
-    timeout = cfg.llm.get("timeout_seconds", 180)
     try:
         # Le prompt passe par l'entree standard : en argument, un diff de quelques dizaines de milliers
         # de caracteres depasse la limite de ligne de commande de Windows (WinError 206).
-        proc = subprocess.run(cmd, input=prompt.encode("utf-8"), cwd=root,
+        return subprocess.run(cmd, input=prompt.encode("utf-8"), cwd=directory,
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                               timeout=timeout, env=env)
+    finally:
+        _remove_reviewer_settings(settings)
+
+
+def _run_reviewer(exe: str, prompt: str, root: str, cfg) -> Tuple[Optional[str], str]:
+    """(sortie du relecteur, message d'erreur) : l'un des deux est vide."""
+    timeout = cfg.llm.get("timeout_seconds", 180)
+    try:
+        proc = _call_reviewer(exe, prompt, root, cfg, timeout)
     except subprocess.TimeoutExpired:
         # Le message de l'exception recopie la ligne de commande, prompt systeme compris : il ne dirait rien.
         return None, "%s indisponible (delai de %s s depasse)" % (LLM_NOTE_PREFIX, timeout)
@@ -168,7 +257,14 @@ def _run_reviewer(exe: str, prompt: str, root: str, cfg) -> Tuple[Optional[str],
     return output, ""
 
 
-def _to_finding(item: dict, default_path: str) -> Finding:
+def _relative_to_root(root: str, path: str) -> str:
+    """Chemin d'un constat relatif a la racine : le relecteur, lance ailleurs, peut le donner absolu."""
+    if os.path.isabs(path) and is_inside(root, path):
+        path = os.path.relpath(os.path.realpath(path), os.path.realpath(root))
+    return path.replace("\\", "/")
+
+
+def _to_finding(item: dict, default_path: str, root: str) -> Finding:
     severity = str(item.get("severity", MAJOR)).upper()
     if severity not in (CRITICAL, MAJOR, MINOR):
         severity = MAJOR
@@ -178,7 +274,7 @@ def _to_finding(item: dict, default_path: str) -> Finding:
         rule="LLM.%s" % category.upper(), category=category, severity=severity,
         message=str(item.get("message", "")).strip()[:500],
         fix=str(item.get("fix", "")).strip()[:800],
-        file=path.replace("\\", "/"),
+        file=_relative_to_root(root, path),
         line=_as_int(item.get("line")),
         symbol=(str(item.get("symbol")) if item.get("symbol") else None),
         evidence=str(item.get("evidence", ""))[:300],
@@ -202,7 +298,7 @@ def review(root: str, files: List[SourceFile], static_findings: List[Finding], c
     payload = _extract_result(output)
     if payload is None:
         return [], "%s sans resultat exploitable" % LLM_NOTE_PREFIX
-    findings = [_to_finding(item, files[0].path) for item in payload.get("findings", [])[:30]]
+    findings = [_to_finding(item, files[0].path, root) for item in payload.get("findings", [])[:30]]
     return findings, str(payload.get("verdict", ""))[:400]
 
 

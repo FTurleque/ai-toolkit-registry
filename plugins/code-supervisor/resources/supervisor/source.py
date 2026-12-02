@@ -3,7 +3,11 @@
 Appels a git : `run_git` lance `git` avec une liste d'arguments, sans shell, et chaque appelant place
 les chemins apres `--` : un nom de fichier du depot supervise ne peut ni ajouter une commande ni etre
 pris pour une option. Le constat « commande construite a partir de valeurs dynamiques » du superviseur
-sur `run_git` est un faux positif."""
+sur `run_git` est un faux positif.
+
+La configuration git d'un depot peut designer des programmes a lancer. `run_git` coupe ceux qu'une option
+de ligne de commande sait couper ; les filtres `clean` n'en ont pas, d'ou la regle de `runner.project_root` :
+seul le depot du projet est lu."""
 from __future__ import annotations
 
 import hashlib
@@ -192,11 +196,57 @@ def scrub(text: str, path: str) -> str:
 
 # --------------------------------------------------------------------------- git
 
+def _program_suffixes(name: str) -> List[str]:
+    """Suffixes a essayer pour trouver `name` : ceux de PATHEXT sous Windows quand il n'a pas d'extension."""
+    if os.name != "nt":
+        return [""]
+    extensions = os.environ.get("PATHEXT", ".COM;.EXE;.BAT;.CMD").split(os.pathsep)
+    has_extension = os.path.splitext(name)[1].upper() in [extension.upper() for extension in extensions]
+    return [""] if has_extension else extensions
+
+
+def find_program(name: str) -> Optional[str]:
+    """Chemin absolu du programme `name`, cherche dans les seules entrees absolues du PATH, ou None.
+
+    Le dossier courant n'est jamais consulte, ni une entree relative : il peut etre un depot tiers, et
+    Windows comme `shutil.which` y prendraient un `git.exe` ou un `claude.cmd` avant ceux du PATH. Un chemin
+    absolu sans extension designe, sous Windows, le programme que PATHEXT permet de trouver."""
+    if os.path.isabs(name):
+        return next((name + suffix for suffix in _program_suffixes(name) if os.path.isfile(name + suffix)), None)
+    if os.path.dirname(name):
+        return None
+    suffixes = _program_suffixes(name)
+    for entry in os.environ.get("PATH", "").split(os.pathsep):
+        directory = entry.strip('"')
+        if not os.path.isabs(directory):
+            continue
+        for suffix in suffixes:
+            candidate = os.path.join(directory, name + suffix)
+            if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+                return candidate
+    return None
+
+
+# Sous Windows, seul l'executable : un `git.cmd` ferait interpreter les noms de fichiers du depot par cmd.exe.
+_GIT_PROGRAM = "git.exe" if os.name == "nt" else "git"
+# Aucun programme `core.fsmonitor`, aucun hook (`core.hooksPath` peut designer un dossier du contenu relu, et
+# git rafraichit l'index meme pour lire), pas d'ecriture opportuniste de l'index.
+_GIT_OPTIONS = ["--no-optional-locks", "-c", "core.fsmonitor=false", "-c", "core.hooksPath=" + os.devnull]
+# Un depot imbrique n'est pas ouvert : sa propre configuration designerait des programmes.
+_NO_SUBMODULE = "--ignore-submodules=all"
+# Pour `diff`, ni `diff.external`, ni pilote `diff.<nom>.command` ou `textconv`.
+_COMMAND_OPTIONS = {"status": [_NO_SUBMODULE], "diff": [_NO_SUBMODULE, "--no-ext-diff", "--no-textconv"]}
+
+
 def run_git(args: List[str], cwd: str, timeout: int = 20) -> Tuple[int, str]:
+    git = find_program(_GIT_PROGRAM)
+    if not git:
+        return 1, ""
+    args = args[:1] + _COMMAND_OPTIONS.get(args[0], []) + args[1:]
     try:
-        p = subprocess.run(["git"] + args, cwd=cwd, stdout=subprocess.PIPE,
-                           stderr=subprocess.DEVNULL, timeout=timeout)
-        return p.returncode, p.stdout.decode("utf-8", "replace")
+        process = subprocess.run([git] + _GIT_OPTIONS + args, cwd=cwd, stdout=subprocess.PIPE,
+                                 stderr=subprocess.DEVNULL, timeout=timeout)
+        return process.returncode, process.stdout.decode("utf-8", "replace")
     except (OSError, subprocess.SubprocessError, ValueError):   # git absent, dossier inexistant, delai depasse
         return 1, ""
 
@@ -206,6 +256,42 @@ def git_root(cwd: str) -> Optional[str]:
     if rc == 0 and out.strip():
         return out.strip()
     return None
+
+
+def canonical_path(path: str) -> str:
+    """Forme comparable d'un chemin : liens resolus, casse du systeme de fichiers."""
+    return os.path.normcase(os.path.realpath(path))
+
+
+def is_inside(root: str, path: str) -> bool:
+    """`path` designe, liens symboliques resolus, un fichier ou un dossier strictement sous `root`."""
+    real_root, real_path = canonical_path(root), canonical_path(path)
+    try:
+        return real_path != real_root and os.path.commonpath([real_root, real_path]) == real_root
+    except ValueError:
+        return False        # lecteurs differents sous Windows : hors de la racine
+
+
+def leaves_root_through_link(root: str, rel_path: str) -> bool:
+    """`rel_path`, ecrit sous la racine, designe par un lien un fichier qui n'y est pas. Un chemin ecrit hors
+    de la racine (`../`, donne a `--check`) est un choix de la personne et n'est pas concerne."""
+    written = os.path.normpath(rel_path).replace("\\", "/")
+    if os.path.isabs(written) or written == ".." or written.startswith("../"):
+        return False
+    return not is_inside(root, os.path.join(root, written))
+
+
+def git_common_dir(root: str) -> Optional[str]:
+    """Dossier git partage par un depot et ses worktrees, en forme comparable, ou None."""
+    rc, out = run_git(["rev-parse", "--git-common-dir"], root)
+    return canonical_path(os.path.join(root, out.strip())) if rc == 0 and out.strip() else None
+
+
+def git_worktrees(root: str) -> List[str]:
+    """Dossiers de travail que le depot de `root` declare."""
+    rc, out = run_git(["worktree", "list", "--porcelain"], root)
+    prefix = "worktree "
+    return [line[len(prefix):] for line in out.splitlines() if line.startswith(prefix)] if rc == 0 else []
 
 
 def git_changed_files(root: str) -> Tuple[Set[str], Set[str]]:
@@ -235,6 +321,8 @@ EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
 
 def content_fingerprint(root: str, rel_path: str) -> Optional[str]:
     """Empreinte du contenu d'un fichier, ou None s'il est illisible : ce qui a deja ete relu ne l'est pas deux fois."""
+    if leaves_root_through_link(root, rel_path):
+        return None
     try:
         with open(os.path.join(root, rel_path), "rb") as fh:
             return hashlib.sha256(fh.read()).hexdigest()
@@ -247,10 +335,13 @@ def git_head(root: str) -> Optional[str]:
     return out.strip() if rc == 0 and out.strip() else None
 
 
-def git_is_ancestor(root: str, commit: str) -> bool:
-    """Vrai si `commit` existe et appartient a l'historique de HEAD (pas de reecriture entre-temps)."""
-    rc, _ = run_git(["merge-base", "--is-ancestor", commit, "HEAD"], root)
-    return rc == 0
+def git_commit_in_history(root: str, commit_id) -> Optional[str]:
+    """Le commit `commit_id`, tel que git l'ecrit, s'il appartient a l'historique de HEAD (pas de reecriture
+    entre-temps), sinon None.
+
+    `commit_id` vient d'un fichier d'etat que le depot peut fournir : il est compare, jamais passe a git."""
+    rc, out = run_git(["rev-list", "HEAD"], root)
+    return next((line for line in out.split() if line == commit_id), None) if rc == 0 else None
 
 
 def git_files_since(root: str, base: str) -> Set[str]:
@@ -338,6 +429,9 @@ def load(root: str, rel_paths, changed_lines=None, new_files=None, max_bytes=600
         rel_norm = rel.replace("\\", "/")
         abspath = os.path.join(root, rel_norm)
         if not os.path.isfile(abspath):
+            continue
+        if leaves_root_through_link(root, rel_norm):
+            sys.stderr.write("superviseur : %s est un lien qui sort de la racine : non relu\n" % rel_norm)
             continue
         text = _read_text(abspath, max_bytes)
         if text is None:
