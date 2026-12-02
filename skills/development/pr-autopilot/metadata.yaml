@@ -9,7 +9,7 @@ description: >-
   correctif ou un lot de travail est fini dans un dépôt GitHub, même sans que le mot « PR » soit
   prononcé : « c'est fini », « livre », « pousse », « ouvre la PR », « merge quand c'est vert »,
   « fusionne », une CI rouge à réparer sur une PR ouverte, ou des PR à fusionner dans l'ordre.
-version: 0.1.0
+version: 0.2.0
 status: experimental
 category: development
 tags:
