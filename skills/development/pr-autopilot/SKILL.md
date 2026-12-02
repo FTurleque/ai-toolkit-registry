@@ -10,7 +10,7 @@ description: >-
   correctif ou un lot de travail est fini dans un dépôt GitHub, même sans que le mot « PR » soit
   prononcé : « c'est fini », « livre », « pousse », « ouvre la PR », « merge quand c'est vert »,
   « fusionne », une CI rouge à réparer sur une PR ouverte, ou des PR à fusionner dans l'ordre.
-version: 0.1.0
+version: 0.2.0
 status: experimental
 category: development
 tags:
@@ -171,14 +171,29 @@ Dès que la fusion est constatée (état `MERGED` de la PR) :
    le worktree qui les contient : signale-les.
 3. **Supprime la branche distante** si GitHub ne l'a pas déjà fait.
 4. **Supprime le worktree** puis la **branche locale**. Si ta propre session travaille dans ce
-   worktree, ne touche ni au worktree ni à sa branche : l'application de bureau archive le worktree
-   de la session à la fermeture de la PR ; ailleurs, donne les deux commandes à l'utilisateur.
+   worktree, ne touche ni au worktree ni à sa branche, et n'archive pas la session pour les faire
+   disparaître : donne les deux commandes à l'utilisateur, à lancer quand le travail est clos.
 5. **Ne supprime rien en cas de doute** : une branche qui porte un commit non fusionné ou une
    modification en cours se signale, avec ce qu'elle contient.
 
+## Sessions : jamais archivées avant la clôture
+
+Une PR fusionnée ne clôt pas le travail. Le travail est clos quand le changement (OpenSpec archivé,
+tâches faites) ou le sprint (chaque clause de son critère de sortie contrôlée) l'est réellement.
+
+- N'archive jamais une session, la tienne ou une autre, sans demande de l'utilisateur.
+- N'active jamais l'archivage automatique à la fermeture d'une PR. Dans l'application de bureau,
+  quand tu rattaches une PR, lis `get_status` : si `auto_archive_on_close` est vrai, passe-le à
+  faux avec `set_monitor` et dis-le en une ligne.
+- Les mêmes règles valent pour les sessions que tu lances : écris-les dans leur consigne.
+
 ## 7. Compte rendu
 
-Termine par un compte rendu court : lien de la PR, commit de fusion, corrections faites pendant la
+Commence par un verdict sans ambiguïté, que l'utilisateur lise sans avoir à demander : « Terminé »
+ou « Pas terminé », avec pour le second ce qui reste, qui le fait et ce qui te réveillera. Une PR
+ouverte, une session encore au travail ou une clause non contrôlée donnent « Pas terminé ».
+
+Puis, brièvement : lien de la PR, commit de fusion, corrections faites pendant la
 CI, ménage effectué, et ce qui reste à l'utilisateur (réglage refusé, revue humaine attendue,
 vérification manuelle). Si la fusion n'a pas eu lieu, dis exactement ce qui l'attend et, si rien ne
 te réveillera, la phrase de relance (« dis « suite » quand … »).
