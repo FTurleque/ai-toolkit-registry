@@ -558,6 +558,41 @@ def _network_convention_path(bench: Bench) -> None:
     bench.expect(not reached, "chemin reseau soumis au disque : %s" % reached)
 
 
+# Note les arguments recus par git quand la base de relecture vient d'un fichier d'etat.
+_STATE_PROBE = """
+import json, sys
+sys.path.insert(0, sys.argv[1])
+import runner, source
+received = []
+real_run_git = source.run_git
+def spy(args, cwd, timeout=20):
+    received.extend(str(arg) for arg in args)
+    return real_run_git(args, cwd, timeout)
+source.run_git = spy
+bases = [runner._base_ref(sys.argv[2], {"head": value}, "") for value in json.loads(sys.argv[3])]
+print(json.dumps({"received": received, "bases": bases}))
+"""
+
+
+def _state_head_not_passed_to_git(bench: Bench) -> None:
+    """Le commit memorise dans un fichier d'etat, que le depot peut fournir, n'est jamais un argument de git."""
+    project = bench.repo("project", {"b.py": CLEAN})
+    head = subprocess.run(["git", "-C", project, "rev-parse", "HEAD"], env=bench.sandbox.env, check=True,
+                          stdout=subprocess.PIPE).stdout.decode("ascii").strip()
+    values = ["--planted-option", "planted-revision", 5, head]
+    engine_dir = os.path.join(os.path.dirname(bench.sandbox.script), "supervisor")
+    process = subprocess.run([sys.executable, "-c", _STATE_PROBE, engine_dir, project, json.dumps(values)],
+                             env=bench.sandbox.env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
+    answer = json.loads(process.stdout.decode("utf-8", "replace") or "null")
+    bench.expect(answer is not None, "un `head` d'etat inattendu fait planter : %s"
+                 % process.stderr.decode("utf-8", "replace").strip()[-160:])
+    if answer is None:
+        return
+    passed = [str(value) for value in values if str(value) in answer["received"]]
+    bench.expect(not passed, "valeurs du fichier d'etat passees a git : %s" % passed)
+    bench.expect(answer["bases"] == [None, None, None, head], "base retenue : %s" % answer["bases"])
+
+
 CHECKS = (
     ("perimetre/depot_tiers", _foreign_repository),
     ("perimetre/faux_lien_git", _forged_git_link),
@@ -569,6 +604,7 @@ CHECKS = (
     ("git/second_rideau", _git_second_line),
     ("git/hook_versionne", _versioned_index_hook),
     ("git/depot_imbrique", _embedded_repository),
+    ("git/etat_du_depot", _state_head_not_passed_to_git),
     ("configuration/conventions_confinees", _convention_files_confined),
     ("configuration/coupures_utilisateur", _user_switches_win),
     ("check/relecteur", _manual_check_reviewer),

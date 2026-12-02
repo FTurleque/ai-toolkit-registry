@@ -335,10 +335,13 @@ def git_head(root: str) -> Optional[str]:
     return out.strip() if rc == 0 and out.strip() else None
 
 
-def git_is_ancestor(root: str, commit: str) -> bool:
-    """Vrai si `commit` existe et appartient a l'historique de HEAD (pas de reecriture entre-temps)."""
-    rc, _ = run_git(["merge-base", "--is-ancestor", commit, "HEAD"], root)
-    return rc == 0
+def git_commit_in_history(root: str, commit_id) -> Optional[str]:
+    """Le commit `commit_id`, tel que git l'ecrit, s'il appartient a l'historique de HEAD (pas de reecriture
+    entre-temps), sinon None.
+
+    `commit_id` vient d'un fichier d'etat que le depot peut fournir : il est compare, jamais passe a git."""
+    rc, out = run_git(["rev-list", "HEAD"], root)
+    return next((line for line in out.split() if line == commit_id), None) if rc == 0 else None
 
 
 def git_files_since(root: str, base: str) -> Set[str]:

@@ -10,6 +10,8 @@ import acceptance
 
 # Cles de premier niveau qu'une configuration de projet ne peut pas fixer (voir _drop_untrusted_keys).
 PROJECT_FORBIDDEN_KEYS = ("external_tools", "log_dir")
+# Dossier de Claude Code, dans le profil de l'utilisateur comme a la racine d'un projet.
+CLAUDE_DIR = ".claude"
 # Sous-dossier des rapports, relatif a la racine Git du projet (cle `log_subdir`).
 DEFAULT_LOG_SUBDIR = "docs/rapport-supervisor"
 _GLOB_CHARS = "*?[]"
@@ -50,7 +52,7 @@ DEFAULTS = {
     "excluded_dirs": [
         ".git", "target", "build", "out", "bin", "dist", "node_modules", ".venv",
         "venv", "__pycache__", ".idea", ".gradle", ".mvn", "generated", "vendor",
-        ".claude", ".github",
+        CLAUDE_DIR, ".github",
     ],
     "llm": {
         "enabled": True,
@@ -199,7 +201,7 @@ def _merge_project_config(data: dict, path: str, user_dir: str) -> dict:
 
 def user_config_dir() -> str:
     """Dossier de configuration de Claude Code de la personne qui lance le superviseur."""
-    return os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(os.path.expanduser("~"), ".claude")
+    return os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(os.path.expanduser("~"), CLAUDE_DIR)
 
 
 def load_config(project_dir: str, user_dir: str, script_dir: str = "") -> Config:
@@ -215,7 +217,7 @@ def load_config(project_dir: str, user_dir: str, script_dir: str = "") -> Config
         if os.path.isfile(path):
             trusted = _deep_merge(trusted, _read_json(path))
     merged = trusted
-    for path in (os.path.join(project_dir, ".claude", "supervisor.config.json"),
+    for path in (os.path.join(project_dir, CLAUDE_DIR, "supervisor.config.json"),
                  os.path.join(project_dir, ".supervisor.json")):
         if os.path.isfile(path):
             merged = _merge_project_config(merged, path, user_dir)

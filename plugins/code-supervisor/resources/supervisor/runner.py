@@ -20,7 +20,7 @@ import report as report_mod
 from config import DEFAULT_LOG_SUBDIR, DEFAULTS, Config, load_config, normalize_log_subdir, user_config_dir
 from model import sort_findings
 from source import (EMPTY_TREE, canonical_path, content_fingerprint, git_changed_lines, git_commit_before,
-                    git_common_dir, git_head, git_is_ancestor, git_root, git_worktrees, is_inside, load, run_git)
+                    git_commit_in_history, git_common_dir, git_head, git_root, git_worktrees, is_inside, load, run_git)
 
 # Dossier de `supervisor.py` : configuration livree a cote du script et fixtures de l'auto-test.
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -146,7 +146,7 @@ def _base_ref(root: str, state: dict, transcript_path: str):
     seul l'etat non commite est relu."""
     stored = state.get("head")
     if stored:
-        return stored if git_is_ancestor(root, stored) else None
+        return git_commit_in_history(root, stored)
     stamp = _session_start(transcript_path) if transcript_path else None
     if not stamp:
         return None
