@@ -21,6 +21,12 @@ Mise à jour recommandée sans attendre.
 - **Liens** : un lien du dépôt qui sort de la racine n'est pas relu, et un lien déposé dans le dossier de rapport n'est pas suivi à l'écriture.
 - Tests : suite `security` (rejouée en CI) et suite `isolation` sur option, avec le vrai CLI et sans appel au modèle.
 
+### Modifié — skill `pr-autopilot` 0.2.0 : les sessions restent ouvertes
+
+- Le skill n'archive aucune session sans demande et coupe l'archivage automatique à la fermeture d'une PR quand il le trouve actif : une PR fusionnée ne clôt pas le travail.
+- Le compte rendu commence par « Terminé » ou « Pas terminé », avec ce qui reste.
+- Le worktree de la session en cours reste en place ; les commandes de suppression sont données à l'utilisateur.
+
 ### Ajouté — `openspec` 1.1.0 : les commandes courtes
 
 - Le plugin livre aussi les 12 commandes OpenSpec, enregistrées sous `/openspec:propose`, `/openspec:apply`, `/openspec:archive`…, équivalents des `/opsx:*` qu'écrit `openspec init` dans un projet. Leurs renvois `/opsx:<id>` sont réécrits en `/openspec:<id>`.

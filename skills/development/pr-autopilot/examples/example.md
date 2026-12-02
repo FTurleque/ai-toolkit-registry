@@ -29,7 +29,8 @@ CI par une règle de dépôt, avec la fusion automatique de GitHub désactivée.
    n'est pas une option.
 4. **Ménage.** PR à l'état `MERGED`, tête locale égale au dernier commit de la PR, aucune
    modification en cours : branche distante supprimée par GitHub, branche par défaut locale avancée,
-   worktree archivé par l'application à la fermeture de la PR.
+   commandes de suppression du worktree de la session données à l'utilisateur, session laissée
+   ouverte.
 5. **Compte rendu.** Lien de la PR, commit de fusion, corrections faites, et reste à faire de
    l'utilisateur (réglages de publication, première étiquette de version).
 

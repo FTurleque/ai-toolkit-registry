@@ -62,7 +62,9 @@ Dans l'application de bureau Claude, le skill s'appuie sur le suivi des PR de l'
 - **Pas de surveillance en boucle** : le skill ne sonde pas la CI à intervalles ; il compte sur les
   événements de l'environnement ou sur la fusion automatique de GitHub.
 - **Revue humaine obligatoire** : le skill ne fusionne pas à la place d'un relecteur exigé.
-- **Worktree de la session en cours** : il ne peut pas le supprimer lui-même ; l'application de
-  bureau l'archive à la fermeture de la PR, ailleurs la commande est donnée à l'utilisateur.
+- **Worktree de la session en cours** : il ne le supprime pas ; la commande est donnée à
+  l'utilisateur, à lancer quand le travail est clos.
+- **Sessions** : le skill n'en archive aucune et coupe l'archivage automatique à la fermeture d'une
+  PR.
 - **Statut `experimental`** : enchaînement exercé sur un dépôt réel (voir l'exemple) avant d'être
   écrit en skill ; le skill lui-même n'a pas encore livré une PR de bout en bout.
