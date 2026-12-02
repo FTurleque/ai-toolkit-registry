@@ -17,10 +17,10 @@ import acceptance
 import engine
 import llm
 import report as report_mod
-from config import DEFAULT_LOG_SUBDIR, DEFAULTS, Config, load_config, normalize_log_subdir
+from config import DEFAULT_LOG_SUBDIR, DEFAULTS, Config, load_config, normalize_log_subdir, user_config_dir
 from model import sort_findings
-from source import (EMPTY_TREE, content_fingerprint, git_changed_lines, git_commit_before, git_head, git_is_ancestor, git_root,
-                    load, run_git)
+from source import (EMPTY_TREE, canonical_path, content_fingerprint, git_changed_lines, git_commit_before,
+                    git_common_dir, git_head, git_is_ancestor, git_root, git_worktrees, is_inside, load, run_git)
 
 # Dossier de `supervisor.py` : configuration livree a cote du script et fixtures de l'auto-test.
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -54,7 +54,17 @@ def read_state(path: str) -> dict:
     return stored
 
 
+def _is_planted_link(path: str) -> bool:
+    """Un lien depose dans le dossier de rapport ferait ecrire la ou il pointe : il n'est pas suivi."""
+    if not os.path.islink(path):
+        return False
+    sys.stderr.write("superviseur : %s est un lien, non ecrit\n" % path)
+    return True
+
+
 def write_state(path: str, state: dict) -> None:
+    if _is_planted_link(path):
+        return
     try:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as fh:
@@ -168,7 +178,7 @@ def _write_self_ignore(directory: str) -> None:
     """Un rapport n'a pas vocation a etre commite : le dossier s'ignore lui-meme (le `*` couvre
     aussi ce .gitignore), sans toucher au .gitignore du projet supervise."""
     ignore = os.path.join(directory, ".gitignore")
-    if os.path.exists(ignore):
+    if os.path.lexists(ignore):        # un lien, meme sans cible, n'est pas suivi
         return
     try:
         with open(ignore, "w", encoding="utf-8") as fh:
@@ -178,27 +188,33 @@ def _write_self_ignore(directory: str) -> None:
                          % (ignore, err))
 
 
-def project_root(cwd, project_dir) -> str:
-    """Racine du projet supervise : racine Git du dossier courant de la session, sinon celle de
-    `project_dir` (CLAUDE_PROJECT_DIR), sinon `project_dir`, `cwd` ou le dossier courant du processus.
+def _belongs_to_project(root: str, project: str) -> bool:
+    """`root` est un dossier de travail du depot de `project` : meme dossier git commun, et dossier que ce
+    depot declare. Le second controle ecarte un dossier qui se dit lie au projet par un fichier `.git`."""
+    common = git_common_dir(project)
+    if common is None or git_common_dir(root) != common:
+        return False
+    return canonical_path(root) in {canonical_path(path) for path in [project] + git_worktrees(project)}
 
-    Configuration de projet, rapports, etat de session et diff partent tous de cette racine : une session
-    qui change de dossier courant garde le meme dossier de rapport et le meme etat."""
-    for candidate in (cwd, project_dir):
-        root = git_root(candidate) if candidate else None
-        if root:
+
+def project_root(cwd, project_dir):
+    """Racine supervisee, ou None sans `project_dir` (CLAUDE_PROJECT_DIR) : la racine Git de `cwd` si elle
+    est le projet ou un worktree de son depot, sinon celle du projet, ou `project_dir` hors depot Git.
+
+    Aucun autre depot n'est supervise : le superviseur n'y lit ni etat git ni configuration et n'y ecrit
+    rien. Configuration de projet, rapports, etat de session et diff partent tous de cette racine."""
+    if not project_dir:
+        return None
+    project = git_root(project_dir)
+    if not project:
+        return project_dir
+    root = git_root(cwd) if cwd else None
+    if root and root != project:
+        if _belongs_to_project(root, project):
             return root
-    return project_dir or cwd or os.getcwd()
-
-
-def _is_inside(root: str, path: str) -> bool:
-    """`path` designe, liens symboliques resolus, un dossier strictement sous `root`."""
-    real_root = os.path.normcase(os.path.realpath(root))
-    real_path = os.path.normcase(os.path.realpath(path))
-    try:
-        return real_path != real_root and os.path.commonpath([real_root, real_path]) == real_root
-    except ValueError:
-        return False        # lecteurs differents sous Windows : hors de la racine
+        sys.stderr.write("superviseur : %s n'est ni le depot du projet ni un de ses worktrees : non supervise\n"
+                         % root)
+    return project
 
 
 def outside_log_dir(root: str) -> str:
@@ -213,10 +229,10 @@ def confined_log_dir(root: str, value) -> str:
     symboliques du depot viennent du depot supervise : ils ne doivent jamais faire ecrire ailleurs."""
     subdir = normalize_log_subdir(value)
     directory = os.path.join(root, *subdir.split("/")) if subdir else None
-    if directory and _is_inside(root, directory):
+    if directory and is_inside(root, directory):
         return directory
     default = os.path.join(root, *DEFAULT_LOG_SUBDIR.split("/"))
-    if _is_inside(root, default):
+    if is_inside(root, default):
         sys.stderr.write("superviseur : log_subdir %r refuse (sous-dossier relatif de la racine du projet attendu, "
                          "sans '..', sans '.git', sans lien qui en sort) ; rapports dans %s\n"
                          % (value, DEFAULT_LOG_SUBDIR))
@@ -305,6 +321,8 @@ def _record_round(state: dict, signature: str, blocked: bool, seen_rounds: int,
 
 def _write_report(logs: str, result: dict, blocked: bool, session_id: str, round_no: int) -> str:
     report_file = os.path.join(logs, "rapport-%s.md" % time.strftime("%Y%m%d-%H%M%S"))
+    if _is_planted_link(report_file):
+        return "(rapport non ecrit)"
     try:
         text = report_mod.full_report(result["findings"], result["files"], result["counts"],
                                       result["verdict"], blocked, session_id, round_no, result["accepted"])
@@ -356,8 +374,10 @@ def hook_main() -> int:
         return 0
 
     root = project_root(payload.get("cwd"), os.environ.get("CLAUDE_PROJECT_DIR"))
-    user_dir = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(os.path.expanduser("~"), ".claude")
-    cfg = load_config(root, user_dir, HERE)
+    if root is None:
+        sys.stderr.write("superviseur : CLAUDE_PROJECT_DIR absent, rien n'est supervise\n")
+        return 0
+    cfg = load_config(root, user_config_dir(), HERE)
     if not cfg["enabled"]:
         return 0
 
@@ -410,10 +430,10 @@ def _review_explicit(argv, explicit, root: str, cfg):
 
 
 def cli_main(argv) -> int:
-    project_dir = os.environ.get("CLAUDE_PROJECT_DIR")
-    root = project_root(project_dir or os.getcwd(), project_dir)
-    user_dir = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(os.path.expanduser("~"), ".claude")
-    cfg = load_config(root, user_dir, HERE)
+    # Relecture demandee a la main : sans CLAUDE_PROJECT_DIR, le projet est le dossier d'ou elle est lancee.
+    project_dir = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
+    root = project_root(project_dir, project_dir)
+    cfg = load_config(root, user_config_dir(), HERE)
     explicit = [a for a in argv if not a.startswith("-")]
     if explicit:
         files, findings, verdict, accepted = _review_explicit(argv, explicit, root, cfg)

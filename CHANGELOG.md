@@ -9,6 +9,18 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Sécurité — `code-supervisor` 1.5.0 : le dépôt relu n'est pas une source de confiance
+
+Mise à jour recommandée sans attendre.
+
+- **Périmètre** : le hook ne supervise que le dépôt du projet (`CLAUDE_PROJECT_DIR`) et ses worktrees. Depuis tout autre dépôt, c'est le projet qui est supervisé ; sans `CLAUDE_PROJECT_DIR`, rien ne l'est. Un sous-module ou un dépôt imbriqué n'est plus supervisé comme dépôt à part.
+- **Relecteur** : `claude -p` est lancé d'un dossier à part et ne charge du dépôt relu ni réglages, ni hooks, ni permissions, ni serveurs MCP, ni skills, ni `CLAUDE.md`. Il n'a que `Read`, `Grep` et `Glob`, et ne lit que le dépôt relu et son propre dossier, sauf règle `permissions.allow` de l'utilisateur.
+- **git** : hooks, `core.fsmonitor`, `diff.external`, pilotes `diff` et `textconv` coupés à chaque appel ; les dépôts imbriqués ne sont pas ouverts.
+- **Programmes** : `git` et `claude` sont cherchés dans les seules entrées absolues du `PATH`, jamais dans le dossier courant. Sous Windows, un outil de `external_tools` nommé sans chemin n'est plus pris dans le dépôt relu : écrire `.\outil` pour un script du dépôt.
+- **Configuration de projet** : `enabled` et `llm.enabled` coupés par l'utilisateur le restent ; `llm.convention_files` est confiné à la racine supervisée, hors `.git` ; `llm.model` n'accepte qu'un nom de modèle.
+- **Liens** : un lien du dépôt qui sort de la racine n'est pas relu, et un lien déposé dans le dossier de rapport n'est pas suivi à l'écriture.
+- Tests : suite `security` (rejouée en CI) et suite `isolation` sur option, avec le vrai CLI et sans appel au modèle.
+
 ### Ajouté — `openspec` 1.1.0 : les commandes courtes
 
 - Le plugin livre aussi les 12 commandes OpenSpec, enregistrées sous `/openspec:propose`, `/openspec:apply`, `/openspec:archive`…, équivalents des `/opsx:*` qu'écrit `openspec init` dans un projet. Leurs renvois `/opsx:<id>` sont réécrits en `/openspec:<id>`.

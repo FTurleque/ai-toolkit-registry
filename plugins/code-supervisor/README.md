@@ -82,10 +82,11 @@ agent termine sa reponse
         v
 hook Stop / SubagentStop  -->  resources/supervisor.py
                                  |
+                                 |- racine : le depot du projet ou un de ses worktrees, rien d'autre
                                  |- perimetre : git status + commits depuis la derniere passe de la session
                                  |- lignes modifiees : git diff -U0
                                  |- couche 1 : analyse statique portable, sans dependance
-                                 |- couche 2 : relecture par modele (claude -p, hooks desactives)
+                                 |- couche 2 : relecture par modele (claude -p isole du depot relu)
                                  v
                         CRITICAL ?  --oui-->  decision "block" + consignes  -->  l'agent corrige
                              |
@@ -98,6 +99,29 @@ Deux couches, parce qu'elles ne savent pas les memes choses. La couche statique 
 et gratuite : elle mesure ce qui se mesure. La couche modele juge ce qui ne se mesure pas — est-ce
 que ce nom decrit vraiment la chose, est-ce que ce diff casse un appelant, est-ce que ca reinvente
 ce qui existe deja dans le depot.
+
+---
+
+## Ce qui est de confiance
+
+Votre configuration (`~/.claude`) et celle livree avec le plugin sont de confiance. Le depot relu ne l'est pas :
+un worktree peut porter la branche d'un inconnu.
+
+| Sujet | Regle |
+|---|---|
+| Depot supervise | le projet de la session (`CLAUDE_PROJECT_DIR`) et ses worktrees. Le hook compare leur dossier git commun avant tout `git status`, `git diff`, lecture de configuration ou ecriture de rapport. Depuis un autre depot (clone, sous-module, depot imbrique), c'est le projet qui est supervise. Sans `CLAUDE_PROJECT_DIR`, le hook ne fait rien |
+| Projet hors depot Git | le dossier du projet est relu d'apres les fichiers ecrits pendant la session ; aucun depot qu'il contient n'est interroge |
+| Relecteur | `claude -p` lance depuis `~/.claude/code-supervisor/reviewer`, avec vos seuls reglages (`--setting-sources user`), sans hook, sans serveur MCP, avec `Read`, `Grep` et `Glob` seulement. Le depot relu lui est ouvert en lecture : ni ses reglages, ni ses skills, ni son `CLAUDE.md` ne sont charges. Vos regles `permissions.allow` s'appliquent : sans regle qui l'elargisse, il ne lit que ce depot et son propre dossier |
+| git | `core.fsmonitor`, les hooks git, `diff.external`, les pilotes `diff` et `textconv`, l'ouverture des depots imbriques et l'ecriture opportuniste de l'index sont coupes a chaque appel. Les filtres `clean` de la configuration git d'un depot ne peuvent pas l'etre : c'est la regle du depot supervise qui les tient a distance |
+| Programmes | `git` (sous Windows, un `git.exe`) et `claude` sont cherches dans les entrees absolues du `PATH`, jamais dans le dossier courant. `llm.cli` est un nom de programme ou un chemin absolu |
+| Liens et fichiers lus | un lien du depot qui sort de la racine n'est ni relu ni donne au relecteur, et un lien depose dans le dossier de rapport n'est pas suivi a l'ecriture. `llm.convention_files` ne lit ni hors de la racine ni sous `.git` |
+
+**La configuration git du projet reste la votre** : ses filtres `clean` s'executent a chaque `git status` ou
+`git diff`. Ne travaillez pas dans un dossier dont le `.git` ne vient pas de vous (archive recue, copie d'un autre
+poste) ; un depot que vous avez clone vous-meme n'en apporte pas.
+
+**`--check` s'execute dans le depot que vous designez** : `CLAUDE_PROJECT_DIR`, ou a defaut le dossier courant. Les
+regles ci-dessus s'appliquent, sauf celle du depot supervise : aucun depot n'est ecarte, c'est vous qui choisissez.
 
 ---
 
@@ -194,16 +218,18 @@ Fusion du plus general au plus specifique : valeurs du code, `supervisor.config.
 du moteur, `~/.claude/supervisor.config.json`, puis `<projet>/.claude/supervisor.config.json`
 (ou `<projet>/.supervisor.json`).
 
-`<projet>` designe la **racine Git** du dossier courant de la session (a defaut, celle de
-`CLAUDE_PROJECT_DIR`, puis ce dossier lui-meme hors depot Git). Une session qui travaille dans un
-sous-dossier lit la meme configuration, ecrit dans le meme dossier de rapport et retrouve le meme etat.
+`<projet>` designe la **racine supervisee** : la racine Git du dossier courant de la session quand c'est un
+worktree du depot du projet, sinon celle de `CLAUDE_PROJECT_DIR` (ou ce dossier lui-meme hors depot Git). Une
+session qui travaille dans un sous-dossier lit la meme configuration, ecrit dans le meme dossier de rapport et
+retrouve le meme etat.
 
-> **Securite.** Le depot supervise n'est pas une source de confiance : un projet clone peut ne pas
-> etre le votre. La configuration du **projet** ne peut donc pas fixer `external_tools`, `llm.cli`
+> **Securite.** La configuration du **projet** ne peut pas fixer `external_tools`, `llm.cli`
 > ni `log_dir` (ils designent un programme a lancer ou un emplacement d'ecriture libre). Ces cles sont
 > ignorees, avec un avertissement sur la sortie d'erreur ; declarez-les dans
-> `~/.claude/supervisor.config.json` si c'est voulu. Tous les autres reglages restent surchargeables
-> projet par projet.
+> `~/.claude/supervisor.config.json` si c'est voulu. Elle ne peut pas non plus rallumer ce que vous coupez :
+> `enabled: false` et `llm.enabled: false`, dans votre configuration ou celle du moteur, l'emportent. Les autres
+> reglages, `llm.on_subagent_stop`, `llm.code_files_only` et `llm.min_changed_lines` compris, restent
+> surchargeables projet par projet.
 >
 > **Pourquoi un shell pour `external_tools`.** La commande est la votre, ecrite dans votre configuration :
 > meme confiance que la commande du hook dans `settings.json`. Elle est lancee par un shell (`&&`, redirections
@@ -219,7 +245,8 @@ sous-dossier lit la meme configuration, ecrit dans le meme dossier de rapport et
 | `never_block_categories` | categories qui n'arretent jamais l'agent, ex. `["nommage","convention"]` |
 | `max_block_rounds` | nombre maximal de renvois pour un **meme** lot de problemes (3). Au-dela, avertissement sans blocage |
 | `thresholds` | tous les seuils : complexite, longueur, parametres, imbrication, taille du bloc duplique |
-| `llm.enabled`, `llm.model` | couche modele : la couper, ou changer de modele (`sonnet` par defaut) |
+| `llm.enabled`, `llm.model` | couche modele : la couper, ou changer de modele (`sonnet` par defaut). `llm.model` n'accepte qu'un nom de modele (lettres, chiffres, `. _ : / @ [ ] -`), sinon le defaut s'applique avec un avertissement |
+| `llm.convention_files` | fichiers de conventions donnes au relecteur (les trois premiers qui existent). Chemins sous la racine supervisee et hors de `.git` seulement : tout autre, liens symboliques resolus, est ignore avec un avertissement |
 | `llm.timeout_seconds` | delai de la revue par modele (180 s). Avec `time_budget_seconds` (45 s), il doit rester sous le timeout du hook, 300 s : au-dela, Claude Code interrompt le hook et la passe ne rend rien. Un depassement est annonce dans le verdict (« delai de N s depasse ») |
 | `llm.min_changed_lines` | pas de revue par modele sous ce nombre de lignes modifiees, un fichier nouveau comptant en entier. `0` par defaut : revue a chaque passe |
 | `llm.code_files_only` | `true` : pas de revue par modele quand aucun fichier relu n'est dans un langage a analyse structurelle (un diff de JSON, YAML ou SQL seul). `false` par defaut |
@@ -263,6 +290,8 @@ ete mesure ; il est plus eleve par jeton. Pour reduire le nombre d'appels, dans 
 - **Pas de boucle.** Le drapeau `stop_hook_active` est respecte, et un meme lot de problemes ne
   peut renvoyer l'agent que `max_block_rounds` fois : ensuite il est signale sans blocage.
 - **Pas de recursion.** Le relecteur est lance avec les hooks desactives et une variable de garde.
+- **Rien du depot relu ne s'execute**, hors de ce que font les outils que vous declarez (`external_tools`). Voir
+  [Ce qui est de confiance](#ce-qui-est-de-confiance).
 - **Pas de jugement sur du code non touche.** Seules les lignes du diff sont evaluees, plus les
   fonctions qui les contiennent. Un fichier nouveau est lu en entier.
 - **Pas de relecture du deja relu.** Le superviseur retient, par session, le commit de la derniere
@@ -317,8 +346,15 @@ Priorite : `log_dir` (configuration utilisateur ou du moteur, chemin libre), pui
 - **Tests de caracterisation.** Les suites `hook`, `rules` et `install` figent le comportement, defauts
   compris. Seule `precision` affirme un resultat (aucun CRITICAL sur du code propre), et seulement sur les
   motifs de son corpus.
-- **Couche modele testee sur option.** La suite `llm` (`SUPERVISOR_LLM_IT=1`) l'exerce avec le vrai CLI ;
-  la CI ne la lance pas, et une reponse de modele varie d'un passage a l'autre.
+- **Couche modele testee sur option.** La suite `llm` (`SUPERVISOR_LLM_IT=1`) l'exerce avec le vrai CLI,
+  et la suite `isolation` (`SUPERVISOR_CLI_IT=1`) verifie sans appel au modele ce que le relecteur charge du
+  depot ; la CI ne lance ni l'une ni l'autre, et une reponse de modele varie d'un passage a l'autre. Une mise a
+  jour de Claude Code est le moment de relancer `isolation`.
+- **Le relecteur lit un contenu non fiable.** Un diff peut contenir des consignes adressees au modele. Elles ne
+  lui donnent aucun outil de plus, mais elles peuvent fausser son verdict.
+- **`external_tools` s'execute dans le depot supervise.** Un linter y charge la configuration, les greffons et les
+  dependances du depot : n'en declarez pas si vous relisez du code que vous n'executeriez pas. Sous Windows, un
+  programme nomme sans chemin est pris dans le `PATH` ; un script du depot se designe par `.\outil`.
 - **`--check` sans chemin appelle aussi le modele**, meme sans `--llm` ; `SUPERVISOR_NO_LLM=1` l'evite.
 
 ---
@@ -332,6 +368,7 @@ Priorite : `log_dir` (configuration utilisateur ou du moteur, chemin libre), pui
 | Anti-boucle sur 5 passes du meme lot | blocage 3 fois, puis avertissement, stable |
 | Gardes `stop_hook_active`, anti-recursion, hors depot git, auto-supervision | sortie vide, aucun effet |
 | Chaine de bout en bout avec la couche modele | suite `llm`, vrai CLI et `haiku` : bug detecte, diff propre sans CRITICAL, session absente, delai depasse et sortie non JSON sans blocage |
+| Frontiere de confiance | suite `security` : depots jetables a temoins inoffensifs, aucun temoin execute. Suite `isolation`, Windows et Claude Code 2.1.292 : rien du depot relu n'est charge par le relecteur |
 | CRITICAL en usage reel (526 passes, trois projets) | 67 constats distincts relus : faux positifs corriges dans six motifs, cas de corpus pour chacun |
 | Justesse des CRITICAL | suite `precision` : aucun CRITICAL sur 8 fichiers propres en six langages |
 | Surfaces | exerce dans Claude Code seulement (installation manuelle, onglet Code de l'application de bureau compris). Non declarees : `claude-desktop` (mode Cowork), `claude-ai` et `claude-api`, ou les hooks ne s'executent pas |
