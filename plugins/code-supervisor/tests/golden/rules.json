@@ -2001,6 +2001,11 @@
   "file": [],
   "lines": []
  },
+ "defaut|tout|js/division_in_regex.js": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|js/dup/CrossRef.js": {
   "blocks": [],
   "file": [],
@@ -2210,6 +2215,11 @@
     null
    ]
   ]
+ },
+ "defaut|tout|js/types/Ratios.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
  },
  "defaut|tout|js/types/Shapes.ts": {
   "blocks": [],
@@ -4906,6 +4916,11 @@
   "file": [],
   "lines": []
  },
+ "defaut|un_sur_sept|js/division_in_regex.js": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|un_sur_sept|js/dup/CrossRef.js": {
   "blocks": [],
   "file": [],
@@ -5059,6 +5074,11 @@
     null
    ]
   ]
+ },
+ "defaut|un_sur_sept|js/types/Ratios.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
  },
  "defaut|un_sur_sept|js/types/Shapes.ts": {
   "blocks": [],
@@ -10591,6 +10611,191 @@
   "naming": [],
   "security": []
  },
+ "extra|defaut|js/division_in_regex.js": {
+  "function_bugs": [
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    19,
+    21,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "function ratioOfCall(items) {",
+    "ratioOfCall"
+   ],
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    23,
+    25,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "function ratioOfIndex(rows, count) {",
+    "ratioOfIndex"
+   ],
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    27,
+    30,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "function ratioAcrossLines(subtotal, count) {",
+    "ratioAcrossLines"
+   ],
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    32,
+    34,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "function ratioAfterIncrement(cursor, count) {",
+    "ratioAfterIncrement"
+   ],
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    36,
+    38,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "function ratioOfWordEndingLikeKeyword(returned, count) {",
+    "ratioOfWordEndingLikeKeyword"
+   ],
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    40,
+    42,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "function ratioOfPropertyNamedLikeKeyword(stats, count) {",
+    "ratioOfPropertyNamedLikeKeyword"
+   ]
+  ],
+  "function_quality": [],
+  "functions": [
+   [
+    "assertShape",
+    2,
+    6,
+    [
+     "text"
+    ],
+    "",
+    "function",
+    "",
+    4,
+    "ccd9f412"
+   ],
+   [
+    "markers",
+    8,
+    16,
+    [
+     "raw"
+    ],
+    "",
+    "function",
+    "",
+    8,
+    "1d0a514f"
+   ],
+   [
+    "ratioOfCall",
+    19,
+    21,
+    [
+     "items"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "b1009d17"
+   ],
+   [
+    "ratioOfIndex",
+    23,
+    25,
+    [
+     "rows",
+     "count"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "f51291d3"
+   ],
+   [
+    "ratioAcrossLines",
+    27,
+    30,
+    [
+     "subtotal",
+     "count"
+    ],
+    "",
+    "function",
+    "",
+    3,
+    "8b9952c0"
+   ],
+   [
+    "ratioAfterIncrement",
+    32,
+    34,
+    [
+     "cursor",
+     "count"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "c4672a9c"
+   ],
+   [
+    "ratioOfWordEndingLikeKeyword",
+    36,
+    38,
+    [
+     "returned",
+     "count"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "b04735c3"
+   ],
+   [
+    "ratioOfPropertyNamedLikeKeyword",
+    40,
+    42,
+    [
+     "stats",
+     "count"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "8d90cb45"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|defaut|js/dup/CrossRef.js": {
   "function_bugs": [],
   "function_quality": [],
@@ -10910,6 +11115,41 @@
     "s"
    ]
   ],
+  "security": []
+ },
+ "extra|defaut|js/types/Ratios.ts": {
+  "function_bugs": [
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    2,
+    4,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "export function ratioOfAsserted(total: number | null, count: number): number {",
+    "ratioOfAsserted"
+   ]
+  ],
+  "function_quality": [],
+  "functions": [
+   [
+    "ratioOfAsserted",
+    2,
+    4,
+    [
+     "total: number | null",
+     "count: number"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "b618e06e"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
   "security": []
  },
  "extra|defaut|js/types/Shapes.ts": {
@@ -17317,6 +17557,203 @@
   "naming": [],
   "security": []
  },
+ "extra|seuils_fonctions|js/division_in_regex.js": {
+  "function_bugs": [
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    19,
+    21,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "function ratioOfCall(items) {",
+    "ratioOfCall"
+   ],
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    23,
+    25,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "function ratioOfIndex(rows, count) {",
+    "ratioOfIndex"
+   ],
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    27,
+    30,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "function ratioAcrossLines(subtotal, count) {",
+    "ratioAcrossLines"
+   ],
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    32,
+    34,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "function ratioAfterIncrement(cursor, count) {",
+    "ratioAfterIncrement"
+   ],
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    36,
+    38,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "function ratioOfWordEndingLikeKeyword(returned, count) {",
+    "ratioOfWordEndingLikeKeyword"
+   ],
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    40,
+    42,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "function ratioOfPropertyNamedLikeKeyword(stats, count) {",
+    "ratioOfPropertyNamedLikeKeyword"
+   ]
+  ],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    8,
+    16,
+    "markers fait 8 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "function markers(raw) {",
+    "markers"
+   ]
+  ],
+  "functions": [
+   [
+    "assertShape",
+    2,
+    6,
+    [
+     "text"
+    ],
+    "",
+    "function",
+    "",
+    4,
+    "ccd9f412"
+   ],
+   [
+    "markers",
+    8,
+    16,
+    [
+     "raw"
+    ],
+    "",
+    "function",
+    "",
+    8,
+    "1d0a514f"
+   ],
+   [
+    "ratioOfCall",
+    19,
+    21,
+    [
+     "items"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "b1009d17"
+   ],
+   [
+    "ratioOfIndex",
+    23,
+    25,
+    [
+     "rows",
+     "count"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "f51291d3"
+   ],
+   [
+    "ratioAcrossLines",
+    27,
+    30,
+    [
+     "subtotal",
+     "count"
+    ],
+    "",
+    "function",
+    "",
+    3,
+    "8b9952c0"
+   ],
+   [
+    "ratioAfterIncrement",
+    32,
+    34,
+    [
+     "cursor",
+     "count"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "c4672a9c"
+   ],
+   [
+    "ratioOfWordEndingLikeKeyword",
+    36,
+    38,
+    [
+     "returned",
+     "count"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "b04735c3"
+   ],
+   [
+    "ratioOfPropertyNamedLikeKeyword",
+    40,
+    42,
+    [
+     "stats",
+     "count"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "8d90cb45"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|seuils_fonctions|js/dup/CrossRef.js": {
   "function_bugs": [],
   "function_quality": [
@@ -17730,6 +18167,41 @@
     "s"
    ]
   ],
+  "security": []
+ },
+ "extra|seuils_fonctions|js/types/Ratios.ts": {
+  "function_bugs": [
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    2,
+    4,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "export function ratioOfAsserted(total: number | null, count: number): number {",
+    "ratioOfAsserted"
+   ]
+  ],
+  "function_quality": [],
+  "functions": [
+   [
+    "ratioOfAsserted",
+    2,
+    4,
+    [
+     "total: number | null",
+     "count: number"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "b618e06e"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
   "security": []
  },
  "extra|seuils_fonctions|js/types/Shapes.ts": {
@@ -22152,6 +22624,48 @@
   "naming": [],
   "security": []
  },
+ "partial|seuils_fonctions|js/division_in_regex.js": {
+  "function_bugs": [
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    27,
+    30,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "function ratioAcrossLines(subtotal, count) {",
+    "ratioAcrossLines"
+   ],
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    36,
+    38,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "function ratioOfWordEndingLikeKeyword(returned, count) {",
+    "ratioOfWordEndingLikeKeyword"
+   ]
+  ],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    8,
+    16,
+    "markers fait 8 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "function markers(raw) {",
+    "markers"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "partial|seuils_fonctions|js/dup/CrossRef.js": {
   "function_bugs": [],
   "function_quality": [
@@ -22377,6 +22891,13 @@
     "go"
    ]
   ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "partial|seuils_fonctions|js/types/Ratios.ts": {
+  "function_bugs": [],
+  "function_quality": [],
   "imports": [],
   "naming": [],
   "security": []
@@ -26025,6 +26546,34 @@
   "file": [],
   "lines": []
  },
+ "seuils_bas|tout|js/division_in_regex.js": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 62 caracteres (seuil 60).",
+    "b875b8b0",
+    "// La barre d'une expression reguliere n'est pas une division.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    18,
+    0,
+    "Ligne de 81 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Les vraies divisions restent signalees, quel que soit ce qui precede la barre.",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|tout|js/dup/CrossRef.js": {
   "blocks": [],
   "file": [],
@@ -26258,6 +26807,34 @@
     null
    ]
   ]
+ },
+ "seuils_bas|tout|js/types/Ratios.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 61 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Une affirmation de non-nullite precede aussi une division.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    2,
+    0,
+    "Ligne de 78 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function ratioOfAsserted(total: number | null, count: number): number {",
+    null
+   ]
+  ],
+  "lines": []
  },
  "seuils_bas|tout|js/types/Shapes.ts": {
   "blocks": [],
@@ -29912,6 +30489,23 @@
   "file": [],
   "lines": []
  },
+ "seuils_bas|un_sur_sept|js/division_in_regex.js": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 62 caracteres (seuil 60).",
+    "b875b8b0",
+    "// La barre d'une expression reguliere n'est pas une division.",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|un_sur_sept|js/dup/CrossRef.js": {
   "blocks": [],
   "file": [],
@@ -30077,6 +30671,34 @@
     null
    ]
   ]
+ },
+ "seuils_bas|un_sur_sept|js/types/Ratios.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 61 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Une affirmation de non-nullite precede aussi une division.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    2,
+    0,
+    "Ligne de 78 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function ratioOfAsserted(total: number | null, count: number): number {",
+    null
+   ]
+  ],
+  "lines": []
  },
  "seuils_bas|un_sur_sept|js/types/Shapes.ts": {
   "blocks": [],

@@ -345,7 +345,9 @@ Priorite : `log_dir` (configuration utilisateur ou du moteur, chemin libre), pui
 - **Types TypeScript et duplication.** La duplication ecarte les interfaces et les types objet (`type X = {`)
   dont l'accolade ouvre sur la ligne de la declaration ; les autres formes de type restent comparees.
 - **Gardes reconnues localement.** `BUG.DIV_ZERO` ne regarde que les diviseurs nommes `size()`, `length`,
-  `count`, `total` ou `n`, et ne reconnait qu'un test sur le diviseur lui-meme dans la meme fonction.
+  `count`, `total` ou `n`, et ne reconnait qu'un test sur le diviseur lui-meme dans la meme fonction. En
+  JavaScript et TypeScript, seule une barre qui suit un operande est lue comme une division ; une expression
+  reguliere placee apres une parenthese fermante (`if (ok) /count/.test(x)`) reste confondue avec une division.
 - **Origine des valeurs inconnue.** `SEC.SQL_CONCAT` (variante hors appel d'execution, MAJOR) signale toute
   concatenation apres un litteral qui contient un mot SQL, constante ou message d'erreur compris : la regle
   ne sait pas d'ou vient la valeur concatenee.

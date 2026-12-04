@@ -81,7 +81,7 @@ ont aussi leur scénario. L'installeur tourne avec un `HOME` et un `USERPROFILE`
 ignorerait `CLAUDE_CONFIG_DIR` écrirait là, pas dans le `~/.claude` de la personne qui lance les tests. La suite
 est ignorée quand `install.py` n'est pas à côté du moteur testé (cas de `--script ~/.claude/hooks/supervisor.py`).
 
-**`rules`** (681 entrées), trois familles :
+**`rules`** (695 entrées), trois familles :
 
 - `<config>|<sélection>|<fichier>` : `check_lines`, `check_blocks` et `check_file`, avec deux jeux de seuils
   (défauts et seuils bas) et deux sélections de lignes modifiées (toutes, une sur sept : `is_changed`
@@ -208,7 +208,8 @@ commentaire de `catch` passait inaperçue tant qu'aucun commentaire ne faisait 2
   le diff de la référence.
 - `BUG.DIV_ZERO` ne regarde que les diviseurs nommés `size()`, `length`, `count`, `total` ou `n`, nus ou portés
   par un objet, et reconnaît comme garde un test de valeur sur le diviseur lui-même (`if n:`, `if (!xs.length)`).
-  Un test sur une autre variable, ou une garde dans une autre fonction, ne compte pas.
+  Un test sur une autre variable, ou une garde dans une autre fonction, ne compte pas. En JavaScript et
+  TypeScript, la barre doit suivre un opérande : celle qui ouvre une expression régulière n'est pas comptée.
 - La suite `rules` porte sur le déclenchement des règles et la stabilité de leur sortie, pas sur leur
   justesse : un faux positif figé dans la référence n'y est pas détecté. `precision` couvre les CRITICAL, et
   seulement sur les motifs que son corpus contient.
