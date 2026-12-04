@@ -20,7 +20,7 @@ class Basket(private val items: List<Int>) {
         seed(first)
     }
 
-    private suspend fun <T> pick(values: List<T>): T
+    suspend fun <T> pick(values: List<T>): T
         where T : Any {
         return values.first()
     }

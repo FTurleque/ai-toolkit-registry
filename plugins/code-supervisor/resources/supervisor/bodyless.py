@@ -10,7 +10,7 @@ _ANNOTATED_LANGS = {"js", "ts"}
 # `throws`, `-> T` ou `where` separent d'une fin de ligne ses parametres de son corps.
 _KEYWORD_LANGS = {"go", "kotlin", "swift"}
 _SEMICOLONLESS_LANGS = _ANNOTATED_LANGS | _KEYWORD_LANGS
-_DECLARATION = re.compile(r"\bfunc?\s|\b(?:init|subscript)$")
+_DECLARATION = re.compile(r"(?:\bfunc?\s)|(?:\b(?:init|subscript)$)")
 # Ce qui suit les parametres d'une fonction : son corps, son type de retour, sa fleche, ou le `=` d'un
 # corps-expression (accesseur Kotlin `get() = valeur`).
 _BODY_AFTER_PARAMS = re.compile(r"\s*(?:\{|:|=(?!=))")

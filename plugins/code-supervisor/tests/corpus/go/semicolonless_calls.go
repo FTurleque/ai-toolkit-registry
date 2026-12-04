@@ -27,7 +27,7 @@ func publish(queue *Queue) {
 
 // Fonctions reelles : toutes restent vues.
 func spread(
-	first int,
+	first,
 	second int,
 ) (total int, err error) {
 	return first + second, nil
