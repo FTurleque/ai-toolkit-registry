@@ -9,6 +9,12 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Corrigé — `code-supervisor` 1.5.3 : un appel n'est plus pris pour une fonction en JavaScript et TypeScript
+
+- Un appel que ne suit aucun corps (`return sum(items) / items.length`) ne devient plus une fonction qui s'étend sur les instructions suivantes : les mesures de longueur et de complexité et les règles par fonction ne portent plus sur ces fonctions inexistantes.
+- Un rappel ouvert entre les parenthèses de l'appel ou dans la même instruction (`useEffect(() => {`, `liste(a).map((b) => {`) reste mesuré sous le nom de l'appelé.
+- Des constats auparavant attribués à ces fonctions disparaissent.
+
 ### Corrigé — `code-supervisor` 1.5.2 : une expression régulière n'est pas une division
 
 - En JavaScript et TypeScript, `BUG.DIV_ZERO` ne lit une barre comme une division que si elle suit un opérande : `/total/` après `(`, `,`, `=`, `:`, `!` ou `return`, et la balise `</total>`, ne déclenchent plus la règle.

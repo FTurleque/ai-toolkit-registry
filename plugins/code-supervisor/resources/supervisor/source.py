@@ -18,6 +18,8 @@ import sys
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Set, Tuple
 
+from js_calls import is_call_without_body
+
 C_FAMILY = {
     ".java": "java", ".kt": "kotlin", ".kts": "kotlin", ".scala": "scala",
     ".js": "js", ".jsx": "js", ".mjs": "js", ".cjs": "js",
@@ -108,8 +110,8 @@ class SourceFile:
         return ""
 
 
-# Langages ou un litteral `'...'` ou `"..."` se ferme sur sa ligne.
-_SINGLE_LINE_QUOTE_LANGS = {"js", "ts"}
+# JavaScript et TypeScript : un litteral `'...'` ou `"..."` se ferme sur sa ligne, le `;` est facultatif.
+_JAVASCRIPT_LANGS = {"js", "ts"}
 # Sauf la valeur d'un attribut JSX (` nom="`), qui peut courir sur plusieurs lignes, sans echappement.
 _JSX_EXTENSIONS = {".js", ".jsx", ".tsx"}
 _ATTRIBUTE_OPENING = re.compile(r"(?:^|\s)[A-Za-z_][\w:-]*=$")
@@ -269,7 +271,7 @@ def _scrub_python(text: str) -> str:
 def scrub(text: str, path: str) -> str:
     if is_python(path):
         return _scrub_python(text)
-    return _scrub_c_like(text, single_line_quotes=lang_of(path) in _SINGLE_LINE_QUOTE_LANGS,
+    return _scrub_c_like(text, single_line_quotes=lang_of(path) in _JAVASCRIPT_LANGS,
                          jsx=os.path.splitext(path)[1].lower() in _JSX_EXTENSIONS)
 
 
@@ -638,8 +640,10 @@ def _line_offsets(lines: List[str]) -> List[int]:
     return offsets
 
 
-def _function_from_signature(clean: List[str], text: str, offsets: List[int], i: int, match, owner: str) -> Optional[Function]:
-    """Fonction dont la signature (reconnue par `match`) commence a la ligne i, ou None : declaration sans corps."""
+def _function_from_signature(sf: SourceFile, text: str, offsets: List[int], i: int, match, owner: str) -> Optional[Function]:
+    """Fonction dont la signature (reconnue par `match`) commence a la ligne i, ou None : declaration sans corps,
+    ou appel."""
+    clean = sf.clean_lines
     after = text[offsets[i] + match.end():]
     parsed = _match_params(after)
     if parsed is None:
@@ -648,6 +652,11 @@ def _function_from_signature(clean: List[str], text: str, offsets: List[int], i:
     tail = after[consumed:consumed + _BODY_SEARCH_WINDOW]
     # corps = accolade ouvrante avant tout ';'
     brace, semi, arrow = tail.find("{"), tail.find(";"), tail.find("=>")
+    has_block = brace != -1 and (semi == -1 or brace < semi)
+    has_arrow = arrow != -1 and (semi == -1 or arrow < semi)
+    if sf.lang in _JAVASCRIPT_LANGS and (has_block or has_arrow) and is_call_without_body(
+            after, consumed + (brace if has_block else arrow)):
+        return None
     returns = (match.group("ret") or "").strip()
     modifiers = (match.group("mods") or "").strip()
     # Corps-expression : il n'a pas d'accolade a lui, celle qui suit est a une autre fonction. Un `;` sur la
@@ -658,7 +667,7 @@ def _function_from_signature(clean: List[str], text: str, offsets: List[int], i:
             name=match.group("name"), start=i + 1, end=i + 1, params=params,
             body=[clean[i]], owner=owner, returns=returns, modifiers=modifiers,
         )
-    if brace != -1 and (semi == -1 or brace < semi):
+    if has_block:
         end_abs = _match_brace(text, offsets[i] + match.end() + consumed + brace)
         start_line = i + 1
         end_line = _line_of(offsets, end_abs) if end_abs else min(len(clean), i + 1)
@@ -666,7 +675,7 @@ def _function_from_signature(clean: List[str], text: str, offsets: List[int], i:
             name=match.group("name"), start=start_line, end=end_line, params=params,
             body=clean[start_line:end_line], owner=owner, returns=returns, modifiers=modifiers,
         )
-    if arrow != -1 and (semi == -1 or arrow < semi):
+    if has_arrow:
         return Function(
             name=match.group("name"), start=i + 1, end=i + 1, params=params,
             body=[clean[i]], owner=owner, returns=returns, modifiers=modifiers,
@@ -680,14 +689,15 @@ def _go_receiver_type(receiver: str) -> str:
     return names[-1] if names else ""
 
 
-def _function_on_line(clean: List[str], text: str, offsets: List[int], i: int, owner: str) -> Optional[Function]:
-    go_method = _GO_METHOD.match(clean[i])
+def _function_on_line(sf: SourceFile, text: str, offsets: List[int], i: int, owner: str) -> Optional[Function]:
+    line = sf.clean_lines[i]
+    go_method = _GO_METHOD.match(line)
     if go_method:
-        return _function_from_signature(clean, text, offsets, i, go_method, _go_receiver_type(go_method.group("receiver")) or owner)
-    match = _C_SIG.match(clean[i])
+        return _function_from_signature(sf, text, offsets, i, go_method, _go_receiver_type(go_method.group("receiver")) or owner)
+    match = _C_SIG.match(line)
     if not match or match.group("name") in _C_KEYWORDS_NOT_FUNC:
         return None
-    return _function_from_signature(clean, text, offsets, i, match, owner)
+    return _function_from_signature(sf, text, offsets, i, match, owner)
 
 
 def _extract_c(sf: SourceFile) -> List[Function]:
@@ -702,7 +712,7 @@ def _extract_c(sf: SourceFile) -> List[Function]:
         if class_match:
             classes.append((class_match.group(1), depth))
         else:
-            function = _function_on_line(clean, text, offsets, i, classes[-1][0] if classes else "")
+            function = _function_on_line(sf, text, offsets, i, classes[-1][0] if classes else "")
             if function:
                 functions.append(function)   # on ne saute pas : les fonctions imbriquees restent detectables
         depth += line.count("{") - line.count("}")
