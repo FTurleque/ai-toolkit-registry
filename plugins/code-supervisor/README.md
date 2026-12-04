@@ -385,6 +385,7 @@ Priorite : `log_dir` (configuration utilisateur ou du moteur, chemin libre), pui
 | Frontiere de confiance | suite `security` : depots jetables a temoins inoffensifs, aucun temoin execute. Suite `isolation`, Windows et Claude Code 2.1.292 : rien du depot relu n'est charge par le relecteur |
 | CRITICAL en usage reel (526 passes, trois projets) | 67 constats distincts relus : faux positifs corriges dans six motifs, cas de corpus pour chacun |
 | Justesse des CRITICAL | suite `precision` : aucun CRITICAL sur 8 fichiers propres en six langages |
+| Extraction des fonctions JavaScript et TypeScript sans `;` | 212 fichiers `.js`, `.mjs` et `.ts` d'un projet, compares au compilateur TypeScript : aucune fonction nommee perdue, 95 % des extractions aux bornes exactes. `.jsx` et `.tsx` : non verifies sur du code reel |
 | Surfaces | exerce dans Claude Code seulement (installation manuelle, onglet Code de l'application de bureau compris). Non declarees : `claude-desktop` (mode Cowork), `claude-ai` et `claude-api`, ou les hooks ne s'executent pas |
 
 ---
