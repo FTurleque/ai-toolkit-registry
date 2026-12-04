@@ -48,3 +48,12 @@ useEffect(() => {
 watch(source(store), async (value) => {
   await publish(value)
 })
+
+// Ternaire : l'appel avant le `:` n'est pas une fonction.
+function choose(items) {
+  return items.ready ? sum(items) : items.fallback
+}
+
+function afterTernary(a) {
+  return a
+}
