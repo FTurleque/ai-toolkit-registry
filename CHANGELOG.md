@@ -9,6 +9,12 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Corrigé — `code-supervisor` 1.5.1 : deux faux positifs sur JavaScript et TypeScript
+
+- En JavaScript et TypeScript, un guillemet sans fermante sur sa ligne (`/href="([^"]*)"/g`, apostrophe d'un texte JSX) n'ouvre plus de chaîne, et `\/`, `\"`, `\'` hors chaîne n'ouvrent ni commentaire ni chaîne : les fonctions qui suivent sont de nouveau vues, avec leurs vraies bornes. Une valeur d'attribut JSX peut courir sur plusieurs lignes. Une chaîne continuée d'une ligne à l'autre garde ses numéros de ligne.
+- La duplication écarte les interfaces et les types objet TypeScript, qui ne portent aucune logique.
+- Les fonctions auparavant masquées sont désormais contrôlées : des constats nouveaux peuvent apparaître sur du code inchangé dès qu'il est modifié.
+
 ### Sécurité — `code-supervisor` 1.5.0 : le dépôt relu n'est pas une source de confiance
 
 Mise à jour recommandée sans attendre.

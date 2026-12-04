@@ -108,13 +108,47 @@ class SourceFile:
         return ""
 
 
-def _scrub_c_like(text: str) -> str:
+# Langages ou un litteral `'...'` ou `"..."` se ferme sur sa ligne.
+_SINGLE_LINE_QUOTE_LANGS = {"js", "ts"}
+# Sauf la valeur d'un attribut JSX (` nom="`), qui peut courir sur plusieurs lignes, sans echappement.
+_JSX_EXTENSIONS = {".js", ".jsx", ".tsx"}
+_ATTRIBUTE_OPENING = re.compile(r"(?:^|\s)[A-Za-z_][\w:-]*=$")
+_ATTRIBUTE_LOOKBEHIND = 80
+_AFTER_ATTRIBUTE = ("", " ", "\t", "\r", "\n", "/", ">")
+
+
+def _closes_jsx_attribute(text: str, start: int) -> bool:
+    """Le guillemet text[start] ouvre une valeur d'attribut qu'un guillemet d'une ligne suivante ferme."""
+    if not _ATTRIBUTE_OPENING.search(text[max(0, start - _ATTRIBUTE_LOOKBEHIND):start]):
+        return False
+    end = text.find(text[start], start + 1)      # lineaire : aucun guillemet de meme espece entre les deux
+    return end != -1 and text[end + 1:end + 2] in _AFTER_ATTRIBUTE
+
+
+def _quote_search(text: str, start: int) -> Tuple[int, bool]:
+    """Cherche la fermante du guillemet text[start] sur sa ligne, continuations comprises :
+    (position atteinte, True si c'est la fermante)."""
+    quote, i = text[start], start + 1
+    while i < len(text):
+        c = text[i]
+        if c == "\\":
+            i += 3 if text[i + 1:i + 3] == "\r\n" else 2
+            continue
+        if c == quote or c == "\n":
+            return i, c == quote
+        i += 1
+    return i, False
+
+
+def _scrub_c_like(text: str, single_line_quotes: bool = False, jsx: bool = False) -> str:
     """Remplace commentaires et litteraux par des blancs / placeholders, en gardant
     la geometrie du fichier (meme nombre de lignes, meme longueur de ligne)."""
     out = []
     i, n = 0, len(text)
-    state = None  # None | "line" | "block" | "str" | "char" | "tpl"
+    state = None  # None | "line" | "block" | "str" | "char" | "tpl" | "attribute"
     quote = ""
+    # Par guillemet, fin de la ligne ou la recherche d'une fermante a echoue : elle ne s'y refait pas.
+    unclosed_until: Dict[str, int] = {}
     while i < n:
         c = text[i]
         nxt = text[i + 1] if i + 1 < n else ""
@@ -126,12 +160,29 @@ def _scrub_c_like(text: str) -> str:
             if c == "#" and (i == 0 or text[i - 1] == "\n"):
                 # directive preprocesseur ou shebang : garde la ligne
                 out.append(c); i += 1; continue
+            if single_line_quotes and c == "\\" and nxt and nxt in "/\\\"'`":
+                # Hors chaine, `\` n'echappe que dans une expression reguliere : `\/` n'ouvre pas de
+                # commentaire, `\"` pas de chaine. Les accolades restent : leur paire peut etre nue.
+                out.append("__"); i += 2; continue
+            if single_line_quotes and c in "\"'":
+                # Sans fermante sur la ligne (guillemet d'une expression reguliere, apostrophe d'un texte
+                # JSX), ce n'est pas une chaine : le code qui suit reste lu.
+                if jsx and _closes_jsx_attribute(text, i) and not _quote_search(text, i)[1]:
+                    state = "attribute"; quote = c; out.append(c); i += 1; continue
+                if i >= unclosed_until.get(c, 0):
+                    end, closed = _quote_search(text, i)
+                    if closed:
+                        state = "str"; quote = c; out.append(c); i += 1; continue
+                    unclosed_until[c] = end
+                out.append(c); i += 1; continue
             if c == '"':
                 if text[i:i + 3] == '"""':
                     state = "str"; quote = '"""'; out.append('"""'); i += 3; continue
                 state = "str"; quote = '"'; out.append('"'); i += 1; continue
             if c == "'":
                 state = "char"; quote = "'"; out.append("'"); i += 1; continue
+            if c == "`" and single_line_quotes and nxt == "]" and i and text[i - 1] in "\"'":
+                out.append(c); i += 1; continue    # ``'`]`` : fin de classe d'une expression reguliere
             if c == "`":
                 state = "tpl"; quote = "`"; out.append("`"); i += 1; continue
             out.append(c); i += 1; continue
@@ -147,7 +198,7 @@ def _scrub_c_like(text: str) -> str:
             out.append("\n" if c == "\n" else " "); i += 1; continue
         # dans un litteral
         if c == "\\" and state in ("str", "char", "tpl"):
-            out.append("  "); i += 2; continue
+            out.append(" \n" if nxt == "\n" else "  "); i += 2; continue    # une continuation garde sa ligne
         if state == "str" and quote == '"""' and text[i:i + 3] == '"""':
             state = None; out.append('"""'); i += 3; continue
         if c == quote and not (state == "str" and quote == '"""'):
@@ -191,7 +242,8 @@ def _scrub_python(text: str) -> str:
 def scrub(text: str, path: str) -> str:
     if is_python(path):
         return _scrub_python(text)
-    return _scrub_c_like(text)
+    return _scrub_c_like(text, single_line_quotes=lang_of(path) in _SINGLE_LINE_QUOTE_LANGS,
+                         jsx=os.path.splitext(path)[1].lower() in _JSX_EXTENSIONS)
 
 
 # --------------------------------------------------------------------------- git
