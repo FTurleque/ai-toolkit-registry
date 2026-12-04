@@ -5,7 +5,7 @@ import hashlib
 import os
 import re
 from collections import defaultdict
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 from model import MAJOR, MINOR, CAT_DUPLICATION, Finding
 from source import SourceFile, load, is_structural, scrub
@@ -21,6 +21,10 @@ _HEADER = re.compile(r"^\s*(?:package|import|using|#include|from\s+[\w.]+\s+impo
 # champs de meme forme ne se dupliquent pas.
 _FIELD_DECLARATION = re.compile(
     r"^(?:(?:public|private|protected|static|final|volatile|transient)\s+)+[\w<>\[\],.? ]+\s+v;?$")
+# Debut d'une interface ou d'un type objet TypeScript : de la forme, sans logique, comme les champs seuls.
+_TS_SHAPE_HEADER = re.compile(
+    r"^\s*(?:(?:export|default|declare)\s+)*"
+    r"(?:interface\s+[A-Za-z_$]|type\s+[A-Za-z_$][\w$]*\s*(?:<[^{};]*>\s*)?=\s*\{$)")
 _KEYWORDS = {
     "if", "else", "for", "while", "return", "new", "public", "private", "protected",
     "static", "final", "void", "try", "catch", "finally", "throw", "throws", "class",
@@ -44,11 +48,48 @@ def normalize(line: str) -> str:
     return "" if _FIELD_DECLARATION.match(s) else s
 
 
+def _opens_type_shape(line: str) -> bool:
+    """La ligne ouvre le corps d'une interface ou d'un type objet : l'accolade ouvrante la termine, et aucune
+    autre instruction n'y precede."""
+    head = line.rstrip()
+    return head.endswith("{") and ";" not in head and bool(_TS_SHAPE_HEADER.match(head))
+
+
+def _depth_after(line: str, depth: int) -> Tuple[int, str]:
+    """(profondeur d'accolades en fin de ligne, "") ou, si le corps ouvert se ferme dans la ligne,
+    (0, ce qui suit sa fermante)."""
+    for position, character in enumerate(line):
+        if character == "{":
+            depth += 1
+        elif character == "}":
+            depth -= 1
+            if depth <= 0:
+                return 0, line[position + 1:]
+    return depth, ""
+
+
+def _type_shape_lines(sf: SourceFile) -> Set[int]:
+    """Numeros des lignes des interfaces et types objet d'un fichier TypeScript. Une ligne qui porte autre
+    chose apres la fermeture du corps reste comparee : du code ne s'abrite pas derriere un type."""
+    found: Set[int] = set()
+    if sf.lang != "ts":
+        return found
+    depth = 0
+    for number, line in enumerate(sf.clean_lines, start=1):
+        if depth == 0 and not _opens_type_shape(line):
+            continue
+        depth, rest = _depth_after(line, depth)
+        if rest.strip() in ("", ";"):
+            found.add(number)
+    return found
+
+
 def fingerprints(sf: SourceFile, window: int) -> List[Tuple[str, int, int]]:
     """Retourne (hash, ligne de debut, ligne de fin) pour chaque fenetre significative."""
     norm = []
+    shape_only = _type_shape_lines(sf)
     for i, line in enumerate(sf.clean_lines, start=1):
-        n = normalize(line)
+        n = "" if i in shape_only else normalize(line)
         if n and len(n) >= 8:
             norm.append((i, n))
     out = []

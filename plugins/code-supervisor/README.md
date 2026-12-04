@@ -336,6 +336,14 @@ Priorite : `log_dir` (configuration utilisateur ou du moteur, chemin libre), pui
   lisent le texte ligne a ligne. Un corps-expression ecrit sur plusieurs lignes (`fun total() = a +` puis
   `b` en Kotlin) n'est compte que sur sa premiere ligne ; un litteral ou un appel coupe sur plusieurs lignes
   n'est vu que morceau par morceau.
+- **Litteraux JavaScript et TypeScript.** Les expressions regulieres ne sont pas reconnues. Un guillemet sans
+  fermante sur sa ligne n'ouvre pas de chaine ; hors chaine, une barre oblique inverse ne neutralise qu'une
+  barre (`/` ou `\`), un guillemet ou un accent grave qui la suit. Une accolade ou un accent grave nus dans une
+  expression reguliere comptent encore (`/[&<>"'`=]/g` ouvre un gabarit) et peuvent masquer la suite. En texte
+  JSX, `/*` ouvre un commentaire. Une valeur d'attribut sur plusieurs lignes n'est reconnue que collee a `nom=`,
+  avec une fermante suivie d'un blanc, de `/`, de `>` ou d'une fin de ligne.
+- **Types TypeScript et duplication.** La duplication ecarte les interfaces et les types objet (`type X = {`)
+  dont l'accolade ouvre sur la ligne de la declaration ; les autres formes de type restent comparees.
 - **Gardes reconnues localement.** `BUG.DIV_ZERO` ne regarde que les diviseurs nommes `size()`, `length`,
   `count`, `total` ou `n`, et ne reconnait qu'un test sur le diviseur lui-meme dans la meme fonction.
 - **Origine des valeurs inconnue.** `SEC.SQL_CONCAT` (variante hors appel d'execution, MAJOR) signale toute

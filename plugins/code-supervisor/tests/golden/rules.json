@@ -2211,6 +2211,67 @@
    ]
   ]
  },
+ "defaut|tout|js/types/Shapes.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|tout|js/unpaired_quotes.js": {
+  "blocks": [],
+  "file": [],
+  "lines": [
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    28,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "console.log(userInput + label)",
+    null
+   ]
+  ]
+ },
+ "defaut|tout|js/unpaired_quotes.tsx": {
+  "blocks": [],
+  "file": [],
+  "lines": [
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    7,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "const half = console.log(userInput) / 2",
+    null
+   ],
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    16,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "http://exemple.invalid\" onClick={() => console.log('onPick')} />",
+    null
+   ],
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    27,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "const filled = console.log(userInput)",
+    null
+   ]
+  ]
+ },
  "defaut|tout|kt/ExpressionBodies.kt": {
   "blocks": [],
   "file": [],
@@ -4999,6 +5060,67 @@
    ]
   ]
  },
+ "defaut|un_sur_sept|js/types/Shapes.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|js/unpaired_quotes.js": {
+  "blocks": [],
+  "file": [],
+  "lines": [
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    28,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "console.log(userInput + label)",
+    null
+   ]
+  ]
+ },
+ "defaut|un_sur_sept|js/unpaired_quotes.tsx": {
+  "blocks": [],
+  "file": [],
+  "lines": [
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    7,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "const half = console.log(userInput) / 2",
+    null
+   ],
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    16,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "http://exemple.invalid\" onClick={() => console.log('onPick')} />",
+    null
+   ],
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    27,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "const filled = console.log(userInput)",
+    null
+   ]
+  ]
+ },
  "defaut|un_sur_sept|kt/ExpressionBodies.kt": {
   "blocks": [],
   "file": [],
@@ -5829,6 +5951,41 @@
  },
  "duplication|defaut|autre_racine": [],
  "duplication|defaut|champs_seuls": [],
+ "duplication|defaut|declarations_typescript": [
+  [
+   "DUP.BLOCK",
+   "MINOR",
+   "duplication",
+   32,
+   37,
+   "Bloc de 6 lignes duplique : js/types/Shapes.ts:32-37 reprend js/types/Shapes.ts:43-48.",
+   "8e8b84b0",
+   "",
+   null
+  ],
+  [
+   "DUP.BLOCK",
+   "MINOR",
+   "duplication",
+   56,
+   61,
+   "Bloc de 6 lignes duplique : js/types/Shapes.ts:56-61 reprend js/types/Shapes.ts:68-73.",
+   "8e8b84b0",
+   "",
+   null
+  ],
+  [
+   "DUP.BLOCK",
+   "MINOR",
+   "duplication",
+   79,
+   84,
+   "Bloc de 6 lignes duplique : js/types/Shapes.ts:79-84 reprend js/types/Shapes.ts:88-93.",
+   "8e8b84b0",
+   "",
+   null
+  ]
+ ],
  "duplication|defaut|dossier_exclu": [],
  "duplication|defaut|dossier_inclus": [
   [
@@ -6031,6 +6188,19 @@
    null
   ]
  ],
+ "duplication|doublons_bas|declarations_typescript": [
+  [
+   "DUP.BLOCK",
+   "MINOR",
+   "duplication",
+   32,
+   34,
+   "Bloc de 3 lignes duplique : js/types/Shapes.ts:32-34 reprend js/types/Shapes.ts:43-45.",
+   "8e8b84b0",
+   "",
+   null
+  ]
+ ],
  "duplication|doublons_bas|dossier_exclu": [],
  "duplication|doublons_bas|dossier_inclus": [
   [
@@ -6144,6 +6314,41 @@
  "duplication|doublons_bas|yaml_duplique": [],
  "duplication|reference_limitee|autre_racine": [],
  "duplication|reference_limitee|champs_seuls": [],
+ "duplication|reference_limitee|declarations_typescript": [
+  [
+   "DUP.BLOCK",
+   "MINOR",
+   "duplication",
+   32,
+   37,
+   "Bloc de 6 lignes duplique : js/types/Shapes.ts:32-37 reprend js/types/Shapes.ts:43-48.",
+   "8e8b84b0",
+   "",
+   null
+  ],
+  [
+   "DUP.BLOCK",
+   "MINOR",
+   "duplication",
+   56,
+   61,
+   "Bloc de 6 lignes duplique : js/types/Shapes.ts:56-61 reprend js/types/Shapes.ts:68-73.",
+   "8e8b84b0",
+   "",
+   null
+  ],
+  [
+   "DUP.BLOCK",
+   "MINOR",
+   "duplication",
+   79,
+   84,
+   "Bloc de 6 lignes duplique : js/types/Shapes.ts:79-84 reprend js/types/Shapes.ts:88-93.",
+   "8e8b84b0",
+   "",
+   null
+  ]
+ ],
  "duplication|reference_limitee|dossier_exclu": [],
  "duplication|reference_limitee|dossier_inclus": [],
  "duplication|reference_limitee|extension_differente": [],
@@ -6292,6 +6497,96 @@
    10,
    12,
    "Bloc de 3 lignes duplique : java/FieldsB.java:10-12 reprend java/FieldsB.java:11-13.",
+   "8e8b84b0",
+   "",
+   null
+  ]
+ ],
+ "duplication|seuils_fonctions|declarations_typescript": [
+  [
+   "DUP.BLOCK",
+   "MINOR",
+   "duplication",
+   32,
+   34,
+   "Bloc de 3 lignes duplique : js/types/Shapes.ts:32-34 reprend js/types/Shapes.ts:43-45.",
+   "8e8b84b0",
+   "",
+   null
+  ],
+  [
+   "DUP.BLOCK",
+   "MINOR",
+   "duplication",
+   33,
+   35,
+   "Bloc de 3 lignes duplique : js/types/Shapes.ts:33-35 reprend js/types/Shapes.ts:44-46.",
+   "8e8b84b0",
+   "",
+   null
+  ],
+  [
+   "DUP.BLOCK",
+   "MINOR",
+   "duplication",
+   36,
+   38,
+   "Bloc de 3 lignes duplique : js/types/Shapes.ts:36-38 reprend js/types/Shapes.ts:47-49.",
+   "8e8b84b0",
+   "",
+   null
+  ],
+  [
+   "DUP.BLOCK",
+   "MINOR",
+   "duplication",
+   56,
+   58,
+   "Bloc de 3 lignes duplique : js/types/Shapes.ts:56-58 reprend js/types/Shapes.ts:68-70.",
+   "8e8b84b0",
+   "",
+   null
+  ],
+  [
+   "DUP.BLOCK",
+   "MINOR",
+   "duplication",
+   57,
+   59,
+   "Bloc de 3 lignes duplique : js/types/Shapes.ts:57-59 reprend js/types/Shapes.ts:69-71.",
+   "8e8b84b0",
+   "",
+   null
+  ],
+  [
+   "DUP.BLOCK",
+   "MINOR",
+   "duplication",
+   60,
+   62,
+   "Bloc de 3 lignes duplique : js/types/Shapes.ts:60-62 reprend js/types/Shapes.ts:72-74.",
+   "8e8b84b0",
+   "",
+   null
+  ],
+  [
+   "DUP.BLOCK",
+   "MINOR",
+   "duplication",
+   79,
+   81,
+   "Bloc de 3 lignes duplique : js/types/Shapes.ts:79-81 reprend js/types/Shapes.ts:88-90.",
+   "8e8b84b0",
+   "",
+   null
+  ],
+  [
+   "DUP.BLOCK",
+   "MINOR",
+   "duplication",
+   81,
+   83,
+   "Bloc de 3 lignes duplique : js/types/Shapes.ts:81-83 reprend js/types/Shapes.ts:90-92.",
    "8e8b84b0",
    "",
    null
@@ -10615,6 +10910,215 @@
     "s"
    ]
   ],
+  "security": []
+ },
+ "extra|defaut|js/types/Shapes.ts": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "packWarehouse",
+    32,
+    41,
+    [
+     "source: WarehouseShape"
+    ],
+    "",
+    "function",
+    "export",
+    9,
+    "4132d33f"
+   ],
+   [
+    "packCarrier",
+    43,
+    52,
+    [
+     "source: CarrierShape"
+    ],
+    "",
+    "function",
+    "export",
+    9,
+    "4132d33f"
+   ],
+   [
+    "first",
+    79,
+    87,
+    [
+     "source: DepotShape"
+    ],
+    "",
+    "",
+    "",
+    8,
+    "73bba0d7"
+   ],
+   [
+    "second",
+    88,
+    96,
+    [
+     "source: DepotShape"
+    ],
+    "",
+    "",
+    "",
+    8,
+    "73bba0d7"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|defaut|js/unpaired_quotes.js": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "listLinks",
+    2,
+    6,
+    [
+     "page"
+    ],
+    "",
+    "function",
+    "",
+    4,
+    "27ff3ed0"
+   ],
+   [
+    "stripQuotes",
+    8,
+    13,
+    [
+     "raw"
+    ],
+    "",
+    "function",
+    "",
+    5,
+    "7b2b6591"
+   ],
+   [
+    "stripSlashes",
+    16,
+    18,
+    [
+     "raw"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "9eaff029"
+   ],
+   [
+    "unquoteAll",
+    21,
+    23,
+    [
+     "raw"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "f4c68d56"
+   ],
+   [
+    "afterQuotes",
+    25,
+    30,
+    [
+     "userInput"
+    ],
+    "",
+    "function",
+    "",
+    5,
+    "1f2ea614"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|defaut|js/unpaired_quotes.tsx": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "Notice",
+    2,
+    4,
+    [
+     "{ limit }: { limit: number }"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "344e527f"
+   ],
+   [
+    "afterNotice",
+    6,
+    9,
+    [
+     "userInput: string"
+    ],
+    "",
+    "function",
+    "export",
+    3,
+    "ead02eb6"
+   ],
+   [
+    "Upload",
+    12,
+    18,
+    [
+     "{ onPick }: { onPick: () ="
+    ],
+    "",
+    "function",
+    "export",
+    6,
+    "0b8707a2"
+   ],
+   [
+    "fill",
+    21,
+    24,
+    [
+     "template: string"
+    ],
+    "",
+    "function",
+    "export",
+    3,
+    "653ae383"
+   ],
+   [
+    "afterFill",
+    26,
+    29,
+    [
+     "userInput: string"
+    ],
+    "",
+    "function",
+    "export",
+    3,
+    "004c928e"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
   "security": []
  },
  "extra|defaut|kt/ExpressionBodies.kt": {
@@ -17228,6 +17732,272 @@
   ],
   "security": []
  },
+ "extra|seuils_fonctions|js/types/Shapes.ts": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    32,
+    41,
+    "packWarehouse fait 9 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "export function packWarehouse(source: WarehouseShape) {",
+    "packWarehouse"
+   ],
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    43,
+    52,
+    "packCarrier fait 9 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "export function packCarrier(source: CarrierShape) {",
+    "packCarrier"
+   ],
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    79,
+    87,
+    "first fait 8 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "first(source: DepotShape) {",
+    "first"
+   ],
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    88,
+    96,
+    "second fait 8 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "second(source: DepotShape) {",
+    "second"
+   ]
+  ],
+  "functions": [
+   [
+    "packWarehouse",
+    32,
+    41,
+    [
+     "source: WarehouseShape"
+    ],
+    "",
+    "function",
+    "export",
+    9,
+    "4132d33f"
+   ],
+   [
+    "packCarrier",
+    43,
+    52,
+    [
+     "source: CarrierShape"
+    ],
+    "",
+    "function",
+    "export",
+    9,
+    "4132d33f"
+   ],
+   [
+    "first",
+    79,
+    87,
+    [
+     "source: DepotShape"
+    ],
+    "",
+    "",
+    "",
+    8,
+    "73bba0d7"
+   ],
+   [
+    "second",
+    88,
+    96,
+    [
+     "source: DepotShape"
+    ],
+    "",
+    "",
+    "",
+    8,
+    "73bba0d7"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|seuils_fonctions|js/unpaired_quotes.js": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "listLinks",
+    2,
+    6,
+    [
+     "page"
+    ],
+    "",
+    "function",
+    "",
+    4,
+    "27ff3ed0"
+   ],
+   [
+    "stripQuotes",
+    8,
+    13,
+    [
+     "raw"
+    ],
+    "",
+    "function",
+    "",
+    5,
+    "7b2b6591"
+   ],
+   [
+    "stripSlashes",
+    16,
+    18,
+    [
+     "raw"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "9eaff029"
+   ],
+   [
+    "unquoteAll",
+    21,
+    23,
+    [
+     "raw"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "f4c68d56"
+   ],
+   [
+    "afterQuotes",
+    25,
+    30,
+    [
+     "userInput"
+    ],
+    "",
+    "function",
+    "",
+    5,
+    "1f2ea614"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|seuils_fonctions|js/unpaired_quotes.tsx": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    12,
+    18,
+    "Upload fait 6 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "export function Upload({ onPick }: { onPick: () => void }) {",
+    "Upload"
+   ]
+  ],
+  "functions": [
+   [
+    "Notice",
+    2,
+    4,
+    [
+     "{ limit }: { limit: number }"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "344e527f"
+   ],
+   [
+    "afterNotice",
+    6,
+    9,
+    [
+     "userInput: string"
+    ],
+    "",
+    "function",
+    "export",
+    3,
+    "ead02eb6"
+   ],
+   [
+    "Upload",
+    12,
+    18,
+    [
+     "{ onPick }: { onPick: () ="
+    ],
+    "",
+    "function",
+    "export",
+    6,
+    "0b8707a2"
+   ],
+   [
+    "fill",
+    21,
+    24,
+    [
+     "template: string"
+    ],
+    "",
+    "function",
+    "export",
+    3,
+    "653ae383"
+   ],
+   [
+    "afterFill",
+    26,
+    29,
+    [
+     "userInput: string"
+    ],
+    "",
+    "function",
+    "export",
+    3,
+    "004c928e"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|seuils_fonctions|kt/ExpressionBodies.kt": {
   "function_bugs": [],
   "function_quality": [],
@@ -21611,6 +22381,84 @@
   "naming": [],
   "security": []
  },
+ "partial|seuils_fonctions|js/types/Shapes.ts": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    32,
+    41,
+    "packWarehouse fait 9 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "export function packWarehouse(source: WarehouseShape) {",
+    "packWarehouse"
+   ],
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    43,
+    52,
+    "packCarrier fait 9 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "export function packCarrier(source: CarrierShape) {",
+    "packCarrier"
+   ],
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    79,
+    87,
+    "first fait 8 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "first(source: DepotShape) {",
+    "first"
+   ],
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    88,
+    96,
+    "second fait 8 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "second(source: DepotShape) {",
+    "second"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "partial|seuils_fonctions|js/unpaired_quotes.js": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "partial|seuils_fonctions|js/unpaired_quotes.tsx": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    12,
+    18,
+    "Upload fait 6 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "export function Upload({ onPick }: { onPick: () => void }) {",
+    "Upload"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "partial|seuils_fonctions|kt/ExpressionBodies.kt": {
   "function_bugs": [],
   "function_quality": [],
@@ -25411,6 +26259,224 @@
    ]
   ]
  },
+ "seuils_bas|tout|js/types/Shapes.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 83 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Declarations de meme forme et sans logique : ce ne sont pas des blocs dupliques.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    11,
+    0,
+    "Ligne de 78 caracteres (seuil 60).",
+    "b875b8b0",
+    "export interface CarrierShape<Extra = unknown> extends Record<string, Extra> {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    31,
+    0,
+    "Ligne de 63 caracteres (seuil 60).",
+    "b875b8b0",
+    "// De la logique repetee apres des declarations reste signalee.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    55,
+    0,
+    "Ligne de 75 caracteres (seuil 60).",
+    "b875b8b0",
+    "export interface Marker {} export function labelDepot(source: DepotShape) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    77,
+    0,
+    "Ligne de 77 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Une instruction qui commence par un type n'abrite pas l'objet qui la suit.",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|tout|js/unpaired_quotes.js": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 101 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Un guillemet sans fermante sur sa ligne (regex, texte) n'ouvre pas de chaine : la suite reste lue.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    4,
+    0,
+    "Ligne de 78 caracteres (seuil 60).",
+    "b875b8b0",
+    "found.links = [...page.matchAll(/href=\"([^\"]*)\"/g)].map((match) => match[1])",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    15,
+    0,
+    "Ligne de 63 caracteres (seuil 60).",
+    "b875b8b0",
+    "// `\\/` n'ouvre pas de commentaire, `\\\"` n'ouvre pas de chaine.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    20,
+    0,
+    "Ligne de 77 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Un accent grave qui ferme une classe de caracteres n'ouvre pas de gabarit.",
+    null
+   ]
+  ],
+  "lines": [
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    28,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "console.log(userInput + label)",
+    null
+   ]
+  ]
+ },
+ "seuils_bas|tout|js/unpaired_quotes.tsx": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 94 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Apostrophe dans un texte JSX, et barres obliques entre balises : le code qui suit reste lu.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    3,
+    0,
+    "Ligne de 83 caracteres (seuil 60).",
+    "b875b8b0",
+    "return <p>L'accueil / <b>in</b> : /mois {limit} 100 % / <i title=\"a/b\">of</i></p>",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    11,
+    0,
+    "Ligne de 106 caracteres (seuil 60).",
+    "b875b8b0",
+    "// La valeur d'un attribut peut courir sur plusieurs lignes : `/*` et `//` n'y ouvrent pas de commentaire.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    16,
+    0,
+    "Ligne de 70 caracteres (seuil 60).",
+    "b875b8b0",
+    "http://exemple.invalid\" onClick={() => console.log('onPick')} />",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    20,
+    0,
+    "Ligne de 82 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Une accolade echappee dont la fermante est nue ne desequilibre pas la fonction.",
+    null
+   ]
+  ],
+  "lines": [
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    7,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "const half = console.log(userInput) / 2",
+    null
+   ],
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    16,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "http://exemple.invalid\" onClick={() => console.log('onPick')} />",
+    null
+   ],
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    27,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "const filled = console.log(userInput)",
+    null
+   ]
+  ]
+ },
  "seuils_bas|tout|kt/ExpressionBodies.kt": {
   "blocks": [],
   "file": [],
@@ -29008,6 +30074,191 @@
     "Comparaison a NaN : toujours fausse.",
     "963218e3",
     "if (x == NaN) { return null; }",
+    null
+   ]
+  ]
+ },
+ "seuils_bas|un_sur_sept|js/types/Shapes.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 83 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Declarations de meme forme et sans logique : ce ne sont pas des blocs dupliques.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    31,
+    0,
+    "Ligne de 63 caracteres (seuil 60).",
+    "b875b8b0",
+    "// De la logique repetee apres des declarations reste signalee.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    55,
+    0,
+    "Ligne de 75 caracteres (seuil 60).",
+    "b875b8b0",
+    "export interface Marker {} export function labelDepot(source: DepotShape) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    77,
+    0,
+    "Ligne de 77 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Une instruction qui commence par un type n'abrite pas l'objet qui la suit.",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|js/unpaired_quotes.js": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 101 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Un guillemet sans fermante sur sa ligne (regex, texte) n'ouvre pas de chaine : la suite reste lue.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    15,
+    0,
+    "Ligne de 63 caracteres (seuil 60).",
+    "b875b8b0",
+    "// `\\/` n'ouvre pas de commentaire, `\\\"` n'ouvre pas de chaine.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    20,
+    0,
+    "Ligne de 77 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Un accent grave qui ferme une classe de caracteres n'ouvre pas de gabarit.",
+    null
+   ]
+  ],
+  "lines": [
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    28,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "console.log(userInput + label)",
+    null
+   ]
+  ]
+ },
+ "seuils_bas|un_sur_sept|js/unpaired_quotes.tsx": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 94 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Apostrophe dans un texte JSX, et barres obliques entre balises : le code qui suit reste lu.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    3,
+    0,
+    "Ligne de 83 caracteres (seuil 60).",
+    "b875b8b0",
+    "return <p>L'accueil / <b>in</b> : /mois {limit} 100 % / <i title=\"a/b\">of</i></p>",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    16,
+    0,
+    "Ligne de 70 caracteres (seuil 60).",
+    "b875b8b0",
+    "http://exemple.invalid\" onClick={() => console.log('onPick')} />",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    20,
+    0,
+    "Ligne de 82 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Une accolade echappee dont la fermante est nue ne desequilibre pas la fonction.",
+    null
+   ]
+  ],
+  "lines": [
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    7,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "const half = console.log(userInput) / 2",
+    null
+   ],
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    16,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "http://exemple.invalid\" onClick={() => console.log('onPick')} />",
+    null
+   ],
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    27,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "const filled = console.log(userInput)",
     null
    ]
   ]

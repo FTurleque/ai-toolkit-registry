@@ -108,51 +108,129 @@ class SourceFile:
         return ""
 
 
-def _scrub_c_like(text: str) -> str:
+# Langages ou un litteral `'...'` ou `"..."` se ferme sur sa ligne.
+_SINGLE_LINE_QUOTE_LANGS = {"js", "ts"}
+# Sauf la valeur d'un attribut JSX (` nom="`), qui peut courir sur plusieurs lignes, sans echappement.
+_JSX_EXTENSIONS = {".js", ".jsx", ".tsx"}
+_ATTRIBUTE_OPENING = re.compile(r"(?:^|\s)[A-Za-z_][\w:-]*=$")
+_ATTRIBUTE_LOOKBEHIND = 80
+_AFTER_ATTRIBUTE = ("", " ", "\t", "\r", "\n", "/", ">")
+
+
+def _closes_jsx_attribute(text: str, start: int) -> bool:
+    """Le guillemet text[start] ouvre une valeur d'attribut qu'un guillemet d'une ligne suivante ferme."""
+    if not _ATTRIBUTE_OPENING.search(text[max(0, start - _ATTRIBUTE_LOOKBEHIND):start]):
+        return False
+    end = text.find(text[start], start + 1)      # lineaire : aucun guillemet de meme espece entre les deux
+    return end != -1 and text[end + 1:end + 2] in _AFTER_ATTRIBUTE
+
+
+def _quote_search(text: str, start: int) -> Tuple[int, bool]:
+    """Cherche la fermante du guillemet text[start] sur sa ligne, continuations comprises :
+    (position atteinte, True si c'est la fermante)."""
+    quote, i = text[start], start + 1
+    while i < len(text):
+        c = text[i]
+        if c == "\\":
+            i += 3 if text[i + 1:i + 3] == "\r\n" else 2
+            continue
+        if c == quote or c == "\n":
+            return i, c == quote
+        i += 1
+    return i, False
+
+
+# Un pas de nettoyage : (texte emis, caracteres consommes, etat suivant, delimiteur du litteral ouvert).
+# Etats : None (code), "line", "block", "str", "char", "tpl", "attribute".
+_Step = Tuple[str, int, Optional[str], str]
+
+
+def _comment_opening(text: str, i: int) -> Optional[_Step]:
+    state = {"//": "line", "/*": "block"}.get(text[i:i + 2])
+    return ("  ", 2, state, "") if state else None
+
+
+def _js_quote(text: str, i: int, jsx: bool, unclosed_until: Dict[str, int]) -> _Step:
+    """Un guillemet JavaScript n'ouvre une chaine que s'il se ferme sur sa ligne, ou en attribut JSX :
+    sinon (expression reguliere, apostrophe d'un texte JSX) le code qui suit reste lu."""
+    quote = text[i]
+    if jsx and _closes_jsx_attribute(text, i) and not _quote_search(text, i)[1]:
+        return quote, 1, "attribute", quote
+    if i >= unclosed_until.get(quote, 0):
+        end, closed = _quote_search(text, i)
+        if closed:
+            return quote, 1, "str", quote
+        unclosed_until[quote] = end     # la recherche ne se refait pas sur cette ligne
+    return quote, 1, None, ""
+
+
+def _js_step(text: str, i: int, jsx: bool, unclosed_until: Dict[str, int]) -> Optional[_Step]:
+    """Ce que JavaScript et TypeScript lisent autrement que les autres langages a accolades, ou None."""
+    c, nxt = text[i], text[i + 1:i + 2]
+    if c == "\\" and nxt and nxt in "/\\\"'`":
+        # Hors chaine, `\` n'echappe que dans une expression reguliere : `\/` n'ouvre pas de commentaire,
+        # `\"` pas de chaine. Les accolades restent : leur paire peut etre nue.
+        return "__", 2, None, ""
+    if c in "\"'":
+        return _js_quote(text, i, jsx, unclosed_until)
+    if c == "`" and nxt == "]" and i and text[i - 1] in "\"'":
+        return c, 1, None, ""           # ``'`]`` : fin de classe d'une expression reguliere
+    return None
+
+
+def _literal_opening(text: str, i: int) -> _Step:
+    """Ouverture d'un litteral, ou caractere de code ordinaire."""
+    if text[i:i + 3] == '"""':
+        return '"""', 3, "str", '"""'
+    c = text[i]
+    state = {'"': "str", "'": "char", "`": "tpl"}.get(c)
+    return (c, 1, state, c) if state else (c, 1, None, "")
+
+
+def _code_step(text: str, i: int, javascript: bool, jsx: bool, unclosed_until: Dict[str, int]) -> _Step:
+    if text[i] == "#" and (i == 0 or text[i - 1] == "\n"):
+        return "#", 1, None, ""         # directive preprocesseur ou shebang : garde la ligne
+    step = _comment_opening(text, i)
+    if step is None and javascript:
+        step = _js_step(text, i, jsx, unclosed_until)
+    return step or _literal_opening(text, i)
+
+
+def _comment_step(text: str, i: int, state: str) -> _Step:
+    c = text[i]
+    if state == "line":
+        return ("\n", 1, None, "") if c == "\n" else (" ", 1, "line", "")
+    if text[i:i + 2] == "*/":
+        return "  ", 2, None, ""
+    return "\n" if c == "\n" else " ", 1, "block", ""
+
+
+def _literal_step(text: str, i: int, state: str, quote: str) -> _Step:
+    c = text[i]
+    if c == "\\" and state != "attribute":
+        return " \n" if text[i + 1:i + 2] == "\n" else "  ", 2, state, quote     # une continuation garde sa ligne
+    if text[i:i + len(quote)] == quote:
+        return quote, len(quote), None, ""
+    return "\n" if c == "\n" else "_", 1, state, quote
+
+
+def _scrub_c_like(text: str, single_line_quotes: bool = False, jsx: bool = False) -> str:
     """Remplace commentaires et litteraux par des blancs / placeholders, en gardant
     la geometrie du fichier (meme nombre de lignes, meme longueur de ligne)."""
-    out = []
-    i, n = 0, len(text)
-    state = None  # None | "line" | "block" | "str" | "char" | "tpl"
-    quote = ""
-    while i < n:
-        c = text[i]
-        nxt = text[i + 1] if i + 1 < n else ""
+    out: List[str] = []
+    i, state, quote = 0, None, ""
+    # Par guillemet, fin de la ligne ou la recherche d'une fermante a echoue.
+    unclosed_until: Dict[str, int] = {}
+    while i < len(text):
         if state is None:
-            if c == "/" and nxt == "/":
-                state = "line"; out.append("  "); i += 2; continue
-            if c == "/" and nxt == "*":
-                state = "block"; out.append("  "); i += 2; continue
-            if c == "#" and (i == 0 or text[i - 1] == "\n"):
-                # directive preprocesseur ou shebang : garde la ligne
-                out.append(c); i += 1; continue
-            if c == '"':
-                if text[i:i + 3] == '"""':
-                    state = "str"; quote = '"""'; out.append('"""'); i += 3; continue
-                state = "str"; quote = '"'; out.append('"'); i += 1; continue
-            if c == "'":
-                state = "char"; quote = "'"; out.append("'"); i += 1; continue
-            if c == "`":
-                state = "tpl"; quote = "`"; out.append("`"); i += 1; continue
-            out.append(c); i += 1; continue
-        if state == "line":
-            if c == "\n":
-                state = None; out.append("\n")
-            else:
-                out.append(" ")
-            i += 1; continue
-        if state == "block":
-            if c == "*" and nxt == "/":
-                state = None; out.append("  "); i += 2; continue
-            out.append("\n" if c == "\n" else " "); i += 1; continue
-        # dans un litteral
-        if c == "\\" and state in ("str", "char", "tpl"):
-            out.append("  "); i += 2; continue
-        if state == "str" and quote == '"""' and text[i:i + 3] == '"""':
-            state = None; out.append('"""'); i += 3; continue
-        if c == quote and not (state == "str" and quote == '"""'):
-            state = None; out.append(c); i += 1; continue
-        out.append("\n" if c == "\n" else "_"); i += 1; continue
+            step = _code_step(text, i, single_line_quotes, jsx, unclosed_until)
+        elif state in ("line", "block"):
+            step = _comment_step(text, i, state)
+        else:
+            step = _literal_step(text, i, state, quote)
+        emitted, consumed, state, quote = step
+        out.append(emitted)
+        i += consumed
     return "".join(out)
 
 
@@ -191,7 +269,8 @@ def _scrub_python(text: str) -> str:
 def scrub(text: str, path: str) -> str:
     if is_python(path):
         return _scrub_python(text)
-    return _scrub_c_like(text)
+    return _scrub_c_like(text, single_line_quotes=lang_of(path) in _SINGLE_LINE_QUOTE_LANGS,
+                         jsx=os.path.splitext(path)[1].lower() in _JSX_EXTENSIONS)
 
 
 # --------------------------------------------------------------------------- git
