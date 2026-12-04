@@ -16,10 +16,10 @@ _WORD_DECLARED_LANGS = {"php", "rust", "scala"}
 # Langages ou `bodyless.body_position` situe le corps, avec la grammaire d'en-tete a leur appliquer.
 _HEADER_GRAMMARS = {"go": "go", "kotlin": "kotlin", "swift": "swift", "js": "ts", "ts": "ts"}
 _JAVASCRIPT_LANGS = {"js", "ts"}
-# Devant une methode JavaScript ou TypeScript sans `function`, rien d'autre que des modificateurs.
-_METHOD_MODIFIERS = re.compile(
-    r"^[ \t]*(?:(?:public|private|protected|static|override|abstract|async|get|set)[ \t]+|\*[ \t]*)*$"
-)
+# Devant une methode JavaScript ou TypeScript sans `function`, rien d'autre que `*` et ces modificateurs.
+_METHOD_MODIFIERS = frozenset({
+    "abstract", "async", "get", "override", "private", "protected", "public", "set", "static",
+})
 # Ailleurs un type precede le nom ; ces mots disent une instruction ou un motif, non un type.
 _STATEMENT_WORDS = frozenset({
     "await", "case", "co_await", "co_return", "co_yield", "do", "else", "goto", "if", "in", "is", "new", "not",
@@ -51,7 +51,7 @@ def declares_shared_name(lang: str, signature: re.Match, after_name: str, closin
     declared = bool(_DECLARING_WORD.search(prefix))
     grammar = _HEADER_GRAMMARS.get(lang)
     if grammar:
-        method = (lang in _JAVASCRIPT_LANGS and _METHOD_MODIFIERS.match(prefix)
+        method = (lang in _JAVASCRIPT_LANGS and _METHOD_MODIFIERS.issuperset(prefix.replace("*", " ").split())
                   and _METHOD_BODY_START.match(after_parameters))
         # Un type de retour objet (`match(x): { total: number }`) n'est pas un corps.
         return bool(declared or method) and body_position(grammar, after_name, closing) is not None
