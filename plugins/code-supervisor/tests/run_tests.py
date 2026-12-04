@@ -3,11 +3,12 @@
 
   python tests/run_tests.py                  compare le moteur aux references de golden/
   python tests/run_tests.py --update         regenere les references (apres un changement voulu)
-  python tests/run_tests.py --only rules     une seule suite : `manifest`, `precision`, `security`, `hook`,
-                                             `rules`, `install`, `isolation` ou `llm`
+  python tests/run_tests.py --only rules     une seule suite : `manifest`, `precision`, `duration`, `security`,
+                                             `hook`, `rules`, `install`, `isolation` ou `llm`
   python tests/run_tests.py --script ~/.claude/hooks/supervisor.py    teste un moteur installe
 
-Huit suites : la coherence du manifeste de hooks avec la documentation, l'absence de CRITICAL sur du code propre,
+Neuf suites : la coherence du manifeste de hooks avec la documentation, l'absence de CRITICAL sur du code propre,
+la duree de lecture d'une entree qui s'allonge,
 la frontiere de confiance (ce qui n'est pas le projet n'execute rien), les scenarios de bout en bout du hook,
 toutes les regles de detection sur un corpus statique, les scenarios de l'installeur, l'isolation du relecteur
 avec le vrai CLI `claude` sans appel au modele (sur option : SUPERVISOR_CLI_IT=1) et la couche modele avec ce CLI
@@ -23,6 +24,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+import duration_checks
 import hook_scenarios
 import llm_integration
 import manifest_checks
@@ -142,6 +144,12 @@ def _assertions_pass(found: list, success: str) -> bool:
     return False
 
 
+def _duration_passes(script: str) -> bool:
+    print("[duration]")
+    engine_dir = os.path.join(os.path.dirname(script), "supervisor")
+    return _assertions_pass(duration_checks.problems(engine_dir), "lectures attendues, dans le plafond de duree")
+
+
 def _security_passes(script: str) -> bool:
     print("[security]")
     return _assertions_pass(security_checks.problems(script),
@@ -170,7 +178,7 @@ SUITES = {"hook": ("hook_scenarios", _suite_hook), "rules": ("rules", _suite_rul
           "install": ("install_scenarios", _suite_install)}
 # Suites a assertions, sans reference : avant et apres les suites de caracterisation.
 CHECKS_FIRST = (("manifest", lambda script: _manifest_passes()), ("precision", _precision_passes),
-                ("security", _security_passes))
+                ("duration", _duration_passes), ("security", _security_passes))
 CHECKS_LAST = (("isolation", _isolation_passes), ("llm", _llm_passes))
 
 
