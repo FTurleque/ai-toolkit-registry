@@ -12,7 +12,8 @@ from __future__ import annotations
 import re
 from typing import Dict, Iterator, List, Optional, Tuple
 
-from bodyless import body_position, closing_parenthesis
+from bodyless import body_position
+from positions import closing_parenthesis
 
 _Decoration = Tuple[int, int, int]     # (debut, fin, position de la `(` des parametres)
 Header = Tuple[int, int]               # (position de la `)` des parametres, position qui ouvre le corps)

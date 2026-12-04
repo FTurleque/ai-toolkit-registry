@@ -336,8 +336,12 @@ Priorite : `log_dir` (configuration utilisateur ou du moteur, chemin libre), pui
   lisent le texte ligne a ligne. Un corps-expression ecrit sur plusieurs lignes (`fun total() = a +` puis
   `b` en Kotlin) n'est compte que sur sa premiere ligne ; un litteral ou un appel coupe sur plusieurs lignes
   n'est vu que morceau par morceau.
+- **Parametres.** Un `<` et un `>` ne forment une paire que s'ils se repondent : deux comparaisons de valeurs
+  par defaut qui s'ecrivent sans blancs (`debut=a<b, fin=c>d`) sont lues comme un seul parametre. Un rappel a
+  fleche mesure sous le nom de l'appele a pour parametres les arguments de l'appel jusqu'a sa fleche. En
+  Python, les separateurs `*` et `/` comptent comme des parametres.
 - **Appels et signatures sans `;`** (JavaScript, TypeScript, Go, Kotlin, Swift). Un appel suivi d'une `{` ou
-  d'une `=>` dans la meme instruction (`return creer({`, `if valide(x) {` en Go et Swift) est lu comme une
+  d'une `=>` dans la meme instruction (`return creer({`, `if valide(x) {` en Go, Rust et Swift) est lu comme une
   fonction au nom de l'appele. En TypeScript, une signature sans corps dont le type de retour contient une
   accolade (`lire(): { code: number }`) est comptee comme une fonction d'une ligne. En Kotlin et Swift, une
   signature `fun` ou `func` sans corps (interface, protocole) s'etend jusqu'a l'accolade suivante. En Scala et
@@ -430,11 +434,11 @@ code-supervisor/
     │   ├── runner.py            hook, mode manuel, auto-test, etat anti-boucle
     │   ├── model.py             constat, severites, deduplication
     │   ├── source.py            langages, nettoyage, extraction des fonctions, diff git
-    │   ├── bodyless.py          appel ou signature sans corps, dans les langages a `;` facultatif
+    │   ├── bodyless.py          corps qui suit une signature, ou appel et signature sans corps
     │   ├── declarations.py      parametres de type, `init?`, annotations et recepteurs qui cachent une declaration
     │   ├── arrows.py            constantes flechees JavaScript et TypeScript
     │   ├── reserved_names.py    fonctions dont le nom est aussi un mot-cle ou un appel courant
-    │   ├── positions.py         parametres, accolade fermante, numero de ligne
+    │   ├── positions.py         parametres, parenthese et accolade fermantes, numero de ligne
     │   ├── line_rules.py        parcours par ligne commun aux regles de securite et de bugs
     │   ├── rules_security.py    secrets, injections, crypto, configuration dangereuse
     │   ├── rules_bugs.py        bugs probables, par ligne, par bloc, par fonction

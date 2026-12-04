@@ -19,9 +19,10 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Set, Tuple
 
 from arrows import read_arrow
-from bodyless import closing_parenthesis, lacks_body
+from bodyless import body_after
 from declarations import Header, signature_lines
-from positions import line_of, line_offsets, match_brace, match_params, split_top
+from positions import (closing_parenthesis, line_of, line_offsets, match_brace, match_params, parameters,
+                       signature_readings)
 from reserved_names import SHARED_NAMES, declares_shared_name
 
 C_FAMILY = {
@@ -193,12 +194,18 @@ def _literal_opening(text: str, i: int) -> _Step:
     return (c, 1, state, c) if state else (c, 1, None, "")
 
 
-def _code_step(text: str, i: int, javascript: bool, jsx: bool, unclosed_until: Dict[str, int]) -> _Step:
+# Rust : l'apostrophe d'une duree de vie ou d'une etiquette de boucle (`'a`, `'static`) n'ouvre pas de caractere.
+_RUST_LIFETIME = re.compile(r"'[A-Za-z_]\w*(?![\w'])")
+
+
+def _code_step(text: str, i: int, lang: str, jsx: bool, unclosed_until: Dict[str, int]) -> _Step:
     if text[i] == "#" and (i == 0 or text[i - 1] == "\n"):
         return "#", 1, None, ""         # directive preprocesseur ou shebang : garde la ligne
     step = _comment_opening(text, i)
-    if step is None and javascript:
+    if step is None and lang in _JAVASCRIPT_LANGS:
         step = _js_step(text, i, jsx, unclosed_until)
+    elif step is None and lang == "rust" and _RUST_LIFETIME.match(text, i):
+        step = "'", 1, None, ""
     return step or _literal_opening(text, i)
 
 
@@ -220,7 +227,7 @@ def _literal_step(text: str, i: int, state: str, quote: str) -> _Step:
     return "\n" if c == "\n" else "_", 1, state, quote
 
 
-def _scrub_c_like(text: str, single_line_quotes: bool = False, jsx: bool = False) -> str:
+def _scrub_c_like(text: str, lang: str = "", jsx: bool = False) -> str:
     """Remplace commentaires et litteraux par des blancs / placeholders, en gardant
     la geometrie du fichier (meme nombre de lignes, meme longueur de ligne)."""
     out: List[str] = []
@@ -229,7 +236,7 @@ def _scrub_c_like(text: str, single_line_quotes: bool = False, jsx: bool = False
     unclosed_until: Dict[str, int] = {}
     while i < len(text):
         if state is None:
-            step = _code_step(text, i, single_line_quotes, jsx, unclosed_until)
+            step = _code_step(text, i, lang, jsx, unclosed_until)
         elif state in ("line", "block"):
             step = _comment_step(text, i, state)
         else:
@@ -275,8 +282,8 @@ def _scrub_python(text: str) -> str:
 def scrub(text: str, path: str) -> str:
     if is_python(path):
         return _scrub_python(text)
-    return _scrub_c_like(text, single_line_quotes=lang_of(path) in _JAVASCRIPT_LANGS,
-                         jsx=os.path.splitext(path)[1].lower() in _JSX_EXTENSIONS)
+    jsx = os.path.splitext(path)[1].lower() in _JSX_EXTENSIONS
+    return _scrub_c_like(text, lang_of(path) or "", jsx)
 
 
 # --------------------------------------------------------------------------- git
@@ -581,9 +588,6 @@ _C_KEYWORDS_NOT_FUNC = {
 _GO_METHOD = re.compile(
     r"^[ \t]*(?P<mods>func)\s*\((?P<receiver>[^)]*)\)\s*(?P<ret>)(?P<name>[A-Za-z_]\w*)\s*\("
 )
-# Corps-expression (Kotlin, Scala) : `= valeur` juste apres les parametres, avec un type de retour eventuel.
-# `= {` ouvre un corps a bloc (Scala) ; `=>` est traite a part.
-_EXPRESSION_BODY = re.compile(r"^\s*(?::[^={;]*)?=(?![=>])\s*(?=[^\s{])")
 _CLASS_DECL = re.compile(
     r"^[ \t]*(?:[\w@\[\]()., ]*\s)?(?:class|interface|enum|record|struct|trait|object)\s+([A-Za-z_$][\w$]*)"
 )
@@ -597,16 +601,7 @@ def extract_functions(sf: SourceFile) -> List[Function]:
     return []
 
 
-_BODY_SEARCH_WINDOW = 400   # caracteres examines apres la liste de parametres pour trouver `{`, `;` ou `=>`
 _PARAMETERS_WINDOW = 2000   # caracteres examines pour la `)` d'une signature au nom partage avec un mot-cle
-
-
-def _body_marks(tail: str) -> Tuple[Optional[int], Optional[int]]:
-    """Positions, dans `tail`, de la `{` et de la `=>` qui precedent tout `;`, ou None."""
-    semi = tail.find(";")
-    brace, arrow = (mark if mark != -1 and (semi == -1 or mark < semi) else None
-                    for mark in (tail.find("{"), tail.find("=>")))
-    return brace, arrow
 
 
 @dataclass
@@ -627,29 +622,15 @@ class _Declaration:
 
 
 def _function_from_signature(reading: _Reading, declaration: _Declaration) -> Optional[Function]:
-    """Fonction dont la signature est reconnue, ou None : declaration sans corps, ou appel."""
-    match, index = declaration.match, declaration.index
-    after = reading.text[reading.offsets[index] + match.end():]
-    parsed = match_params(after)
-    if parsed is None:
-        return None
-    params, consumed = parsed
-    tail = after[consumed:consumed + _BODY_SEARCH_WINDOW]
-    brace, arrow = _body_marks(tail)
-    mark = arrow if brace is None else brace
-    signature = match.string[:match.end("name")]
-    if mark is not None and lacks_body(reading.source_file.lang, signature, after, consumed + mark):
-        return None
-    semi = tail.find(";")
-    # Corps-expression : il n'a pas d'accolade a lui, celle qui suit est a une autre fonction. Un `;` sur la
-    # meme ligne dit autre chose (`= default;`, `= delete;`, `= 0;` en C++) : pas de corps.
-    ends_on_line = semi != -1 and "\n" not in tail[:semi]
-    if _EXPRESSION_BODY.match(tail) and not ends_on_line:
-        return _build_function(reading, declaration, params)
-    if brace is not None:
-        return _build_function(reading, declaration, params, reading.offsets[index] + match.end() + consumed + brace)
-    if arrow is not None:
-        return _build_function(reading, declaration, params)
+    """Fonction dont la signature est reconnue, ou None : declaration sans corps, ou appel. Le rappel a fleche
+    qu'un appel recoit est mesure sous le nom de l'appele."""
+    match = declaration.match
+    start = reading.offsets[declaration.index] + match.end()
+    after, signature = reading.text[start:], match.string[:match.end("name")]
+    for params, consumed in signature_readings(after):
+        body = body_after(reading.source_file.lang, signature, after, consumed)
+        if body is not None:
+            return _build_function(reading, declaration, params, start + body if after[body] == "{" else None)
     return None
 
 
@@ -672,7 +653,7 @@ def _unveiled_function(reading: _Reading, declaration: _Declaration, header: Hea
     """Fonction devoilee par `signature_lines`, qui a deja situe la `)` de ses parametres et son corps."""
     closing, body = header
     opening = reading.offsets[declaration.index] + declaration.match.end()
-    params = [part.strip() for part in split_top(reading.text[opening:closing]) if part.strip()]
+    params = parameters(reading.text[opening:closing])
     return _build_function(reading, declaration, params, body if reading.text[body] == "{" else None)
 
 

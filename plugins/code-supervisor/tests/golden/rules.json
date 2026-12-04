@@ -7857,11 +7857,28 @@
   "function_quality": [],
   "functions": [
    [
+    "Drain",
+    4,
+    8,
+    [
+     "source <-chan int",
+     "sink chan<- int",
+     "limit int"
+    ],
+    "",
+    "",
+    "func",
+    4,
+    "5e364a20"
+   ],
+   [
     "Merge",
     10,
     12,
     [
-     "left <-chan Item, right <-chan Item, size int"
+     "left <-chan Item",
+     "right <-chan Item",
+     "size int"
     ],
     "",
     "",
@@ -11196,7 +11213,7 @@
     16,
     [
      "\"_______\"",
-     "() ="
+     "() =>"
     ],
     "",
     "",
@@ -11244,7 +11261,7 @@
     16,
     [
      "\"_______\"",
-     "() ="
+     "() =>"
     ],
     "",
     "",
@@ -11823,7 +11840,7 @@
     3,
     [
      "\"_______________\"",
-     "() ="
+     "() =>"
     ],
     "",
     "",
@@ -11837,7 +11854,7 @@
     4,
     [
      "\"________________\"",
-     "() ="
+     "() =>"
     ],
     "",
     "",
@@ -11924,7 +11941,7 @@
     25,
     33,
     [
-     "() ="
+     "() =>"
     ],
     "",
     "",
@@ -12194,7 +12211,7 @@
     44,
     46,
     [
-     "() ="
+     "() =>"
     ],
     "",
     "",
@@ -12208,7 +12225,7 @@
     50,
     [
      "source(store)",
-     "async (value) ="
+     "async (value) =>"
     ],
     "",
     "",
@@ -12367,7 +12384,8 @@
     6,
     8,
     [
-     "visit: (line: string) ="
+     "visit: (line: string) => void",
+     "lines: string[]"
     ],
     "",
     "function",
@@ -12429,7 +12447,7 @@
     16,
     [
      "\"_______\"",
-     "() ="
+     "() =>"
     ],
     "",
     "",
@@ -12625,7 +12643,7 @@
     4,
     [
      "'__________________________'",
-     "() ="
+     "() =>"
     ],
     "",
     "",
@@ -12639,7 +12657,7 @@
     8,
     [
      "source",
-     "async (value: string): Promise<void> ="
+     "async (value: string): Promise<void> =>"
     ],
     "",
     "",
@@ -12652,7 +12670,7 @@
     11,
     14,
     [
-     "{\n  onReady: () ="
+     "{\n  onReady: () =>"
     ],
     "",
     "",
@@ -12666,7 +12684,7 @@
     23,
     [
      "'________________'",
-     "(contexte) ="
+     "(contexte) =>"
     ],
     "",
     "",
@@ -12828,7 +12846,7 @@
     3,
     7,
     [
-     "{\n    url: id,\n    onProgress: step ="
+     "{\n    url: id,\n    onProgress: step =>"
     ],
     "",
     "return",
@@ -12852,7 +12870,7 @@
     15,
     18,
     [
-     "{\n    onRetry: () ="
+     "{\n    onRetry: () =>"
     ],
     "",
     "await",
@@ -12874,7 +12892,9 @@
     2,
     4,
     [
-     "listener: (value: number) ="
+     "listener: (value: number) => void",
+     "retries: number",
+     "delay: number"
     ],
     "",
     "function",
@@ -12885,22 +12905,25 @@
    [
     "runLater",
     6,
-    6,
+    11,
     [
-     "callback = () ="
+     "callback = () => {}",
+     "delay = 0",
+     "label = ''"
     ],
     "",
     "function",
     "export",
-    0,
-    "e3b0c442"
+    5,
+    "6ee3df02"
    ],
    [
     "Emitter.on",
     14,
     16,
     [
-     "handler: (event: Event) ="
+     "handler: (event: Event) => Promise<void>",
+     "once: boolean"
     ],
     "Emitter",
     "",
@@ -12913,7 +12936,9 @@
     19,
     21,
     [
-     "merge: (left: Value, right: Value) => Value, seed: Value, items: Value[]"
+     "merge: (left: Value, right: Value) => Value",
+     "seed: Value",
+     "items: Value[]"
     ],
     "",
     "function",
@@ -12927,7 +12952,8 @@
     26,
     [
      "value: number",
-     "isLow = value < 1, isHigh = value > 9",
+     "isLow = value < 1",
+     "isHigh = value > 9",
      "label = ''"
     ],
     "",
@@ -12937,11 +12963,27 @@
     "827a23b3"
    ],
    [
+    "pageSize",
+    28,
+    30,
+    [
+     "limit = size<10",
+     "step = 1 << 4",
+     "label = ''"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "78dad6af"
+   ],
+   [
     "lookup",
     32,
     34,
     [
-     "table: Map<string, Array<(key: string) => number>"
+     "table: Map<string, Array<(key: string) => number>>",
+     "key: string"
     ],
     "",
     "function",
@@ -12954,7 +12996,10 @@
     37,
     39,
     [
-     "handlers: Record<string, () => void"
+     "handlers: Record<string, () => void>",
+     "name: string",
+     "retries: number",
+     "verbose: boolean"
     ],
     "",
     "function",
@@ -13172,7 +13217,7 @@
     12,
     18,
     [
-     "{ onPick }: { onPick: () ="
+     "{ onPick }: { onPick: () => void }"
     ],
     "",
     "function",
@@ -13659,7 +13704,9 @@
     2,
     4,
     [
-     "operation: (attempt: Int) -"
+     "operation: (attempt: Int) -> Boolean",
+     "attempts: Int",
+     "delayMillis: Long"
     ],
     "",
     "",
@@ -13686,7 +13733,8 @@
     8,
     [
      "values: List<T>",
-     "mapper: (T) -"
+     "mapper: (T) -> T",
+     "accepted: (T) -> Boolean"
     ],
     "",
     "fun <T>",
@@ -13699,7 +13747,9 @@
     10,
     12,
     [
-     "handlers: Map<String, (Int) -> Unit"
+     "handlers: Map<String, (Int) -> Unit>",
+     "name: String",
+     "retries: Int"
     ],
     "",
     "",
@@ -14773,7 +14823,11 @@
     "reserve",
     4,
     5,
-    [],
+    [
+     "size=1 << 20",
+     "strict=LIMIT > 0",
+     "label=\"\""
+    ],
     "",
     "",
     "",
@@ -14784,7 +14838,11 @@
     "window",
     8,
     9,
-    [],
+    [
+     "low=FIRST < LAST",
+     "high=LAST",
+     "name=None"
+    ],
     "",
     "",
     "",
@@ -15340,7 +15398,7 @@
     5,
     [
      "&self",
-     "key: &'_______________________'static str"
+     "key: &'static str"
     ],
     "",
     "pub fn",
@@ -15366,13 +15424,26 @@
     11,
     14,
     [
-     "kind: &'____________________'static str"
+     "kind: &'static str"
     ],
     "",
     "pub fn",
     "",
     3,
     "13366541"
+   ],
+   [
+    "parse_header",
+    21,
+    24,
+    [
+     "line: &'a str"
+    ],
+    "",
+    "pub fn",
+    "",
+    3,
+    "008a0996"
    ]
   ],
   "imports": [],
@@ -15388,7 +15459,9 @@
     2,
     5,
     [
-     "first: fn(u8) -"
+     "first: fn(u8) -> u8",
+     "second: fn(u8) -> u8",
+     "seed: u8"
     ],
     "",
     "fn",
@@ -15401,7 +15474,8 @@
     7,
     9,
     [
-     "job: Box<dyn Fn() -> Result<(), String>"
+     "job: Box<dyn Fn() -> Result<(), String>>",
+     "retries: usize"
     ],
     "",
     "pub fn",
@@ -15582,7 +15656,9 @@
     2,
     4,
     [
-     "onChange: @escaping (Int) -"
+     "onChange: @escaping (Int) -> Void",
+     "queue: Int",
+     "label: String"
     ],
     "",
     "",
@@ -15595,7 +15671,9 @@
     6,
     8,
     [
-     "transform: (Value) -> Value, to value: Value, times: Int"
+     "transform: (Value) -> Value",
+     "to value: Value",
+     "times: Int"
     ],
     "",
     "",
@@ -16414,14 +16492,54 @@
  },
  "extra|seuils_fonctions|go/parameter_reading.go": {
   "function_bugs": [],
-  "function_quality": [],
+  "function_quality": [
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    4,
+    8,
+    "Drain prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "func Drain(source <-chan int, sink chan<- int, limit int) {",
+    "Drain"
+   ],
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    10,
+    12,
+    "Merge prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "func Merge[Item any](left <-chan Item, right <-chan Item, size int) <-chan Item {",
+    "Merge"
+   ]
+  ],
   "functions": [
+   [
+    "Drain",
+    4,
+    8,
+    [
+     "source <-chan int",
+     "sink chan<- int",
+     "limit int"
+    ],
+    "",
+    "",
+    "func",
+    4,
+    "5e364a20"
+   ],
    [
     "Merge",
     10,
     12,
     [
-     "left <-chan Item, right <-chan Item, size int"
+     "left <-chan Item",
+     "right <-chan Item",
+     "size int"
     ],
     "",
     "",
@@ -20582,7 +20700,7 @@
     16,
     [
      "\"_______\"",
-     "() ="
+     "() =>"
     ],
     "",
     "",
@@ -20653,7 +20771,7 @@
     16,
     [
      "\"_______\"",
-     "() ="
+     "() =>"
     ],
     "",
     "",
@@ -21337,7 +21455,7 @@
     3,
     [
      "\"_______________\"",
-     "() ="
+     "() =>"
     ],
     "",
     "",
@@ -21351,7 +21469,7 @@
     4,
     [
      "\"________________\"",
-     "() ="
+     "() =>"
     ],
     "",
     "",
@@ -21450,7 +21568,7 @@
     25,
     33,
     [
-     "() ="
+     "() =>"
     ],
     "",
     "",
@@ -21766,7 +21884,7 @@
     44,
     46,
     [
-     "() ="
+     "() =>"
     ],
     "",
     "",
@@ -21780,7 +21898,7 @@
     50,
     [
      "source(store)",
-     "async (value) ="
+     "async (value) =>"
     ],
     "",
     "",
@@ -21939,7 +22057,8 @@
     6,
     8,
     [
-     "visit: (line: string) ="
+     "visit: (line: string) => void",
+     "lines: string[]"
     ],
     "",
     "function",
@@ -22024,7 +22143,7 @@
     16,
     [
      "\"_______\"",
-     "() ="
+     "() =>"
     ],
     "",
     "",
@@ -22220,7 +22339,7 @@
     4,
     [
      "'__________________________'",
-     "() ="
+     "() =>"
     ],
     "",
     "",
@@ -22234,7 +22353,7 @@
     8,
     [
      "source",
-     "async (value: string): Promise<void> ="
+     "async (value: string): Promise<void> =>"
     ],
     "",
     "",
@@ -22247,7 +22366,7 @@
     11,
     14,
     [
-     "{\n  onReady: () ="
+     "{\n  onReady: () =>"
     ],
     "",
     "",
@@ -22261,7 +22380,7 @@
     23,
     [
      "'________________'",
-     "(contexte) ="
+     "(contexte) =>"
     ],
     "",
     "",
@@ -22469,7 +22588,7 @@
     3,
     7,
     [
-     "{\n    url: id,\n    onProgress: step ="
+     "{\n    url: id,\n    onProgress: step =>"
     ],
     "",
     "return",
@@ -22493,7 +22612,7 @@
     15,
     18,
     [
-     "{\n    onRetry: () ="
+     "{\n    onRetry: () =>"
     ],
     "",
     "await",
@@ -22509,6 +22628,39 @@
  "extra|seuils_fonctions|js/types/ParameterReading.ts": {
   "function_bugs": [],
   "function_quality": [
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    2,
+    4,
+    "subscribe prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "export function subscribe(listener: (value: number) => void, retries: number, delay: number) {",
+    "subscribe"
+   ],
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    6,
+    11,
+    "runLater prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "export function runLater(callback = () => {}, delay = 0, label = '') {",
+    "runLater"
+   ],
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    19,
+    21,
+    "combine prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "export function combine<Value>(merge: (left: Value, right: Value) => Value, seed: Value, items: Value[]) {",
+    "combine"
+   ],
    [
     "CPX.CYCLOMATIC",
     "MINOR",
@@ -22526,7 +22678,7 @@
     "complexite",
     24,
     26,
-    "clamp prend 3 parametres (seuil 2).",
+    "clamp prend 4 parametres (seuil 2).",
     "714e54b3",
     "export function clamp(value: number, isLow = value < 1, isHigh = value > 9, label = '') {",
     "clamp"
@@ -22541,6 +22693,28 @@
     "002d039a",
     "return isLow || isHigh ? label : value",
     "clamp"
+   ],
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    28,
+    30,
+    "pageSize prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "export function pageSize(limit = size<10, step = 1 << 4, label = '') {",
+    "pageSize"
+   ],
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    37,
+    39,
+    "register prend 4 parametres (seuil 2).",
+    "714e54b3",
+    "export function register(handlers: Record<string, () => void>, name: string, retries: number, verbose: boolean) {",
+    "register"
    ]
   ],
   "functions": [
@@ -22549,7 +22723,9 @@
     2,
     4,
     [
-     "listener: (value: number) ="
+     "listener: (value: number) => void",
+     "retries: number",
+     "delay: number"
     ],
     "",
     "function",
@@ -22560,22 +22736,25 @@
    [
     "runLater",
     6,
-    6,
+    11,
     [
-     "callback = () ="
+     "callback = () => {}",
+     "delay = 0",
+     "label = ''"
     ],
     "",
     "function",
     "export",
-    0,
-    "e3b0c442"
+    5,
+    "6ee3df02"
    ],
    [
     "Emitter.on",
     14,
     16,
     [
-     "handler: (event: Event) ="
+     "handler: (event: Event) => Promise<void>",
+     "once: boolean"
     ],
     "Emitter",
     "",
@@ -22588,7 +22767,9 @@
     19,
     21,
     [
-     "merge: (left: Value, right: Value) => Value, seed: Value, items: Value[]"
+     "merge: (left: Value, right: Value) => Value",
+     "seed: Value",
+     "items: Value[]"
     ],
     "",
     "function",
@@ -22602,7 +22783,8 @@
     26,
     [
      "value: number",
-     "isLow = value < 1, isHigh = value > 9",
+     "isLow = value < 1",
+     "isHigh = value > 9",
      "label = ''"
     ],
     "",
@@ -22612,11 +22794,27 @@
     "827a23b3"
    ],
    [
+    "pageSize",
+    28,
+    30,
+    [
+     "limit = size<10",
+     "step = 1 << 4",
+     "label = ''"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "78dad6af"
+   ],
+   [
     "lookup",
     32,
     34,
     [
-     "table: Map<string, Array<(key: string) => number>"
+     "table: Map<string, Array<(key: string) => number>>",
+     "key: string"
     ],
     "",
     "function",
@@ -22629,7 +22827,10 @@
     37,
     39,
     [
-     "handlers: Record<string, () => void"
+     "handlers: Record<string, () => void>",
+     "name: string",
+     "retries: number",
+     "verbose: boolean"
     ],
     "",
     "function",
@@ -22904,7 +23105,7 @@
     12,
     18,
     [
-     "{ onPick }: { onPick: () ="
+     "{ onPick }: { onPick: () => void }"
     ],
     "",
     "function",
@@ -23398,6 +23599,17 @@
   "function_bugs": [],
   "function_quality": [
    [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    2,
+    4,
+    "retry prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "fun retry(operation: (attempt: Int) -> Boolean, attempts: Int, delayMillis: Long) {",
+    "retry"
+   ],
+   [
     "CPX.CYCLOMATIC",
     "MINOR",
     "complexite",
@@ -23407,6 +23619,28 @@
     "3fbcf346",
     "fun <T> transform(values: List<T>, mapper: (T) -> T, accepted: (T) -> Boolean): List<T> {",
     "transform"
+   ],
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    6,
+    8,
+    "transform prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "fun <T> transform(values: List<T>, mapper: (T) -> T, accepted: (T) -> Boolean): List<T> {",
+    "transform"
+   ],
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    10,
+    12,
+    "register prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "fun register(handlers: Map<String, (Int) -> Unit>, name: String, retries: Int) {",
+    "register"
    ]
   ],
   "functions": [
@@ -23415,7 +23649,9 @@
     2,
     4,
     [
-     "operation: (attempt: Int) -"
+     "operation: (attempt: Int) -> Boolean",
+     "attempts: Int",
+     "delayMillis: Long"
     ],
     "",
     "",
@@ -23442,7 +23678,8 @@
     8,
     [
      "values: List<T>",
-     "mapper: (T) -"
+     "mapper: (T) -> T",
+     "accepted: (T) -> Boolean"
     ],
     "",
     "fun <T>",
@@ -23455,7 +23692,9 @@
     10,
     12,
     [
-     "handlers: Map<String, (Int) -> Unit"
+     "handlers: Map<String, (Int) -> Unit>",
+     "name: String",
+     "retries: Int"
     ],
     "",
     "",
@@ -24808,13 +25047,40 @@
  },
  "extra|seuils_fonctions|py/parameter_reading.py": {
   "function_bugs": [],
-  "function_quality": [],
+  "function_quality": [
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    4,
+    5,
+    "reserve prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "def reserve(size=1 << 20, strict=LIMIT > 0, label=\"\"):",
+    "reserve"
+   ],
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    8,
+    9,
+    "window prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "def window(low=FIRST < LAST, high=LAST, name=None):",
+    "window"
+   ]
+  ],
   "functions": [
    [
     "reserve",
     4,
     5,
-    [],
+    [
+     "size=1 << 20",
+     "strict=LIMIT > 0",
+     "label=\"\""
+    ],
     "",
     "",
     "",
@@ -24825,7 +25091,11 @@
     "window",
     8,
     9,
-    [],
+    [
+     "low=FIRST < LAST",
+     "high=LAST",
+     "name=None"
+    ],
     "",
     "",
     "",
@@ -25450,7 +25720,7 @@
     5,
     [
      "&self",
-     "key: &'_______________________'static str"
+     "key: &'static str"
     ],
     "",
     "pub fn",
@@ -25476,13 +25746,26 @@
     11,
     14,
     [
-     "kind: &'____________________'static str"
+     "kind: &'static str"
     ],
     "",
     "pub fn",
     "",
     3,
     "13366541"
+   ],
+   [
+    "parse_header",
+    21,
+    24,
+    [
+     "line: &'a str"
+    ],
+    "",
+    "pub fn",
+    "",
+    3,
+    "008a0996"
    ]
   ],
   "imports": [],
@@ -25491,14 +25774,28 @@
  },
  "extra|seuils_fonctions|rs/parameter_reading.rs": {
   "function_bugs": [],
-  "function_quality": [],
+  "function_quality": [
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    2,
+    5,
+    "compose prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "fn compose(first: fn(u8) -> u8, second: fn(u8) -> u8, seed: u8) -> u8 {",
+    "compose"
+   ]
+  ],
   "functions": [
    [
     "compose",
     2,
     5,
     [
-     "first: fn(u8) -"
+     "first: fn(u8) -> u8",
+     "second: fn(u8) -> u8",
+     "seed: u8"
     ],
     "",
     "fn",
@@ -25511,7 +25808,8 @@
     7,
     9,
     [
-     "job: Box<dyn Fn() -> Result<(), String>"
+     "job: Box<dyn Fn() -> Result<(), String>>",
+     "retries: usize"
     ],
     "",
     "pub fn",
@@ -25685,14 +25983,39 @@
  },
  "extra|seuils_fonctions|swift/ParameterReading.swift": {
   "function_bugs": [],
-  "function_quality": [],
+  "function_quality": [
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    2,
+    4,
+    "observe prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "func observe(onChange: @escaping (Int) -> Void, queue: Int, label: String) {",
+    "observe"
+   ],
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    6,
+    8,
+    "apply prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "func apply<Value>(transform: (Value) -> Value, to value: Value, times: Int) -> Value {",
+    "apply"
+   ]
+  ],
   "functions": [
    [
     "observe",
     2,
     4,
     [
-     "onChange: @escaping (Int) -"
+     "onChange: @escaping (Int) -> Void",
+     "queue: Int",
+     "label: String"
     ],
     "",
     "",
@@ -25705,7 +26028,9 @@
     6,
     8,
     [
-     "transform: (Value) -> Value, to value: Value, times: Int"
+     "transform: (Value) -> Value",
+     "to value: Value",
+     "times: Int"
     ],
     "",
     "",
@@ -26163,7 +26488,19 @@
  },
  "partial|seuils_fonctions|go/parameter_reading.go": {
   "function_bugs": [],
-  "function_quality": [],
+  "function_quality": [
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    4,
+    8,
+    "Drain prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "func Drain(source <-chan int, sink chan<- int, limit int) {",
+    "Drain"
+   ]
+  ],
   "imports": [],
   "naming": [],
   "security": []
@@ -28656,7 +28993,30 @@
  },
  "partial|seuils_fonctions|js/types/ParameterReading.ts": {
   "function_bugs": [],
-  "function_quality": [],
+  "function_quality": [
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    6,
+    11,
+    "runLater prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "export function runLater(callback = () => {}, delay = 0, label = '') {",
+    "runLater"
+   ],
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    28,
+    30,
+    "pageSize prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "export function pageSize(limit = size<10, step = 1 << 4, label = '') {",
+    "pageSize"
+   ]
+  ],
   "imports": [],
   "naming": [],
   "security": []
@@ -28804,6 +29164,17 @@
     8,
     "transform a une complexite cyclomatique de 3 (seuil souhaite 2).",
     "3fbcf346",
+    "fun <T> transform(values: List<T>, mapper: (T) -> T, accepted: (T) -> Boolean): List<T> {",
+    "transform"
+   ],
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    6,
+    8,
+    "transform prend 3 parametres (seuil 2).",
+    "714e54b3",
     "fun <T> transform(values: List<T>, mapper: (T) -> T, accepted: (T) -> Boolean): List<T> {",
     "transform"
    ]
@@ -29481,7 +29852,19 @@
  },
  "partial|seuils_fonctions|py/parameter_reading.py": {
   "function_bugs": [],
-  "function_quality": [],
+  "function_quality": [
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    8,
+    9,
+    "window prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "def window(low=FIRST < LAST, high=LAST, name=None):",
+    "window"
+   ]
+  ],
   "imports": [],
   "naming": [],
   "security": []
@@ -29796,7 +30179,19 @@
  },
  "partial|seuils_fonctions|swift/ParameterReading.swift": {
   "function_bugs": [],
-  "function_quality": [],
+  "function_quality": [
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    6,
+    8,
+    "apply prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "func apply<Value>(transform: (Value) -> Value, to value: Value, times: Int) -> Value {",
+    "apply"
+   ]
+  ],
   "imports": [],
   "naming": [],
   "security": []
