@@ -39,6 +39,11 @@
   "file": [],
   "lines": []
  },
+ "defaut|tout|go/generics.go": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|go/main.go": {
   "blocks": [],
   "file": [],
@@ -2236,6 +2241,11 @@
    ]
   ]
  },
+ "defaut|tout|js/types/Generics.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|js/types/Ratios.ts": {
   "blocks": [],
   "file": [],
@@ -2301,6 +2311,11 @@
     null
    ]
   ]
+ },
+ "defaut|tout|kt/Annotations.kt": {
+  "blocks": [],
+  "file": [],
+  "lines": []
  },
  "defaut|tout|kt/ExpressionBodies.kt": {
   "blocks": [],
@@ -3378,6 +3393,11 @@
   "file": [],
   "lines": []
  },
+ "defaut|tout|swift/GenericInitializers.swift": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|swift/SemicolonlessCalls.swift": {
   "blocks": [],
   "file": [],
@@ -3434,6 +3454,11 @@
   "lines": []
  },
  "defaut|un_sur_sept|generated/tests/test_secrets.py": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|go/generics.go": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -5125,6 +5150,11 @@
    ]
   ]
  },
+ "defaut|un_sur_sept|js/types/Generics.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|un_sur_sept|js/types/Ratios.ts": {
   "blocks": [],
   "file": [],
@@ -5190,6 +5220,11 @@
     null
    ]
   ]
+ },
+ "defaut|un_sur_sept|kt/Annotations.kt": {
+  "blocks": [],
+  "file": [],
+  "lines": []
  },
  "defaut|un_sur_sept|kt/ExpressionBodies.kt": {
   "blocks": [],
@@ -6005,6 +6040,11 @@
   "lines": []
  },
  "defaut|un_sur_sept|scala/Blocks.scala": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|swift/GenericInitializers.swift": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -7307,6 +7347,26 @@
     null
    ]
   ]
+ },
+ "extra|defaut|go/generics.go": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "use",
+    28,
+    31,
+    [],
+    "",
+    "",
+    "func",
+    3,
+    "ec6ff241"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
  },
  "extra|defaut|go/main.go": {
   "function_bugs": [],
@@ -11562,6 +11622,28 @@
   ],
   "security": []
  },
+ "extra|defaut|js/types/Generics.ts": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "wire",
+    37,
+    45,
+    [
+     "register: Register"
+    ],
+    "",
+    "function",
+    "export",
+    8,
+    "4f1cfc6b"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|defaut|js/types/Ratios.ts": {
   "function_bugs": [
    [
@@ -11802,6 +11884,14 @@
     "004c928e"
    ]
   ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|defaut|kt/Annotations.kt": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [],
   "imports": [],
   "naming": [],
   "security": []
@@ -13463,6 +13553,26 @@
   "naming": [],
   "security": []
  },
+ "extra|defaut|swift/GenericInitializers.swift": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "Token.reset",
+    31,
+    35,
+    [],
+    "Token",
+    "",
+    "func",
+    4,
+    "79e812a9"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|defaut|swift/SemicolonlessCalls.swift": {
   "function_bugs": [
    [
@@ -13942,6 +14052,26 @@
     null
    ]
   ]
+ },
+ "extra|seuils_fonctions|go/generics.go": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "use",
+    28,
+    31,
+    [],
+    "",
+    "",
+    "func",
+    3,
+    "ec6ff241"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
  },
  "extra|seuils_fonctions|go/main.go": {
   "function_bugs": [],
@@ -19220,6 +19350,40 @@
   ],
   "security": []
  },
+ "extra|seuils_fonctions|js/types/Generics.ts": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    37,
+    45,
+    "wire fait 8 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "export function wire(register: Register) {",
+    "wire"
+   ]
+  ],
+  "functions": [
+   [
+    "wire",
+    37,
+    45,
+    [
+     "register: Register"
+    ],
+    "",
+    "function",
+    "export",
+    8,
+    "4f1cfc6b"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|seuils_fonctions|js/types/Ratios.ts": {
   "function_bugs": [
    [
@@ -19517,6 +19681,14 @@
     "004c928e"
    ]
   ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|seuils_fonctions|kt/Annotations.kt": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [],
   "imports": [],
   "naming": [],
   "security": []
@@ -21497,6 +21669,26 @@
   "naming": [],
   "security": []
  },
+ "extra|seuils_fonctions|swift/GenericInitializers.swift": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "Token.reset",
+    31,
+    35,
+    [],
+    "Token",
+    "",
+    "func",
+    4,
+    "79e812a9"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|seuils_fonctions|swift/SemicolonlessCalls.swift": {
   "function_bugs": [
    [
@@ -21820,6 +22012,13 @@
     null
    ]
   ]
+ },
+ "partial|seuils_fonctions|go/generics.go": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
  },
  "partial|seuils_fonctions|go/main.go": {
   "function_bugs": [],
@@ -24230,6 +24429,25 @@
   "naming": [],
   "security": []
  },
+ "partial|seuils_fonctions|js/types/Generics.ts": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    37,
+    45,
+    "wire fait 8 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "export function wire(register: Register) {",
+    "wire"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "partial|seuils_fonctions|js/types/Ratios.ts": {
   "function_bugs": [],
   "function_quality": [],
@@ -24311,6 +24529,13 @@
     "Upload"
    ]
   ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "partial|seuils_fonctions|kt/Annotations.kt": {
+  "function_bugs": [],
+  "function_quality": [],
   "imports": [],
   "naming": [],
   "security": []
@@ -25234,6 +25459,13 @@
   "naming": [],
   "security": []
  },
+ "partial|seuils_fonctions|swift/GenericInitializers.swift": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "partial|seuils_fonctions|swift/SemicolonlessCalls.swift": {
   "function_bugs": [],
   "function_quality": [
@@ -25424,6 +25656,56 @@
     "Ligne de 85 caracteres (seuil 60).",
     "b875b8b0",
     "1473be0c",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|tout|go/generics.go": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 82 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Fonctions generiques : les parametres de type separent le nom de la parenthese.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    14,
+    0,
+    "Ligne de 90 caracteres (seuil 60).",
+    "b875b8b0",
+    "func Project[K comparable, V interface{ ~[]int }](source map[K]V, keep func(K) bool) []K {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    25,
+    0,
+    "Ligne de 69 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Un type generique et un appel instancie ne sont pas des fonctions.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    33,
+    0,
+    "Ligne de 66 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Un type `interface{` ou `struct{` en retour n'est pas le corps.",
     null
    ]
   ],
@@ -28282,6 +28564,133 @@
    ]
   ]
  },
+ "seuils_bas|tout|js/types/Generics.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    2,
+    0,
+    "Ligne de 64 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function firstOf<Item>(items: Item[]): Item | undefined {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    6,
+    0,
+    "Ligne de 61 caracteres (seuil 60).",
+    "b875b8b0",
+    "export async function loadAll<Result extends { id: string }>(",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    12,
+    0,
+    "Ligne de 72 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function describeValue<Value>(value: Value): Value extends string",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    27,
+    0,
+    "Ligne de 72 caracteres (seuil 60).",
+    "b875b8b0",
+    "private convert<Target = (source: Entity) => string>(target: Target) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    47,
+    0,
+    "Ligne de 86 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Le corps suit un type de retour objet, ou une branche objet d'un type conditionnel.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    55,
+    0,
+    "Ligne de 72 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function describeShape<Value>(value: Value): Value extends string",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    61,
+    0,
+    "Ligne de 74 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Signatures sans corps, avec ou sans `;` : ce ne sont pas des fonctions.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    62,
+    0,
+    "Ligne de 90 caracteres (seuil 60).",
+    "b875b8b0",
+    "export declare function lazy<Item>(factory: () => Promise<{ default: Item }>): Lazy<Item>;",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    63,
+    0,
+    "Ligne de 72 caracteres (seuil 60).",
+    "b875b8b0",
+    "export declare function hasher<Item>(build: (options?: Item) => Item): {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    67,
+    0,
+    "Ligne de 65 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function overload<Item>(item: Item, keep: boolean): Item {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    72,
+    0,
+    "Ligne de 61 caracteres (seuil 60).",
+    "b875b8b0",
+    "write<Buffer>(buffer: Buffer): Promise<{ written: number }>",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|tout|js/types/Ratios.ts": {
   "blocks": [],
   "file": [
@@ -28527,6 +28936,89 @@
     null
    ]
   ]
+ },
+ "seuils_bas|tout|kt/Annotations.kt": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 74 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Une annotation sur la ligne de la declaration ne cache pas la fonction.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    7,
+    0,
+    "Ligne de 64 caracteres (seuil 60).",
+    "b875b8b0",
+    "@Throws(IOException::class) fun read(path: String): String {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    15,
+    0,
+    "Ligne de 100 caracteres (seuil 60).",
+    "b875b8b0",
+    "@Deprecated(\"remplacee\", ReplaceWith(\"read(path)\")) suspend fun fetch(path: String) = read(path)",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    22,
+    0,
+    "Ligne de 63 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Annotation d'une declaration qui n'est pas une fonction.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    23,
+    0,
+    "Ligne de 73 caracteres (seuil 60).",
+    "b875b8b0",
+    "@Serializable(with = Codec::class) data class Entry(val name: String)",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    30,
+    0,
+    "Ligne de 92 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Fonctions annotees sans corps (interface Retrofit ou DAO) : ce ne sont pas des fonctions.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    33,
+    0,
+    "Ligne de 80 caracteres (seuil 60).",
+    "b875b8b0",
+    "@GET(\"entries/{name}\") suspend fun entry(@Path(\"name\") name: String): Entry?",
+    null
+   ]
+  ],
+  "lines": []
  },
  "seuils_bas|tout|kt/ExpressionBodies.kt": {
   "blocks": [],
@@ -29851,6 +30343,45 @@
   "file": [],
   "lines": []
  },
+ "seuils_bas|tout|swift/GenericInitializers.swift": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 67 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Initialiseurs faillibles et generiques, et fonctions generiques.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    26,
+    0,
+    "Ligne de 61 caracteres (seuil 60).",
+    "b875b8b0",
+    "subscript<Index: BinaryInteger>(position: Index) -> Int {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    38,
+    0,
+    "Ligne de 69 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Exigences de protocole : sans corps, ce ne sont pas des fonctions.",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|tout|swift/SemicolonlessCalls.swift": {
   "blocks": [],
   "file": [],
@@ -30010,6 +30541,34 @@
     "Ligne de 102 caracteres (seuil 60).",
     "b875b8b0",
     "32db664f",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|go/generics.go": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 82 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Fonctions generiques : les parametres de type separent le nom de la parenthese.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    14,
+    0,
+    "Ligne de 90 caracteres (seuil 60).",
+    "b875b8b0",
+    "func Project[K comparable, V interface{ ~[]int }](source map[K]V, keep func(K) bool) []K {",
     null
    ]
   ],
@@ -32247,6 +32806,89 @@
    ]
   ]
  },
+ "seuils_bas|un_sur_sept|js/types/Generics.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    2,
+    0,
+    "Ligne de 64 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function firstOf<Item>(items: Item[]): Item | undefined {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    6,
+    0,
+    "Ligne de 61 caracteres (seuil 60).",
+    "b875b8b0",
+    "export async function loadAll<Result extends { id: string }>(",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    27,
+    0,
+    "Ligne de 72 caracteres (seuil 60).",
+    "b875b8b0",
+    "private convert<Target = (source: Entity) => string>(target: Target) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    55,
+    0,
+    "Ligne de 72 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function describeShape<Value>(value: Value): Value extends string",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    62,
+    0,
+    "Ligne de 90 caracteres (seuil 60).",
+    "b875b8b0",
+    "export declare function lazy<Item>(factory: () => Promise<{ default: Item }>): Lazy<Item>;",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    63,
+    0,
+    "Ligne de 72 caracteres (seuil 60).",
+    "b875b8b0",
+    "export declare function hasher<Item>(build: (options?: Item) => Item): {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    72,
+    0,
+    "Ligne de 61 caracteres (seuil 60).",
+    "b875b8b0",
+    "write<Buffer>(buffer: Buffer): Promise<{ written: number }>",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|un_sur_sept|js/types/Ratios.ts": {
   "blocks": [],
   "file": [
@@ -32459,6 +33101,78 @@
     null
    ]
   ]
+ },
+ "seuils_bas|un_sur_sept|kt/Annotations.kt": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 74 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Une annotation sur la ligne de la declaration ne cache pas la fonction.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    7,
+    0,
+    "Ligne de 64 caracteres (seuil 60).",
+    "b875b8b0",
+    "@Throws(IOException::class) fun read(path: String): String {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    15,
+    0,
+    "Ligne de 100 caracteres (seuil 60).",
+    "b875b8b0",
+    "@Deprecated(\"remplacee\", ReplaceWith(\"read(path)\")) suspend fun fetch(path: String) = read(path)",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    22,
+    0,
+    "Ligne de 63 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Annotation d'une declaration qui n'est pas une fonction.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    23,
+    0,
+    "Ligne de 73 caracteres (seuil 60).",
+    "b875b8b0",
+    "@Serializable(with = Codec::class) data class Entry(val name: String)",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    30,
+    0,
+    "Ligne de 92 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Fonctions annotees sans corps (interface Retrofit ou DAO) : ce ne sont pas des fonctions.",
+    null
+   ]
+  ],
+  "lines": []
  },
  "seuils_bas|un_sur_sept|kt/ExpressionBodies.kt": {
   "blocks": [],
@@ -33458,6 +34172,34 @@
  "seuils_bas|un_sur_sept|scala/Blocks.scala": {
   "blocks": [],
   "file": [],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|swift/GenericInitializers.swift": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 67 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Initialiseurs faillibles et generiques, et fonctions generiques.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    38,
+    0,
+    "Ligne de 69 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Exigences de protocole : sans corps, ce ne sont pas des fonctions.",
+    null
+   ]
+  ],
   "lines": []
  },
  "seuils_bas|un_sur_sept|swift/SemicolonlessCalls.swift": {
