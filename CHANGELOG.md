@@ -9,6 +9,14 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Corrigé — `code-supervisor` 1.5.5 : des fonctions réelles n'étaient pas vues
+
+- Go et Swift : les fonctions génériques (`func Plus[T any](`, `func plus<T>(`), `init<S>`, `subscript<I>`, ainsi que les initialiseurs `init?` et `init!`.
+- TypeScript : les fonctions et méthodes génériques, dont celles au type de retour conditionnel sur plusieurs lignes ou au type objet.
+- Kotlin : une fonction dont l'annotation est sur la ligne de `fun` (`@Test fun f()`).
+- Ces fonctions ne sont lues qu'avec leur corps : une signature d'interface, de protocole ou de `.d.ts` reste ignorée.
+- Ces fonctions sont désormais contrôlées : des constats nouveaux peuvent apparaître sur du code inchangé dès qu'il est modifié.
+
 ### Corrigé — `code-supervisor` 1.5.4 : ni appel ni signature sans corps ne sont des fonctions
 
 - En Go, Kotlin et Swift, un appel que ne suit aucun corps (`return sum(i) / len(i)`) ne devient plus une fonction qui s'étend jusqu'à l'accolade suivante, pas plus qu'un bloc `var (` ou `const (` ou une méthode d'interface en Go. Une déclaration `fun`, `func`, `init` ou `subscript` reste lue quelle que soit la place de son accolade, comme un accesseur à corps-expression (`get() = valeur`).

@@ -19,6 +19,8 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Set, Tuple
 
 from bodyless import lacks_body
+from declarations import Header, signature_lines
+from positions import line_of, line_offsets, match_brace, match_params, split_top
 
 C_FAMILY = {
     ".java": "java", ".kt": "kotlin", ".kts": "kotlin", ".scala": "scala",
@@ -585,41 +587,6 @@ _CLASS_DECL = re.compile(
 )
 
 
-def _match_params(sig_text: str) -> Optional[Tuple[List[str], int]]:
-    """A partir d'un texte commencant juste apres '(' : retourne (params, index apres ')')."""
-    depth = 1
-    buf = []
-    i = 0
-    while i < len(sig_text):
-        c = sig_text[i]
-        if c in "(<[":
-            depth += 1
-        elif c in ")>]":
-            depth -= 1
-            if depth == 0:
-                raw = "".join(buf)
-                params = [p.strip() for p in _split_top(raw) if p.strip()]
-                return params, i + 1
-        buf.append(c)
-        i += 1
-    return None
-
-
-def _split_top(raw: str) -> List[str]:
-    parts, depth, cur = [], 0, []
-    for c in raw:
-        if c in "(<[{":
-            depth += 1
-        elif c in ")>]}":
-            depth -= 1
-        if c == "," and depth == 0:
-            parts.append("".join(cur)); cur = []
-            continue
-        cur.append(c)
-    parts.append("".join(cur))
-    return parts
-
-
 def extract_functions(sf: SourceFile) -> List[Function]:
     if is_python(sf.path):
         return _extract_python(sf)
@@ -631,15 +598,6 @@ def extract_functions(sf: SourceFile) -> List[Function]:
 _BODY_SEARCH_WINDOW = 400   # caracteres examines apres la liste de parametres pour trouver `{`, `;` ou `=>`
 
 
-def _line_offsets(lines: List[str]) -> List[int]:
-    """Position, dans le texte joint par des sauts de ligne, du premier caractere de chaque ligne."""
-    offsets, pos = [], 0
-    for line in lines:
-        offsets.append(pos)
-        pos += len(line) + 1
-    return offsets
-
-
 def _body_marks(tail: str) -> Tuple[Optional[int], Optional[int]]:
     """Positions, dans `tail`, de la `{` et de la `=>` qui precedent tout `;`, ou None."""
     semi = tail.find(";")
@@ -648,45 +606,71 @@ def _body_marks(tail: str) -> Tuple[Optional[int], Optional[int]]:
     return brace, arrow
 
 
-def _function_from_signature(sf: SourceFile, text: str, offsets: List[int], i: int, match, owner: str) -> Optional[Function]:
-    """Fonction dont la signature (reconnue par `match`) commence a la ligne i, ou None : declaration sans corps,
-    ou appel."""
-    clean = sf.clean_lines
-    after = text[offsets[i] + match.end():]
-    parsed = _match_params(after)
+@dataclass
+class _Reading:
+    """Fichier a accolades en cours de lecture : son texte nettoye, joint, et ses signatures par ligne."""
+    source_file: SourceFile
+    text: str
+    offsets: List[int]
+    signatures: List[str]               # la ligne ou chercher une signature (`signature_lines`)
+    headers: Dict[int, Header]          # en-tetes devoiles, par indice de ligne
+
+
+@dataclass
+class _Declaration:
+    index: int          # ligne de la declaration, 0-indexe
+    match: re.Match     # signature reconnue sur cette ligne
+    owner: str
+
+
+def _function_from_signature(reading: _Reading, declaration: _Declaration) -> Optional[Function]:
+    """Fonction dont la signature est reconnue, ou None : declaration sans corps, ou appel."""
+    match, index = declaration.match, declaration.index
+    after = reading.text[reading.offsets[index] + match.end():]
+    parsed = match_params(after)
     if parsed is None:
         return None
     params, consumed = parsed
     tail = after[consumed:consumed + _BODY_SEARCH_WINDOW]
     brace, arrow = _body_marks(tail)
     mark = arrow if brace is None else brace
-    if mark is not None and lacks_body(sf.lang, match.string[:match.end("name")], after, consumed + mark):
+    signature = match.string[:match.end("name")]
+    if mark is not None and lacks_body(reading.source_file.lang, signature, after, consumed + mark):
         return None
     semi = tail.find(";")
-    returns = (match.group("ret") or "").strip()
-    modifiers = (match.group("mods") or "").strip()
     # Corps-expression : il n'a pas d'accolade a lui, celle qui suit est a une autre fonction. Un `;` sur la
     # meme ligne dit autre chose (`= default;`, `= delete;`, `= 0;` en C++) : pas de corps.
     ends_on_line = semi != -1 and "\n" not in tail[:semi]
     if _EXPRESSION_BODY.match(tail) and not ends_on_line:
-        return Function(
-            name=match.group("name"), start=i + 1, end=i + 1, params=params,
-            body=[clean[i]], owner=owner, returns=returns, modifiers=modifiers,
-        )
+        return _build_function(reading, declaration, params)
     if brace is not None:
-        end_abs = _match_brace(text, offsets[i] + match.end() + consumed + brace)
-        start_line = i + 1
-        end_line = _line_of(offsets, end_abs) if end_abs else min(len(clean), i + 1)
-        return Function(
-            name=match.group("name"), start=start_line, end=end_line, params=params,
-            body=clean[start_line:end_line], owner=owner, returns=returns, modifiers=modifiers,
-        )
+        return _build_function(reading, declaration, params, reading.offsets[index] + match.end() + consumed + brace)
     if arrow is not None:
-        return Function(
-            name=match.group("name"), start=i + 1, end=i + 1, params=params,
-            body=[clean[i]], owner=owner, returns=returns, modifiers=modifiers,
-        )
+        return _build_function(reading, declaration, params)
     return None
+
+
+def _build_function(reading: _Reading, declaration: _Declaration, params: List[str],
+                    brace: Optional[int] = None) -> Function:
+    """Fonction au corps ouvert par l'accolade en text[brace], ou tenue sur sa ligne quand `brace` est None."""
+    index, match, clean = declaration.index, declaration.match, reading.source_file.clean_lines
+    end_line = index + 1
+    if brace is not None:
+        closing = match_brace(reading.text, brace)
+        end_line = line_of(reading.offsets, closing) if closing else end_line
+    return Function(
+        name=match.group("name"), start=index + 1, end=end_line, params=params,
+        body=[clean[index]] if brace is None else clean[index + 1:end_line], owner=declaration.owner,
+        returns=(match.group("ret") or "").strip(), modifiers=(match.group("mods") or "").strip(),
+    )
+
+
+def _unveiled_function(reading: _Reading, declaration: _Declaration, header: Header) -> Function:
+    """Fonction devoilee par `signature_lines`, qui a deja situe la `)` de ses parametres et son corps."""
+    closing, body = header
+    opening = reading.offsets[declaration.index] + declaration.match.end()
+    params = [part.strip() for part in split_top(reading.text[opening:closing]) if part.strip()]
+    return _build_function(reading, declaration, params, body if reading.text[body] == "{" else None)
 
 
 def _go_receiver_type(receiver: str) -> str:
@@ -695,21 +679,27 @@ def _go_receiver_type(receiver: str) -> str:
     return names[-1] if names else ""
 
 
-def _function_on_line(sf: SourceFile, text: str, offsets: List[int], i: int, owner: str) -> Optional[Function]:
-    line = sf.clean_lines[i]
+def _function_on_line(reading: _Reading, index: int, owner: str) -> Optional[Function]:
+    """Fonction declaree a la ligne `index`."""
+    line = reading.signatures[index]
     go_method = _GO_METHOD.match(line)
     if go_method:
-        return _function_from_signature(sf, text, offsets, i, go_method, _go_receiver_type(go_method.group("receiver")) or owner)
+        receiver_type = _go_receiver_type(go_method.group("receiver")) or owner
+        return _function_from_signature(reading, _Declaration(index, go_method, receiver_type))
     match = _C_SIG.match(line)
     if not match or match.group("name") in _C_KEYWORDS_NOT_FUNC:
         return None
-    return _function_from_signature(sf, text, offsets, i, match, owner)
+    declaration = _Declaration(index, match, owner)
+    header = reading.headers.get(index)
+    if header:
+        return _unveiled_function(reading, declaration, header)
+    return _function_from_signature(reading, declaration)
 
 
 def _extract_c(sf: SourceFile) -> List[Function]:
     clean = sf.clean_lines
     text = "\n".join(clean)
-    offsets = _line_offsets(clean)
+    reading = _Reading(sf, text, line_offsets(clean), *signature_lines(sf.lang, clean))
     functions: List[Function] = []
     classes: List[Tuple[str, int]] = []   # (nom, profondeur d'accolade)
     depth = 0
@@ -718,37 +708,13 @@ def _extract_c(sf: SourceFile) -> List[Function]:
         if class_match:
             classes.append((class_match.group(1), depth))
         else:
-            function = _function_on_line(sf, text, offsets, i, classes[-1][0] if classes else "")
+            function = _function_on_line(reading, i, classes[-1][0] if classes else "")
             if function:
                 functions.append(function)   # on ne saute pas : les fonctions imbriquees restent detectables
         depth += line.count("{") - line.count("}")
         while classes and depth <= classes[-1][1]:
             classes.pop()
     return functions
-
-
-def _match_brace(text: str, open_idx: int) -> Optional[int]:
-    depth = 0
-    for i in range(open_idx, len(text)):
-        c = text[i]
-        if c == "{":
-            depth += 1
-        elif c == "}":
-            depth -= 1
-            if depth == 0:
-                return i
-    return None
-
-
-def _line_of(offsets: List[int], abs_idx: int) -> int:
-    lo, hi = 0, len(offsets) - 1
-    while lo < hi:
-        mid = (lo + hi + 1) // 2
-        if offsets[mid] <= abs_idx:
-            lo = mid
-        else:
-            hi = mid - 1
-    return lo + 1
 
 
 _PY_DEF = re.compile(r"^(?P<indent>[ \t]*)(?:async\s+)?def\s+(?P<name>[A-Za-z_]\w*)\s*\(")
@@ -770,7 +736,7 @@ def _extract_python(sf: SourceFile) -> List[Function]:
             continue
         indent = len(m.group("indent").expandtabs(4))
         rest = "\n".join(clean[i:])
-        parsed = _match_params(rest[rest.find("(") + 1:])
+        parsed = match_params(rest[rest.find("(") + 1:])
         params = parsed[0] if parsed else []
         params = [p for p in params if p.split(":")[0].strip() not in ("self", "cls")]
         end = i + 1

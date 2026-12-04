@@ -7353,6 +7353,47 @@
   "function_quality": [],
   "functions": [
    [
+    "Largest",
+    4,
+    12,
+    [
+     "values []T"
+    ],
+    "",
+    "",
+    "func",
+    8,
+    "9551ab69"
+   ],
+   [
+    "Project",
+    14,
+    16,
+    [
+     "source map[K]V",
+     "keep func(K) bool"
+    ],
+    "",
+    "",
+    "func",
+    2,
+    "d47901c2"
+   ],
+   [
+    "Convert",
+    18,
+    23,
+    [
+     "source Input",
+     "transform func(Input) Output"
+    ],
+    "",
+    "",
+    "func",
+    5,
+    "62e85f86"
+   ],
+   [
     "use",
     28,
     31,
@@ -7362,6 +7403,32 @@
     "func",
     3,
     "ec6ff241"
+   ],
+   [
+    "Wrap",
+    34,
+    36,
+    [
+     "value T"
+    ],
+    "",
+    "",
+    "func",
+    2,
+    "f88f625f"
+   ],
+   [
+    "Pair",
+    38,
+    40,
+    [
+     "value T"
+    ],
+    "",
+    "",
+    "func",
+    2,
+    "5a213ecf"
    ]
   ],
   "imports": [],
@@ -11627,6 +11694,71 @@
   "function_quality": [],
   "functions": [
    [
+    "firstOf",
+    2,
+    4,
+    [
+     "items: Item[]"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "7d565684"
+   ],
+   [
+    "loadAll",
+    6,
+    10,
+    [
+     "keys: string[]"
+    ],
+    "",
+    "function",
+    "export async",
+    4,
+    "1eae0f46"
+   ],
+   [
+    "describeValue",
+    12,
+    16,
+    [
+     "value: Value"
+    ],
+    "",
+    "function",
+    "export",
+    4,
+    "cfd13424"
+   ],
+   [
+    "Repository.find",
+    19,
+    25,
+    [
+     "key: Key"
+    ],
+    "Repository",
+    "",
+    "",
+    6,
+    "58a9ea65"
+   ],
+   [
+    "Repository.convert",
+    27,
+    29,
+    [
+     "target: Target"
+    ],
+    "Repository",
+    "",
+    "private",
+    2,
+    "19cc3732"
+   ],
+   [
     "wire",
     37,
     45,
@@ -11638,6 +11770,46 @@
     "export",
     8,
     "4f1cfc6b"
+   ],
+   [
+    "createHasher",
+    48,
+    53,
+    [
+     "build: () => Input"
+    ],
+    "",
+    "function",
+    "export",
+    5,
+    "b2d42046"
+   ],
+   [
+    "describeShape",
+    55,
+    59,
+    [
+     "value: Value"
+    ],
+    "",
+    "function",
+    "export",
+    4,
+    "ba37bca5"
+   ],
+   [
+    "overload",
+    67,
+    69,
+    [
+     "item: Item",
+     "keep: boolean"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "42acdb2e"
    ]
   ],
   "imports": [],
@@ -11891,7 +12063,93 @@
  "extra|defaut|kt/Annotations.kt": {
   "function_bugs": [],
   "function_quality": [],
-  "functions": [],
+  "functions": [
+   [
+    "CatalogTest.loadsCatalog",
+    3,
+    5,
+    [],
+    "CatalogTest",
+    "",
+    "fun",
+    2,
+    "95174ef9"
+   ],
+   [
+    "CatalogTest.read",
+    7,
+    9,
+    [
+     "path: String"
+    ],
+    "CatalogTest",
+    "",
+    "fun",
+    2,
+    "078d6263"
+   ],
+   [
+    "CatalogTest.staysFast",
+    11,
+    13,
+    [],
+    "CatalogTest",
+    "",
+    "private fun",
+    2,
+    "95174ef9"
+   ],
+   [
+    "CatalogTest.fetch",
+    15,
+    15,
+    [
+     "path: String"
+    ],
+    "CatalogTest",
+    "",
+    "suspend fun",
+    0,
+    "a4d902c9"
+   ],
+   [
+    "CatalogTest.reload",
+    18,
+    20,
+    [],
+    "CatalogTest",
+    "",
+    "fun",
+    2,
+    "fd3091f8"
+   ],
+   [
+    "Optionals.first",
+    39,
+    42,
+    [
+     "values: List<String>"
+    ],
+    "Optionals",
+    "",
+    "fun",
+    3,
+    "dc481d82"
+   ],
+   [
+    "Optionals.lambdaReturn",
+    44,
+    46,
+    [
+     "action: () -> Unit"
+    ],
+    "Optionals",
+    "",
+    "fun",
+    2,
+    "2ae1e291"
+   ]
+  ],
   "imports": [],
   "naming": [],
   "security": []
@@ -13558,6 +13816,84 @@
   "function_quality": [],
   "functions": [
    [
+    "Token.init",
+    3,
+    6,
+    [
+     "raw: Int"
+    ],
+    "Token",
+    "",
+    "",
+    3,
+    "fa866738"
+   ],
+   [
+    "Token.init",
+    8,
+    10,
+    [
+     "text: String"
+    ],
+    "Token",
+    "",
+    "",
+    2,
+    "6b8b0e26"
+   ],
+   [
+    "Token.init",
+    12,
+    14,
+    [
+     "_ sequence: S"
+    ],
+    "Token",
+    "",
+    "public",
+    2,
+    "255d74b4"
+   ],
+   [
+    "Token.init",
+    16,
+    20,
+    [
+     "contentsOf source: S"
+    ],
+    "Token",
+    "",
+    "",
+    4,
+    "feb179dd"
+   ],
+   [
+    "Token.largest",
+    22,
+    24,
+    [
+     "of values: [T]"
+    ],
+    "Token",
+    "",
+    "func",
+    2,
+    "20178bef"
+   ],
+   [
+    "Token.subscript",
+    26,
+    28,
+    [
+     "position: Index"
+    ],
+    "Token",
+    "",
+    "",
+    2,
+    "c18589d2"
+   ],
+   [
     "Token.reset",
     31,
     35,
@@ -13567,6 +13903,19 @@
     "func",
     4,
     "79e812a9"
+   ],
+   [
+    "Optionals.first",
+    45,
+    48,
+    [
+     "of values: [T]"
+    ],
+    "Optionals",
+    "",
+    "func",
+    3,
+    "4109b694"
    ]
   ],
   "imports": [],
@@ -14055,8 +14404,72 @@
  },
  "extra|seuils_fonctions|go/generics.go": {
   "function_bugs": [],
-  "function_quality": [],
+  "function_quality": [
+   [
+    "CPX.CYCLOMATIC",
+    "MINOR",
+    "complexite",
+    4,
+    12,
+    "Largest a une complexite cyclomatique de 3 (seuil souhaite 2).",
+    "3fbcf346",
+    "func Largest[T int | float64](values []T) T {",
+    "Largest"
+   ],
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    4,
+    12,
+    "Largest fait 8 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "func Largest[T int | float64](values []T) T {",
+    "Largest"
+   ]
+  ],
   "functions": [
+   [
+    "Largest",
+    4,
+    12,
+    [
+     "values []T"
+    ],
+    "",
+    "",
+    "func",
+    8,
+    "9551ab69"
+   ],
+   [
+    "Project",
+    14,
+    16,
+    [
+     "source map[K]V",
+     "keep func(K) bool"
+    ],
+    "",
+    "",
+    "func",
+    2,
+    "d47901c2"
+   ],
+   [
+    "Convert",
+    18,
+    23,
+    [
+     "source Input",
+     "transform func(Input) Output"
+    ],
+    "",
+    "",
+    "func",
+    5,
+    "62e85f86"
+   ],
    [
     "use",
     28,
@@ -14067,6 +14480,32 @@
     "func",
     3,
     "ec6ff241"
+   ],
+   [
+    "Wrap",
+    34,
+    36,
+    [
+     "value T"
+    ],
+    "",
+    "",
+    "func",
+    2,
+    "f88f625f"
+   ],
+   [
+    "Pair",
+    38,
+    40,
+    [
+     "value T"
+    ],
+    "",
+    "",
+    "func",
+    2,
+    "5a213ecf"
    ]
   ],
   "imports": [],
@@ -19357,6 +19796,17 @@
     "CPX.FUNCTION_SIZE",
     "MINOR",
     "complexite",
+    19,
+    25,
+    "Repository.find fait 6 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "find<Key extends keyof Entity>(",
+    "Repository.find"
+   ],
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
     37,
     45,
     "wire fait 8 lignes (seuil souhaite 5).",
@@ -19366,6 +19816,71 @@
    ]
   ],
   "functions": [
+   [
+    "firstOf",
+    2,
+    4,
+    [
+     "items: Item[]"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "7d565684"
+   ],
+   [
+    "loadAll",
+    6,
+    10,
+    [
+     "keys: string[]"
+    ],
+    "",
+    "function",
+    "export async",
+    4,
+    "1eae0f46"
+   ],
+   [
+    "describeValue",
+    12,
+    16,
+    [
+     "value: Value"
+    ],
+    "",
+    "function",
+    "export",
+    4,
+    "cfd13424"
+   ],
+   [
+    "Repository.find",
+    19,
+    25,
+    [
+     "key: Key"
+    ],
+    "Repository",
+    "",
+    "",
+    6,
+    "58a9ea65"
+   ],
+   [
+    "Repository.convert",
+    27,
+    29,
+    [
+     "target: Target"
+    ],
+    "Repository",
+    "",
+    "private",
+    2,
+    "19cc3732"
+   ],
    [
     "wire",
     37,
@@ -19378,6 +19893,46 @@
     "export",
     8,
     "4f1cfc6b"
+   ],
+   [
+    "createHasher",
+    48,
+    53,
+    [
+     "build: () => Input"
+    ],
+    "",
+    "function",
+    "export",
+    5,
+    "b2d42046"
+   ],
+   [
+    "describeShape",
+    55,
+    59,
+    [
+     "value: Value"
+    ],
+    "",
+    "function",
+    "export",
+    4,
+    "ba37bca5"
+   ],
+   [
+    "overload",
+    67,
+    69,
+    [
+     "item: Item",
+     "keep: boolean"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "42acdb2e"
    ]
   ],
   "imports": [],
@@ -19688,7 +20243,93 @@
  "extra|seuils_fonctions|kt/Annotations.kt": {
   "function_bugs": [],
   "function_quality": [],
-  "functions": [],
+  "functions": [
+   [
+    "CatalogTest.loadsCatalog",
+    3,
+    5,
+    [],
+    "CatalogTest",
+    "",
+    "fun",
+    2,
+    "95174ef9"
+   ],
+   [
+    "CatalogTest.read",
+    7,
+    9,
+    [
+     "path: String"
+    ],
+    "CatalogTest",
+    "",
+    "fun",
+    2,
+    "078d6263"
+   ],
+   [
+    "CatalogTest.staysFast",
+    11,
+    13,
+    [],
+    "CatalogTest",
+    "",
+    "private fun",
+    2,
+    "95174ef9"
+   ],
+   [
+    "CatalogTest.fetch",
+    15,
+    15,
+    [
+     "path: String"
+    ],
+    "CatalogTest",
+    "",
+    "suspend fun",
+    0,
+    "a4d902c9"
+   ],
+   [
+    "CatalogTest.reload",
+    18,
+    20,
+    [],
+    "CatalogTest",
+    "",
+    "fun",
+    2,
+    "fd3091f8"
+   ],
+   [
+    "Optionals.first",
+    39,
+    42,
+    [
+     "values: List<String>"
+    ],
+    "Optionals",
+    "",
+    "fun",
+    3,
+    "dc481d82"
+   ],
+   [
+    "Optionals.lambdaReturn",
+    44,
+    46,
+    [
+     "action: () -> Unit"
+    ],
+    "Optionals",
+    "",
+    "fun",
+    2,
+    "2ae1e291"
+   ]
+  ],
   "imports": [],
   "naming": [],
   "security": []
@@ -21674,6 +22315,84 @@
   "function_quality": [],
   "functions": [
    [
+    "Token.init",
+    3,
+    6,
+    [
+     "raw: Int"
+    ],
+    "Token",
+    "",
+    "",
+    3,
+    "fa866738"
+   ],
+   [
+    "Token.init",
+    8,
+    10,
+    [
+     "text: String"
+    ],
+    "Token",
+    "",
+    "",
+    2,
+    "6b8b0e26"
+   ],
+   [
+    "Token.init",
+    12,
+    14,
+    [
+     "_ sequence: S"
+    ],
+    "Token",
+    "",
+    "public",
+    2,
+    "255d74b4"
+   ],
+   [
+    "Token.init",
+    16,
+    20,
+    [
+     "contentsOf source: S"
+    ],
+    "Token",
+    "",
+    "",
+    4,
+    "feb179dd"
+   ],
+   [
+    "Token.largest",
+    22,
+    24,
+    [
+     "of values: [T]"
+    ],
+    "Token",
+    "",
+    "func",
+    2,
+    "20178bef"
+   ],
+   [
+    "Token.subscript",
+    26,
+    28,
+    [
+     "position: Index"
+    ],
+    "Token",
+    "",
+    "",
+    2,
+    "c18589d2"
+   ],
+   [
     "Token.reset",
     31,
     35,
@@ -21683,6 +22402,19 @@
     "func",
     4,
     "79e812a9"
+   ],
+   [
+    "Optionals.first",
+    45,
+    48,
+    [
+     "of values: [T]"
+    ],
+    "Optionals",
+    "",
+    "func",
+    3,
+    "4109b694"
    ]
   ],
   "imports": [],
@@ -22015,7 +22747,30 @@
  },
  "partial|seuils_fonctions|go/generics.go": {
   "function_bugs": [],
-  "function_quality": [],
+  "function_quality": [
+   [
+    "CPX.CYCLOMATIC",
+    "MINOR",
+    "complexite",
+    4,
+    12,
+    "Largest a une complexite cyclomatique de 3 (seuil souhaite 2).",
+    "3fbcf346",
+    "func Largest[T int | float64](values []T) T {",
+    "Largest"
+   ],
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    4,
+    12,
+    "Largest fait 8 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "func Largest[T int | float64](values []T) T {",
+    "Largest"
+   ]
+  ],
   "imports": [],
   "naming": [],
   "security": []
@@ -24432,6 +25187,17 @@
  "partial|seuils_fonctions|js/types/Generics.ts": {
   "function_bugs": [],
   "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    19,
+    25,
+    "Repository.find fait 6 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "find<Key extends keyof Entity>(",
+    "Repository.find"
+   ],
    [
     "CPX.FUNCTION_SIZE",
     "MINOR",

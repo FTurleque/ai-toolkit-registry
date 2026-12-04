@@ -343,6 +343,14 @@ Priorite : `log_dir` (configuration utilisateur ou du moteur, chemin libre), pui
   signature `fun` ou `func` sans corps (interface, protocole) s'etend jusqu'a l'accolade suivante. En Scala et
   Groovy, un appel peut etre pris pour une fonction. En Swift, `class func` est lu comme une classe : la
   fonction n'est pas vue.
+- **Formes de declaration non vues.** En JavaScript et TypeScript, une fonction flechee affectee a un nom
+  (`const doubler = (valeur) => {`) n'est jamais lue, generique ou non. Une fonction generique est lue en Go,
+  Swift et TypeScript (`function` et methodes), pas en C# ni en Rust. Annotations sur la ligne de la
+  declaration : lues en Kotlin devant `fun`, pas en Java (`@Override public ...`), en Swift (`@objc func`)
+  ni en TypeScript. En Kotlin, une fonction d'extension (`fun String.nom(`) ou au nom entre accents graves
+  n'est pas vue. Une fonction generique, un `init?` ou une declaration annotee n'est lue qu'avec son corps.
+  Sans parametres de type, un type de retour TypeScript qui contient une accolade avant le corps
+  (`? { code: number }`) arrete la fonction a cette accolade.
 - **Litteraux JavaScript et TypeScript.** Les expressions regulieres ne sont pas reconnues. Un guillemet sans
   fermante sur sa ligne n'ouvre pas de chaine ; hors chaine, une barre oblique inverse ne neutralise qu'une
   barre (`/` ou `\`), un guillemet ou un accent grave qui la suit. Une accolade ou un accent grave nus dans une
@@ -386,6 +394,7 @@ Priorite : `log_dir` (configuration utilisateur ou du moteur, chemin libre), pui
 | Gardes `stop_hook_active`, anti-recursion, hors depot git, auto-supervision | sortie vide, aucun effet |
 | Chaine de bout en bout avec la couche modele | suite `llm`, vrai CLI et `haiku` : bug detecte, diff propre sans CRITICAL, session absente, delai depasse et sortie non JSON sans blocage |
 | Frontiere de confiance | suite `security` : depots jetables a temoins inoffensifs, aucun temoin execute. Suite `isolation`, Windows et Claude Code 2.1.292 : rien du depot relu n'est charge par le relecteur |
+| Fonctions generiques en Go et TypeScript | 341 extractions TypeScript ajoutees, toutes aux bornes du compilateur TypeScript ; 189 extractions Go aux bornes que donne la mise en forme `gofmt`. Swift : verifie sur le corpus seulement |
 | CRITICAL en usage reel (526 passes, trois projets) | 67 constats distincts relus : faux positifs corriges dans six motifs, cas de corpus pour chacun |
 | Justesse des CRITICAL | suite `precision` : aucun CRITICAL sur 8 fichiers propres en six langages |
 | Extraction des fonctions JavaScript et TypeScript sans `;` | 212 fichiers `.js`, `.mjs` et `.ts` d'un projet, compares au compilateur TypeScript : aucune fonction nommee perdue, 95 % des extractions aux bornes exactes. `.jsx` et `.tsx` : non verifies sur du code reel |
@@ -412,6 +421,8 @@ code-supervisor/
     │   ├── model.py             constat, severites, deduplication
     │   ├── source.py            langages, nettoyage, extraction des fonctions, diff git
     │   ├── bodyless.py          appel ou signature sans corps, dans les langages a `;` facultatif
+    │   ├── declarations.py      parametres de type, `init?` et annotations qui cachent une declaration
+    │   ├── positions.py         parametres, accolade fermante, numero de ligne
     │   ├── line_rules.py        parcours par ligne commun aux regles de securite et de bugs
     │   ├── rules_security.py    secrets, injections, crypto, configuration dangereuse
     │   ├── rules_bugs.py        bugs probables, par ligne, par bloc, par fonction
