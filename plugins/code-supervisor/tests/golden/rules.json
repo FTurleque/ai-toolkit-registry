@@ -59,6 +59,11 @@
   "file": [],
   "lines": []
  },
+ "defaut|tout|go/parameter_reading.go": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|go/semicolonless_calls.go": {
   "blocks": [],
   "file": [],
@@ -2306,7 +2311,22 @@
   "file": [],
   "lines": []
  },
+ "defaut|tout|js/types/CallbackReading.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|js/types/Generics.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|tout|js/types/OptionCallbacks.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|tout|js/types/ParameterReading.ts": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -2398,6 +2418,11 @@
   "lines": []
  },
  "defaut|tout|kt/KeywordNames.kt": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|tout|kt/ParameterReading.kt": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -3034,6 +3059,11 @@
    ]
   ]
  },
+ "defaut|tout|py/parameter_reading.py": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|py/scripts/run.py": {
   "blocks": [
    [
@@ -3473,12 +3503,27 @@
   "file": [],
   "lines": []
  },
+ "defaut|tout|rs/lifetimes.rs": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|tout|rs/parameter_reading.rs": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|scala/Blocks.scala": {
   "blocks": [],
   "file": [],
   "lines": []
  },
  "defaut|tout|swift/GenericInitializers.swift": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|tout|swift/ParameterReading.swift": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -3559,6 +3604,11 @@
   "lines": []
  },
  "defaut|un_sur_sept|go/methods.go": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|go/parameter_reading.go": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -5288,7 +5338,22 @@
   "file": [],
   "lines": []
  },
+ "defaut|un_sur_sept|js/types/CallbackReading.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|un_sur_sept|js/types/Generics.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|js/types/OptionCallbacks.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|js/types/ParameterReading.ts": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -5380,6 +5445,11 @@
   "lines": []
  },
  "defaut|un_sur_sept|kt/KeywordNames.kt": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|kt/ParameterReading.kt": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -5892,6 +5962,11 @@
   "file": [],
   "lines": []
  },
+ "defaut|un_sur_sept|py/parameter_reading.py": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|un_sur_sept|py/scripts/run.py": {
   "blocks": [
    [
@@ -6197,12 +6272,27 @@
   "file": [],
   "lines": []
  },
+ "defaut|un_sur_sept|rs/lifetimes.rs": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|rs/parameter_reading.rs": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|un_sur_sept|scala/Blocks.scala": {
   "blocks": [],
   "file": [],
   "lines": []
  },
  "defaut|un_sur_sept|swift/GenericInitializers.swift": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|swift/ParameterReading.swift": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -7760,6 +7850,28 @@
     "helper"
    ]
   ],
+  "security": []
+ },
+ "extra|defaut|go/parameter_reading.go": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "Merge",
+    10,
+    12,
+    [
+     "left <-chan Item, right <-chan Item, size int"
+    ],
+    "",
+    "",
+    "func",
+    2,
+    "3e357bcc"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
   "security": []
  },
  "extra|defaut|go/semicolonless_calls.go": {
@@ -12503,6 +12615,70 @@
   ],
   "security": []
  },
+ "extra|defaut|js/types/CallbackReading.ts": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "test",
+    2,
+    4,
+    [
+     "'__________________________'",
+     "() ="
+    ],
+    "",
+    "",
+    "",
+    2,
+    "c835db0d"
+   ],
+   [
+    "watch",
+    6,
+    8,
+    [
+     "source",
+     "async (value: string): Promise<void> ="
+    ],
+    "",
+    "",
+    "",
+    2,
+    "d0d1756f"
+   ],
+   [
+    "configure",
+    11,
+    14,
+    [
+     "{\n  onReady: () ="
+    ],
+    "",
+    "",
+    "",
+    3,
+    "3d4fa932"
+   ],
+   [
+    "test",
+    19,
+    23,
+    [
+     "'________________'",
+     "(contexte) ="
+    ],
+    "",
+    "",
+    "",
+    4,
+    "9f5c5737"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|defaut|js/types/Generics.ts": {
   "function_bugs": [],
   "function_quality": [],
@@ -12624,6 +12800,167 @@
     "export",
     2,
     "42acdb2e"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|defaut|js/types/OptionCallbacks.ts": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "load",
+    2,
+    12,
+    [
+     "id: string"
+    ],
+    "",
+    "function",
+    "export",
+    10,
+    "a6695df2"
+   ],
+   [
+    "request",
+    3,
+    7,
+    [
+     "{\n    url: id,\n    onProgress: step ="
+    ],
+    "",
+    "return",
+    "",
+    4,
+    "106726d1"
+   ],
+   [
+    "retried",
+    14,
+    22,
+    [],
+    "",
+    "function",
+    "export async",
+    8,
+    "038dc7d7"
+   ],
+   [
+    "withRetry",
+    15,
+    18,
+    [
+     "{\n    onRetry: () ="
+    ],
+    "",
+    "await",
+    "",
+    3,
+    "2434dd78"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|defaut|js/types/ParameterReading.ts": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "subscribe",
+    2,
+    4,
+    [
+     "listener: (value: number) ="
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "a480b527"
+   ],
+   [
+    "runLater",
+    6,
+    6,
+    [
+     "callback = () ="
+    ],
+    "",
+    "function",
+    "export",
+    0,
+    "e3b0c442"
+   ],
+   [
+    "Emitter.on",
+    14,
+    16,
+    [
+     "handler: (event: Event) ="
+    ],
+    "Emitter",
+    "",
+    "",
+    2,
+    "c2bcc1e9"
+   ],
+   [
+    "combine",
+    19,
+    21,
+    [
+     "merge: (left: Value, right: Value) => Value, seed: Value, items: Value[]"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "c27d651a"
+   ],
+   [
+    "clamp",
+    24,
+    26,
+    [
+     "value: number",
+     "isLow = value < 1, isHigh = value > 9",
+     "label = ''"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "827a23b3"
+   ],
+   [
+    "lookup",
+    32,
+    34,
+    [
+     "table: Map<string, Array<(key: string) => number>"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "82e18930"
+   ],
+   [
+    "register",
+    37,
+    39,
+    [
+     "handlers: Record<string, () => void"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "9251c6c5"
    ]
   ],
   "imports": [],
@@ -13307,6 +13644,68 @@
     "fun",
     2,
     "aeae4385"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|defaut|kt/ParameterReading.kt": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "retry",
+    2,
+    4,
+    [
+     "operation: (attempt: Int) -"
+    ],
+    "",
+    "",
+    "fun",
+    2,
+    "000280bb"
+   ],
+   [
+    "repeat",
+    3,
+    3,
+    [
+     "attempts"
+    ],
+    "",
+    "",
+    "",
+    0,
+    "e3b0c442"
+   ],
+   [
+    "transform",
+    6,
+    8,
+    [
+     "values: List<T>",
+     "mapper: (T) -"
+    ],
+    "",
+    "fun <T>",
+    "",
+    2,
+    "98f33a88"
+   ],
+   [
+    "register",
+    10,
+    12,
+    [
+     "handlers: Map<String, (Int) -> Unit"
+    ],
+    "",
+    "",
+    "fun",
+    2,
+    "5764d82b"
    ]
   ],
   "imports": [],
@@ -14366,6 +14765,37 @@
   ],
   "security": []
  },
+ "extra|defaut|py/parameter_reading.py": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "reserve",
+    4,
+    5,
+    [],
+    "",
+    "",
+    "",
+    1,
+    "660f6ed9"
+   ],
+   [
+    "window",
+    8,
+    9,
+    [],
+    "",
+    "",
+    "",
+    1,
+    "2c1b0479"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|defaut|py/scripts/run.py": {
   "function_bugs": [],
   "function_quality": [],
@@ -14900,6 +15330,90 @@
   "naming": [],
   "security": []
  },
+ "extra|defaut|rs/lifetimes.rs": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "name_of",
+    3,
+    5,
+    [
+     "&self",
+     "key: &'_______________________'static str"
+    ],
+    "",
+    "pub fn",
+    "",
+    2,
+    "7040a5b4"
+   ],
+   [
+    "len",
+    7,
+    9,
+    [
+     "&self"
+    ],
+    "",
+    "pub fn",
+    "",
+    2,
+    "ddddd4c1"
+   ],
+   [
+    "label",
+    11,
+    14,
+    [
+     "kind: &'____________________'static str"
+    ],
+    "",
+    "pub fn",
+    "",
+    3,
+    "13366541"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|defaut|rs/parameter_reading.rs": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "compose",
+    2,
+    5,
+    [
+     "first: fn(u8) -"
+    ],
+    "",
+    "fn",
+    "",
+    3,
+    "d95108aa"
+   ],
+   [
+    "attempt",
+    7,
+    9,
+    [
+     "job: Box<dyn Fn() -> Result<(), String>"
+    ],
+    "",
+    "pub fn",
+    "",
+    2,
+    "ed6839de"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|defaut|scala/Blocks.scala": {
   "function_bugs": [],
   "function_quality": [],
@@ -15053,6 +15567,41 @@
     "func",
     3,
     "4109b694"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|defaut|swift/ParameterReading.swift": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "observe",
+    2,
+    4,
+    [
+     "onChange: @escaping (Int) -"
+    ],
+    "",
+    "",
+    "func",
+    2,
+    "f470a807"
+   ],
+   [
+    "apply",
+    6,
+    8,
+    [
+     "transform: (Value) -> Value, to value: Value, times: Int"
+    ],
+    "",
+    "",
+    "func",
+    2,
+    "0e28f5b4"
    ]
   ],
   "imports": [],
@@ -15861,6 +16410,28 @@
     "helper"
    ]
   ],
+  "security": []
+ },
+ "extra|seuils_fonctions|go/parameter_reading.go": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "Merge",
+    10,
+    12,
+    [
+     "left <-chan Item, right <-chan Item, size int"
+    ],
+    "",
+    "",
+    "func",
+    2,
+    "3e357bcc"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
   "security": []
  },
  "extra|seuils_fonctions|go/semicolonless_calls.go": {
@@ -21639,6 +22210,70 @@
   ],
   "security": []
  },
+ "extra|seuils_fonctions|js/types/CallbackReading.ts": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "test",
+    2,
+    4,
+    [
+     "'__________________________'",
+     "() ="
+    ],
+    "",
+    "",
+    "",
+    2,
+    "c835db0d"
+   ],
+   [
+    "watch",
+    6,
+    8,
+    [
+     "source",
+     "async (value: string): Promise<void> ="
+    ],
+    "",
+    "",
+    "",
+    2,
+    "d0d1756f"
+   ],
+   [
+    "configure",
+    11,
+    14,
+    [
+     "{\n  onReady: () ="
+    ],
+    "",
+    "",
+    "",
+    3,
+    "3d4fa932"
+   ],
+   [
+    "test",
+    19,
+    23,
+    [
+     "'________________'",
+     "(contexte) ="
+    ],
+    "",
+    "",
+    "",
+    4,
+    "9f5c5737"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|seuils_fonctions|js/types/Generics.ts": {
   "function_bugs": [],
   "function_quality": [
@@ -21783,6 +22418,224 @@
     "export",
     2,
     "42acdb2e"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|seuils_fonctions|js/types/OptionCallbacks.ts": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    2,
+    12,
+    "load fait 10 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "export function load(id: string) {",
+    "load"
+   ],
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    14,
+    22,
+    "retried fait 8 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "export async function retried() {",
+    "retried"
+   ]
+  ],
+  "functions": [
+   [
+    "load",
+    2,
+    12,
+    [
+     "id: string"
+    ],
+    "",
+    "function",
+    "export",
+    10,
+    "a6695df2"
+   ],
+   [
+    "request",
+    3,
+    7,
+    [
+     "{\n    url: id,\n    onProgress: step ="
+    ],
+    "",
+    "return",
+    "",
+    4,
+    "106726d1"
+   ],
+   [
+    "retried",
+    14,
+    22,
+    [],
+    "",
+    "function",
+    "export async",
+    8,
+    "038dc7d7"
+   ],
+   [
+    "withRetry",
+    15,
+    18,
+    [
+     "{\n    onRetry: () ="
+    ],
+    "",
+    "await",
+    "",
+    3,
+    "2434dd78"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|seuils_fonctions|js/types/ParameterReading.ts": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.CYCLOMATIC",
+    "MINOR",
+    "complexite",
+    24,
+    26,
+    "clamp a une complexite cyclomatique de 3 (seuil souhaite 2).",
+    "3fbcf346",
+    "export function clamp(value: number, isLow = value < 1, isHigh = value > 9, label = '') {",
+    "clamp"
+   ],
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    24,
+    26,
+    "clamp prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "export function clamp(value: number, isLow = value < 1, isHigh = value > 9, label = '') {",
+    "clamp"
+   ],
+   [
+    "CPX.CONDITION",
+    "MINOR",
+    "complexite",
+    25,
+    0,
+    "Condition composee de 1 operateurs booleens dans clamp.",
+    "002d039a",
+    "return isLow || isHigh ? label : value",
+    "clamp"
+   ]
+  ],
+  "functions": [
+   [
+    "subscribe",
+    2,
+    4,
+    [
+     "listener: (value: number) ="
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "a480b527"
+   ],
+   [
+    "runLater",
+    6,
+    6,
+    [
+     "callback = () ="
+    ],
+    "",
+    "function",
+    "export",
+    0,
+    "e3b0c442"
+   ],
+   [
+    "Emitter.on",
+    14,
+    16,
+    [
+     "handler: (event: Event) ="
+    ],
+    "Emitter",
+    "",
+    "",
+    2,
+    "c2bcc1e9"
+   ],
+   [
+    "combine",
+    19,
+    21,
+    [
+     "merge: (left: Value, right: Value) => Value, seed: Value, items: Value[]"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "c27d651a"
+   ],
+   [
+    "clamp",
+    24,
+    26,
+    [
+     "value: number",
+     "isLow = value < 1, isHigh = value > 9",
+     "label = ''"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "827a23b3"
+   ],
+   [
+    "lookup",
+    32,
+    34,
+    [
+     "table: Map<string, Array<(key: string) => number>"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "82e18930"
+   ],
+   [
+    "register",
+    37,
+    39,
+    [
+     "handlers: Record<string, () => void"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "9251c6c5"
    ]
   ],
   "imports": [],
@@ -22535,6 +23388,80 @@
     "fun",
     2,
     "aeae4385"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|seuils_fonctions|kt/ParameterReading.kt": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.CYCLOMATIC",
+    "MINOR",
+    "complexite",
+    6,
+    8,
+    "transform a une complexite cyclomatique de 3 (seuil souhaite 2).",
+    "3fbcf346",
+    "fun <T> transform(values: List<T>, mapper: (T) -> T, accepted: (T) -> Boolean): List<T> {",
+    "transform"
+   ]
+  ],
+  "functions": [
+   [
+    "retry",
+    2,
+    4,
+    [
+     "operation: (attempt: Int) -"
+    ],
+    "",
+    "",
+    "fun",
+    2,
+    "000280bb"
+   ],
+   [
+    "repeat",
+    3,
+    3,
+    [
+     "attempts"
+    ],
+    "",
+    "",
+    "",
+    0,
+    "e3b0c442"
+   ],
+   [
+    "transform",
+    6,
+    8,
+    [
+     "values: List<T>",
+     "mapper: (T) -"
+    ],
+    "",
+    "fun <T>",
+    "",
+    2,
+    "98f33a88"
+   ],
+   [
+    "register",
+    10,
+    12,
+    [
+     "handlers: Map<String, (Int) -> Unit"
+    ],
+    "",
+    "",
+    "fun",
+    2,
+    "5764d82b"
    ]
   ],
   "imports": [],
@@ -23879,6 +24806,37 @@
   ],
   "security": []
  },
+ "extra|seuils_fonctions|py/parameter_reading.py": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "reserve",
+    4,
+    5,
+    [],
+    "",
+    "",
+    "",
+    1,
+    "660f6ed9"
+   ],
+   [
+    "window",
+    8,
+    9,
+    [],
+    "",
+    "",
+    "",
+    1,
+    "2c1b0479"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|seuils_fonctions|py/scripts/run.py": {
   "function_bugs": [],
   "function_quality": [
@@ -24482,6 +25440,90 @@
   "naming": [],
   "security": []
  },
+ "extra|seuils_fonctions|rs/lifetimes.rs": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "name_of",
+    3,
+    5,
+    [
+     "&self",
+     "key: &'_______________________'static str"
+    ],
+    "",
+    "pub fn",
+    "",
+    2,
+    "7040a5b4"
+   ],
+   [
+    "len",
+    7,
+    9,
+    [
+     "&self"
+    ],
+    "",
+    "pub fn",
+    "",
+    2,
+    "ddddd4c1"
+   ],
+   [
+    "label",
+    11,
+    14,
+    [
+     "kind: &'____________________'static str"
+    ],
+    "",
+    "pub fn",
+    "",
+    3,
+    "13366541"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|seuils_fonctions|rs/parameter_reading.rs": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "compose",
+    2,
+    5,
+    [
+     "first: fn(u8) -"
+    ],
+    "",
+    "fn",
+    "",
+    3,
+    "d95108aa"
+   ],
+   [
+    "attempt",
+    7,
+    9,
+    [
+     "job: Box<dyn Fn() -> Result<(), String>"
+    ],
+    "",
+    "pub fn",
+    "",
+    2,
+    "ed6839de"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|seuils_fonctions|scala/Blocks.scala": {
   "function_bugs": [],
   "function_quality": [],
@@ -24635,6 +25677,41 @@
     "func",
     3,
     "4109b694"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|seuils_fonctions|swift/ParameterReading.swift": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "observe",
+    2,
+    4,
+    [
+     "onChange: @escaping (Int) -"
+    ],
+    "",
+    "",
+    "func",
+    2,
+    "f470a807"
+   ],
+   [
+    "apply",
+    6,
+    8,
+    [
+     "transform: (Value) -> Value, to value: Value, times: Int"
+    ],
+    "",
+    "",
+    "func",
+    2,
+    "0e28f5b4"
    ]
   ],
   "imports": [],
@@ -25082,6 +26159,13 @@
     "helper"
    ]
   ],
+  "security": []
+ },
+ "partial|seuils_fonctions|go/parameter_reading.go": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
   "security": []
  },
  "partial|seuils_fonctions|go/semicolonless_calls.go": {
@@ -27503,6 +28587,13 @@
   "naming": [],
   "security": []
  },
+ "partial|seuils_fonctions|js/types/CallbackReading.ts": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "partial|seuils_fonctions|js/types/Generics.ts": {
   "function_bugs": [],
   "function_quality": [
@@ -27529,6 +28620,43 @@
     "wire"
    ]
   ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "partial|seuils_fonctions|js/types/OptionCallbacks.ts": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    2,
+    12,
+    "load fait 10 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "export function load(id: string) {",
+    "load"
+   ],
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    14,
+    22,
+    "retried fait 8 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "export async function retried() {",
+    "retried"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "partial|seuils_fonctions|js/types/ParameterReading.ts": {
+  "function_bugs": [],
+  "function_quality": [],
   "imports": [],
   "naming": [],
   "security": []
@@ -27659,6 +28787,25 @@
     "e293d83e",
     "fun controler(valeur: Int) {",
     "KeywordNames.controler"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "partial|seuils_fonctions|kt/ParameterReading.kt": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.CYCLOMATIC",
+    "MINOR",
+    "complexite",
+    6,
+    8,
+    "transform a une complexite cyclomatique de 3 (seuil souhaite 2).",
+    "3fbcf346",
+    "fun <T> transform(values: List<T>, mapper: (T) -> T, accepted: (T) -> Boolean): List<T> {",
+    "transform"
    ]
   ],
   "imports": [],
@@ -28332,6 +29479,13 @@
   ],
   "security": []
  },
+ "partial|seuils_fonctions|py/parameter_reading.py": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "partial|seuils_fonctions|py/scripts/run.py": {
   "function_bugs": [],
   "function_quality": [
@@ -28612,6 +29766,20 @@
   "naming": [],
   "security": []
  },
+ "partial|seuils_fonctions|rs/lifetimes.rs": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "partial|seuils_fonctions|rs/parameter_reading.rs": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "partial|seuils_fonctions|scala/Blocks.scala": {
   "function_bugs": [],
   "function_quality": [],
@@ -28620,6 +29788,13 @@
   "security": []
  },
  "partial|seuils_fonctions|swift/GenericInitializers.swift": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "partial|seuils_fonctions|swift/ParameterReading.swift": {
   "function_bugs": [],
   "function_quality": [],
   "imports": [],
@@ -28893,6 +30068,34 @@
     "Ligne de 69 caracteres (seuil 60).",
     "b875b8b0",
     "func (s Server) Handle(request string, retries int) (string, error) {",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|tout|go/parameter_reading.go": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    3,
+    0,
+    "Ligne de 89 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Le `<` d'un canal n'ouvre aucune paire : la fonction est vue avec tous ses parametres.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    10,
+    0,
+    "Ligne de 81 caracteres (seuil 60).",
+    "b875b8b0",
+    "func Merge[Item any](left <-chan Item, right <-chan Item, size int) <-chan Item {",
     null
    ]
   ],
@@ -31968,6 +33171,56 @@
   ],
   "lines": []
  },
+ "seuils_bas|tout|js/types/CallbackReading.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 103 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Un argument qui est une fonction a fleche fait de la ligne un appel, mesure sous le nom de l'appele.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    10,
+    0,
+    "Ligne de 74 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Un rappel dans un objet d'options reste mesure sous le nom de l'appele.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    17,
+    0,
+    "Ligne de 106 caracteres (seuil 60).",
+    "b875b8b0",
+    "// La lecture s'arrete a la fleche du rappel : une expression reguliere de son corps, qui desequilibre les",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    20,
+    0,
+    "Ligne de 76 caracteres (seuil 60).",
+    "b875b8b0",
+    "const urls = [...css.matchAll(/url\\(([^)]+)\\)/g)].map((match) => match[1])",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|tout|js/types/Generics.ts": {
   "blocks": [],
   "file": [
@@ -32090,6 +33343,150 @@
     "Ligne de 61 caracteres (seuil 60).",
     "b875b8b0",
     "write<Buffer>(buffer: Buffer): Promise<{ written: number }>",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|tout|js/types/OptionCallbacks.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 105 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Un rappel d'un objet d'options reste mesure jusqu'a sa fin : la `{` d'un chainage n'est pas son corps.",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|tout|js/types/ParameterReading.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 71 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Le `>` d'une fleche ne ferme aucune paire : chaque parametre est lu.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    2,
+    0,
+    "Ligne de 94 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function subscribe(listener: (value: number) => void, retries: number, delay: number) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    6,
+    0,
+    "Ligne de 70 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function runLater(callback = () => {}, delay = 0, label = '') {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    14,
+    0,
+    "Ligne de 63 caracteres (seuil 60).",
+    "b875b8b0",
+    "on(handler: (event: Event) => Promise<void>, once: boolean) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    19,
+    0,
+    "Ligne de 106 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function combine<Value>(merge: (left: Value, right: Value) => Value, seed: Value, items: Value[]) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    23,
+    0,
+    "Ligne de 94 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Un `<` de comparaison n'ouvre aucune paire : les parametres suivants ne sont pas fusionnes.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    24,
+    0,
+    "Ligne de 89 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function clamp(value: number, isLow = value < 1, isHigh = value > 9, label = '') {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    28,
+    0,
+    "Ligne de 70 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function pageSize(limit = size<10, step = 1 << 4, label = '') {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    32,
+    0,
+    "Ligne de 89 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function lookup(table: Map<string, Array<(key: string) => number>>, key: string) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    36,
+    0,
+    "Ligne de 95 caracteres (seuil 60).",
+    "b875b8b0",
+    "// La fleche d'un type fonction ecrit dans un generique ne fait pas de la declaration un appel.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    37,
+    0,
+    "Ligne de 113 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function register(handlers: Record<string, () => void>, name: string, retries: number, verbose: boolean) {",
     null
    ]
   ],
@@ -32496,6 +33893,56 @@
     "Ligne de 61 caracteres (seuil 60).",
     "b875b8b0",
     "fun match(requete: Requete = definedExternally): Promesse",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|tout|kt/ParameterReading.kt": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 71 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Le `>` d'une fleche ne ferme aucune paire : chaque parametre est lu.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    2,
+    0,
+    "Ligne de 83 caracteres (seuil 60).",
+    "b875b8b0",
+    "fun retry(operation: (attempt: Int) -> Boolean, attempts: Int, delayMillis: Long) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    6,
+    0,
+    "Ligne de 89 caracteres (seuil 60).",
+    "b875b8b0",
+    "fun <T> transform(values: List<T>, mapper: (T) -> T, accepted: (T) -> Boolean): List<T> {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    10,
+    0,
+    "Ligne de 80 caracteres (seuil 60).",
+    "b875b8b0",
+    "fun register(handlers: Map<String, (Int) -> Unit>, name: String, retries: Int) {",
     null
    ]
   ],
@@ -33235,6 +34682,23 @@
    ]
   ]
  },
+ "seuils_bas|tout|py/parameter_reading.py": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 78 caracteres (seuil 60).",
+    "b875b8b0",
+    "\"\"\"Dans une valeur par defaut, ni decalage ni comparaison n'ouvre de paire.\"\"\"",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|tout|py/scripts/run.py": {
   "blocks": [
    [
@@ -33819,6 +35283,95 @@
   "file": [],
   "lines": []
  },
+ "seuils_bas|tout|rs/lifetimes.rs": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 78 caracteres (seuil 60).",
+    "b875b8b0",
+    "// L'apostrophe d'une duree de vie n'ouvre pas de litteral : la `)` reste lue.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    3,
+    0,
+    "Ligne de 70 caracteres (seuil 60).",
+    "b875b8b0",
+    "pub fn name_of(&self, key: &'static str) -> Option<&'static str> {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    17,
+    0,
+    "Ligne de 65 caracteres (seuil 60).",
+    "b875b8b0",
+    "pub fn pick<'a>(source: &'a str, flag: bool) -> Option<&'a str> {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    21,
+    0,
+    "Ligne de 65 caracteres (seuil 60).",
+    "b875b8b0",
+    "pub fn parse_header(line: &'a str) -> Result<Header<'a>, Error> {",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|tout|rs/parameter_reading.rs": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 71 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Le `>` d'une fleche ne ferme aucune paire : chaque parametre est lu.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    2,
+    0,
+    "Ligne de 71 caracteres (seuil 60).",
+    "b875b8b0",
+    "fn compose(first: fn(u8) -> u8, second: fn(u8) -> u8, seed: u8) -> u8 {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    7,
+    0,
+    "Ligne de 82 caracteres (seuil 60).",
+    "b875b8b0",
+    "pub fn attempt(job: Box<dyn Fn() -> Result<(), String>>, retries: usize) -> bool {",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|tout|scala/Blocks.scala": {
   "blocks": [],
   "file": [],
@@ -33858,6 +35411,45 @@
     "Ligne de 69 caracteres (seuil 60).",
     "b875b8b0",
     "// Exigences de protocole : sans corps, ce ne sont pas des fonctions.",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|tout|swift/ParameterReading.swift": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 86 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Le `>` d'une fleche ne ferme aucune paire, chemin des fonctions generiques compris.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    2,
+    0,
+    "Ligne de 76 caracteres (seuil 60).",
+    "b875b8b0",
+    "func observe(onChange: @escaping (Int) -> Void, queue: Int, label: String) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    6,
+    0,
+    "Ligne de 86 caracteres (seuil 60).",
+    "b875b8b0",
+    "func apply<Value>(transform: (Value) -> Value, to value: Value, times: Int) -> Value {",
     null
    ]
   ],
@@ -34077,6 +35669,34 @@
     "Ligne de 69 caracteres (seuil 60).",
     "b875b8b0",
     "func (s Server) Handle(request string, retries int) (string, error) {",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|go/parameter_reading.go": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    3,
+    0,
+    "Ligne de 89 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Le `<` d'un canal n'ouvre aucune paire : la fonction est vue avec tous ses parametres.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    10,
+    0,
+    "Ligne de 81 caracteres (seuil 60).",
+    "b875b8b0",
+    "func Merge[Item any](left <-chan Item, right <-chan Item, size int) <-chan Item {",
     null
    ]
   ],
@@ -36442,6 +38062,56 @@
   ],
   "lines": []
  },
+ "seuils_bas|un_sur_sept|js/types/CallbackReading.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 103 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Un argument qui est une fonction a fleche fait de la ligne un appel, mesure sous le nom de l'appele.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    10,
+    0,
+    "Ligne de 74 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Un rappel dans un objet d'options reste mesure sous le nom de l'appele.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    17,
+    0,
+    "Ligne de 106 caracteres (seuil 60).",
+    "b875b8b0",
+    "// La lecture s'arrete a la fleche du rappel : une expression reguliere de son corps, qui desequilibre les",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    20,
+    0,
+    "Ligne de 76 caracteres (seuil 60).",
+    "b875b8b0",
+    "const urls = [...css.matchAll(/url\\(([^)]+)\\)/g)].map((match) => match[1])",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|un_sur_sept|js/types/Generics.ts": {
   "blocks": [],
   "file": [
@@ -36520,6 +38190,128 @@
     "Ligne de 61 caracteres (seuil 60).",
     "b875b8b0",
     "write<Buffer>(buffer: Buffer): Promise<{ written: number }>",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|js/types/OptionCallbacks.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 105 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Un rappel d'un objet d'options reste mesure jusqu'a sa fin : la `{` d'un chainage n'est pas son corps.",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|js/types/ParameterReading.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 71 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Le `>` d'une fleche ne ferme aucune paire : chaque parametre est lu.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    2,
+    0,
+    "Ligne de 94 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function subscribe(listener: (value: number) => void, retries: number, delay: number) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    6,
+    0,
+    "Ligne de 70 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function runLater(callback = () => {}, delay = 0, label = '') {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    14,
+    0,
+    "Ligne de 63 caracteres (seuil 60).",
+    "b875b8b0",
+    "on(handler: (event: Event) => Promise<void>, once: boolean) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    23,
+    0,
+    "Ligne de 94 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Un `<` de comparaison n'ouvre aucune paire : les parametres suivants ne sont pas fusionnes.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    24,
+    0,
+    "Ligne de 89 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function clamp(value: number, isLow = value < 1, isHigh = value > 9, label = '') {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    28,
+    0,
+    "Ligne de 70 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function pageSize(limit = size<10, step = 1 << 4, label = '') {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    36,
+    0,
+    "Ligne de 95 caracteres (seuil 60).",
+    "b875b8b0",
+    "// La fleche d'un type fonction ecrit dans un generique ne fait pas de la declaration un appel.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    37,
+    0,
+    "Ligne de 113 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function register(handlers: Record<string, () => void>, name: string, retries: number, verbose: boolean) {",
     null
    ]
   ],
@@ -36882,6 +38674,56 @@
     "Ligne de 61 caracteres (seuil 60).",
     "b875b8b0",
     "fun match(requete: Requete = definedExternally): Promesse",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|kt/ParameterReading.kt": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 71 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Le `>` d'une fleche ne ferme aucune paire : chaque parametre est lu.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    2,
+    0,
+    "Ligne de 83 caracteres (seuil 60).",
+    "b875b8b0",
+    "fun retry(operation: (attempt: Int) -> Boolean, attempts: Int, delayMillis: Long) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    6,
+    0,
+    "Ligne de 89 caracteres (seuil 60).",
+    "b875b8b0",
+    "fun <T> transform(values: List<T>, mapper: (T) -> T, accepted: (T) -> Boolean): List<T> {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    10,
+    0,
+    "Ligne de 80 caracteres (seuil 60).",
+    "b875b8b0",
+    "fun register(handlers: Map<String, (Int) -> Unit>, name: String, retries: Int) {",
     null
    ]
   ],
@@ -37475,6 +39317,23 @@
   ],
   "lines": []
  },
+ "seuils_bas|un_sur_sept|py/parameter_reading.py": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 78 caracteres (seuil 60).",
+    "b875b8b0",
+    "\"\"\"Dans une valeur par defaut, ni decalage ni comparaison n'ouvre de paire.\"\"\"",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|un_sur_sept|py/scripts/run.py": {
   "blocks": [
    [
@@ -37882,6 +39741,95 @@
   "file": [],
   "lines": []
  },
+ "seuils_bas|un_sur_sept|rs/lifetimes.rs": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 78 caracteres (seuil 60).",
+    "b875b8b0",
+    "// L'apostrophe d'une duree de vie n'ouvre pas de litteral : la `)` reste lue.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    3,
+    0,
+    "Ligne de 70 caracteres (seuil 60).",
+    "b875b8b0",
+    "pub fn name_of(&self, key: &'static str) -> Option<&'static str> {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    17,
+    0,
+    "Ligne de 65 caracteres (seuil 60).",
+    "b875b8b0",
+    "pub fn pick<'a>(source: &'a str, flag: bool) -> Option<&'a str> {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    21,
+    0,
+    "Ligne de 65 caracteres (seuil 60).",
+    "b875b8b0",
+    "pub fn parse_header(line: &'a str) -> Result<Header<'a>, Error> {",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|rs/parameter_reading.rs": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 71 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Le `>` d'une fleche ne ferme aucune paire : chaque parametre est lu.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    2,
+    0,
+    "Ligne de 71 caracteres (seuil 60).",
+    "b875b8b0",
+    "fn compose(first: fn(u8) -> u8, second: fn(u8) -> u8, seed: u8) -> u8 {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    7,
+    0,
+    "Ligne de 82 caracteres (seuil 60).",
+    "b875b8b0",
+    "pub fn attempt(job: Box<dyn Fn() -> Result<(), String>>, retries: usize) -> bool {",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|un_sur_sept|scala/Blocks.scala": {
   "blocks": [],
   "file": [],
@@ -37910,6 +39858,45 @@
     "Ligne de 69 caracteres (seuil 60).",
     "b875b8b0",
     "// Exigences de protocole : sans corps, ce ne sont pas des fonctions.",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|swift/ParameterReading.swift": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 86 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Le `>` d'une fleche ne ferme aucune paire, chemin des fonctions generiques compris.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    2,
+    0,
+    "Ligne de 76 caracteres (seuil 60).",
+    "b875b8b0",
+    "func observe(onChange: @escaping (Int) -> Void, queue: Int, label: String) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    6,
+    0,
+    "Ligne de 86 caracteres (seuil 60).",
+    "b875b8b0",
+    "func apply<Value>(transform: (Value) -> Value, to value: Value, times: Int) -> Value {",
     null
    ]
   ],
