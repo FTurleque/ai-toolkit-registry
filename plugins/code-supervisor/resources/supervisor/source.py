@@ -22,7 +22,7 @@ from arrows import read_arrow
 from bodyless import body_after
 from declarations import Header, signature_lines
 from positions import (closing_parenthesis, line_of, line_offsets, match_brace, match_params, parameters,
-                       signature_readings)
+                       signature_readings, without_sal_annotations)
 from reserved_names import SHARED_NAMES, declares_shared_name
 
 C_FAMILY = {
@@ -712,6 +712,8 @@ def _function_on_line(reading: _Reading, index: int, owner: str) -> Optional[Fun
 
 def _extract_c(sf: SourceFile) -> List[Function]:
     clean = sf.clean_lines
+    if sf.lang in ("c", "cpp"):
+        clean = without_sal_annotations("\n".join(clean)).split("\n")
     text = "\n".join(clean)
     reading = _Reading(sf, text, line_offsets(clean), *signature_lines(sf.lang, clean))
     functions: List[Function] = []

@@ -7376,19 +7376,6 @@
   "function_quality": [],
   "functions": [
    [
-    "_Success_",
-    2,
-    8,
-    [
-     "return >= 0"
-    ],
-    "",
-    "",
-    "",
-    6,
-    "ba9eed3b"
-   ],
-   [
     "lire",
     3,
     8,
@@ -7407,7 +7394,7 @@
     10,
     14,
     [
-     "_Pre_satisfies_(taille >= 2)\n    int taille"
+     "int taille"
     ],
     "",
     "int",
@@ -7416,70 +7403,30 @@
     "166ad993"
    ],
    [
-    "_Pre_satisfies_",
-    11,
-    14,
-    [
-     "taille >= 2"
-    ],
-    "",
-    "",
-    "",
-    3,
-    "f9ce1bf6"
-   ],
-   [
-    "_Success_",
+    "borner",
     17,
     19,
     [
-     "return >= 0"
+     "int valeur"
     ],
     "",
-    "",
+    "int",
     "",
     2,
     "55cdf3c7"
    ],
    [
-    "_Post_writable_byte_size_",
+    "allouer",
     21,
     23,
     [
-     "taille"
+     "size_t taille"
     ],
     "",
-    "_Ret_maybenull_",
+    "_Ret_maybenull_                                   void*",
     "",
     2,
     "0f69f650"
-   ],
-   [
-    "_When_",
-    26,
-    30,
-    [
-     "mode > 0",
-     "_Pre_satisfies_(taille > 0)"
-    ],
-    "",
-    "",
-    "",
-    4,
-    "4e3e698e"
-   ],
-   [
-    "_Pre_satisfies_",
-    27,
-    30,
-    [
-     "taille > 0"
-    ],
-    "",
-    "",
-    "",
-    3,
-    "6d81b62d"
    ],
    [
     "remplir",
@@ -13322,8 +13269,7 @@
     2,
     4,
     [
-     "index: Map < string",
-     "number >",
+     "index: Map < string, number >",
      "source: string",
      "taille: number"
     ],
@@ -13338,8 +13284,7 @@
     6,
     8,
     [
-     "table: Map < string",
-     "Array < number > >",
+     "table: Map < string, Array < number > >",
      "cle: string"
     ],
     "",
@@ -13353,8 +13298,7 @@
     11,
     13,
     [
-     "plage: Range<-1",
-     "1>",
+     "plage: Range<-1, 1>",
      "valeur: number"
     ],
     "",
@@ -13377,6 +13321,20 @@
     "export",
     2,
     "05c0ab30"
+   ],
+   [
+    "retry",
+    21,
+    23,
+    [
+     "/\\)$/",
+     "async () =>"
+    ],
+    "",
+    "",
+    "",
+    2,
+    "6b8550fc"
    ],
    [
     "retry",
@@ -16231,33 +16189,8 @@
  },
  "extra|seuils_fonctions|cpp/annotations.cpp": {
   "function_bugs": [],
-  "function_quality": [
-   [
-    "CPX.FUNCTION_SIZE",
-    "MINOR",
-    "complexite",
-    2,
-    8,
-    "_Success_ fait 6 lignes (seuil souhaite 5).",
-    "e293d83e",
-    "_Success_(return >= 0)",
-    "_Success_"
-   ]
-  ],
+  "function_quality": [],
   "functions": [
-   [
-    "_Success_",
-    2,
-    8,
-    [
-     "return >= 0"
-    ],
-    "",
-    "",
-    "",
-    6,
-    "ba9eed3b"
-   ],
    [
     "lire",
     3,
@@ -16277,7 +16210,7 @@
     10,
     14,
     [
-     "_Pre_satisfies_(taille >= 2)\n    int taille"
+     "int taille"
     ],
     "",
     "int",
@@ -16286,70 +16219,30 @@
     "166ad993"
    ],
    [
-    "_Pre_satisfies_",
-    11,
-    14,
-    [
-     "taille >= 2"
-    ],
-    "",
-    "",
-    "",
-    3,
-    "f9ce1bf6"
-   ],
-   [
-    "_Success_",
+    "borner",
     17,
     19,
     [
-     "return >= 0"
+     "int valeur"
     ],
     "",
-    "",
+    "int",
     "",
     2,
     "55cdf3c7"
    ],
    [
-    "_Post_writable_byte_size_",
+    "allouer",
     21,
     23,
     [
-     "taille"
+     "size_t taille"
     ],
     "",
-    "_Ret_maybenull_",
+    "_Ret_maybenull_                                   void*",
     "",
     2,
     "0f69f650"
-   ],
-   [
-    "_When_",
-    26,
-    30,
-    [
-     "mode > 0",
-     "_Pre_satisfies_(taille > 0)"
-    ],
-    "",
-    "",
-    "",
-    4,
-    "4e3e698e"
-   ],
-   [
-    "_Pre_satisfies_",
-    27,
-    30,
-    [
-     "taille > 0"
-    ],
-    "",
-    "",
-    "",
-    3,
-    "6d81b62d"
    ],
    [
     "remplir",
@@ -23498,32 +23391,10 @@
     "complexite",
     2,
     4,
-    "charger prend 4 parametres (seuil 2).",
+    "charger prend 3 parametres (seuil 2).",
     "714e54b3",
     "export function charger(index: Map < string, number >, source: string, taille: number) {",
     "charger"
-   ],
-   [
-    "CPX.TOO_MANY_PARAMS",
-    "MINOR",
-    "complexite",
-    6,
-    8,
-    "indexer prend 3 parametres (seuil 2).",
-    "714e54b3",
-    "export function indexer(table: Map < string, Array < number > >, cle: string) {",
-    "indexer"
-   ],
-   [
-    "CPX.TOO_MANY_PARAMS",
-    "MINOR",
-    "complexite",
-    11,
-    13,
-    "borner prend 3 parametres (seuil 2).",
-    "714e54b3",
-    "export function borner(plage: Range<-1, 1>, valeur: number) {",
-    "borner"
    ],
    [
     "CPX.CYCLOMATIC",
@@ -23587,8 +23458,7 @@
     2,
     4,
     [
-     "index: Map < string",
-     "number >",
+     "index: Map < string, number >",
      "source: string",
      "taille: number"
     ],
@@ -23603,8 +23473,7 @@
     6,
     8,
     [
-     "table: Map < string",
-     "Array < number > >",
+     "table: Map < string, Array < number > >",
      "cle: string"
     ],
     "",
@@ -23618,8 +23487,7 @@
     11,
     13,
     [
-     "plage: Range<-1",
-     "1>",
+     "plage: Range<-1, 1>",
      "valeur: number"
     ],
     "",
@@ -23642,6 +23510,20 @@
     "export",
     2,
     "05c0ab30"
+   ],
+   [
+    "retry",
+    21,
+    23,
+    [
+     "/\\)$/",
+     "async () =>"
+    ],
+    "",
+    "",
+    "",
+    2,
+    "6b8550fc"
    ],
    [
     "retry",
@@ -27005,19 +26887,7 @@
  },
  "partial|seuils_fonctions|cpp/annotations.cpp": {
   "function_bugs": [],
-  "function_quality": [
-   [
-    "CPX.FUNCTION_SIZE",
-    "MINOR",
-    "complexite",
-    2,
-    8,
-    "_Success_ fait 6 lignes (seuil souhaite 5).",
-    "e293d83e",
-    "_Success_(return >= 0)",
-    "_Success_"
-   ]
-  ],
+  "function_quality": [],
   "imports": [],
   "naming": [],
   "security": []
@@ -29825,19 +29695,7 @@
  },
  "partial|seuils_fonctions|js/types/SpacedGenerics.ts": {
   "function_bugs": [],
-  "function_quality": [
-   [
-    "CPX.TOO_MANY_PARAMS",
-    "MINOR",
-    "complexite",
-    6,
-    8,
-    "indexer prend 3 parametres (seuil 2).",
-    "714e54b3",
-    "export function indexer(table: Map < string, Array < number > >, cle: string) {",
-    "indexer"
-   ]
-  ],
+  "function_quality": [],
   "imports": [],
   "naming": [],
   "security": []

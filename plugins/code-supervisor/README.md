@@ -337,9 +337,17 @@ Priorite : `log_dir` (configuration utilisateur ou du moteur, chemin libre), pui
   `b` en Kotlin) n'est compte que sur sa premiere ligne ; un litteral ou un appel coupe sur plusieurs lignes
   n'est vu que morceau par morceau.
 - **Parametres.** Un `<` et un `>` ne forment une paire que s'ils se repondent : deux comparaisons de valeurs
-  par defaut qui s'ecrivent sans blancs (`debut=a<b, fin=c>d`) sont lues comme un seul parametre. Un rappel a
+  par defaut qui s'ecrivent sans blancs (`debut=a<b, fin=c>d`) sont lues comme un seul parametre. Un `<` entre
+  deux blancs, ou devant un nombre negatif, n'ouvre un generique qu'apres un nom en `PascalCase` ou qualifie
+  par `::`, et devant une liste de types fermee a moins de 200 caracteres, faite de noms et de `. , : ? * & | [ ]`,
+  dont le `>` final n'est suivi ni d'un nombre, ni d'un litteral, ni de `-` ou `!`. Sinon il compare :
+  `vector < int, alloc >` ou `x: T < string, number >` sont decoupes a leurs virgules. A l'inverse,
+  `Max < limit, size > count` parmi les arguments d'un appel a rappel se lit comme un seul argument. Un rappel a
   fleche mesure sous le nom de l'appele a pour parametres les arguments de l'appel jusqu'a sa fleche. En
   Python, les separateurs `*` et `/` comptent comme des parametres.
+- **Annotations SAL.** En C et C++, `_Xxx_(...)` est efface avant la lecture des fonctions : une fonction ainsi
+  nommee n'est pas vue. Les annotations de l'ancienne forme (`__success(`, `__drv_when(`) ne sont pas
+  reconnues.
 - **Appels et signatures sans `;`** (JavaScript, TypeScript, Go, Kotlin, Swift). Un appel suivi d'une `{` ou
   d'une `=>` dans la meme instruction (`return creer({`, `if valide(x) {` en Go, Rust et Swift) est lu comme une
   fonction au nom de l'appele. En TypeScript, une signature sans corps dont le type de retour contient une
