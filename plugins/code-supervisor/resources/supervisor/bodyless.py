@@ -10,7 +10,9 @@ _ANNOTATED_LANGS = {"js", "ts"}
 # `throws`, `-> T` ou `where` separent d'une fin de ligne ses parametres de son corps.
 _KEYWORD_LANGS = {"go", "kotlin", "swift"}
 _SEMICOLONLESS_LANGS = _ANNOTATED_LANGS | _KEYWORD_LANGS
-_DECLARATION = re.compile(r"\b(?:func?\s|(?:init|subscript)$)")
+_DECLARATION_WORD = re.compile(r"\bfunc?\s")
+# `init` et `subscript` declarent sans autre mot : le nom qui clot la signature en tient lieu.
+_DECLARING_NAME = re.compile(r"\b(?:init|subscript)$")
 # Ce qui suit les parametres d'une fonction : son corps, son type de retour, sa fleche, ou le `=` d'un
 # corps-expression (accesseur Kotlin `get() = valeur`).
 _BODY_AFTER_PARAMS = re.compile(r"\s*(?:\{|:|=(?!=))")
@@ -20,6 +22,11 @@ _CHAINED_LINE = re.compile(r"\s*\??\.(?!\.)")
 # Un type de retour se poursuit : fin de ligne qui attend une suite, ou ligne suivante qui la donne (`{` compris).
 _UNFINISHED_TYPE = (":", "|", "&", "?", "=>", " extends", " is", " keyof", " typeof")
 _TYPE_CONTINUATION = re.compile(r"\s*(?:[{|&?:.]|=>|(?:extends|is)\b)")
+
+
+def _declares(signature: str) -> bool:
+    """La ligne declare une fonction : aucun appel ne s'ecrit ainsi."""
+    return bool(_DECLARATION_WORD.search(signature) or _DECLARING_NAME.search(signature))
 
 
 def _closing_parenthesis(after: str) -> Optional[int]:
@@ -67,7 +74,7 @@ def lacks_body(lang: str, signature: str, after: str, body_mark: int) -> bool:
 
     `signature` est la ligne jusqu'au nom. Une marque entre les parentheses, ou dans la meme instruction, est
     celle d'un rappel, mesure sous le nom de l'appele."""
-    if lang not in _SEMICOLONLESS_LANGS or (lang in _KEYWORD_LANGS and _DECLARATION.search(signature)):
+    if lang not in _SEMICOLONLESS_LANGS or (lang in _KEYWORD_LANGS and _declares(signature)):
         return False
     closing = _closing_parenthesis(after)
     if closing is None or body_mark < closing:
