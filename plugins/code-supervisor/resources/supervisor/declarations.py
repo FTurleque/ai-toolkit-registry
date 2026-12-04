@@ -29,8 +29,7 @@ _SWIFT_DECLARATION = re.compile(
     r"^[ \t]*(?:\w+[ \t]+)*(?:func[ \t]+\w+|subscript|init(?P<failable>[?!])?)(?=[<(])", re.MULTILINE
 )
 _TYPESCRIPT_FUNCTION = re.compile(
-    r"^[ \t]*(?:(?:export|default|declare|async)[ \t]+)*function\b[ \t]*\*?[ \t]*[A-Za-z_$][\w$]*[ \t]*(?=<)",
-    re.MULTILINE,
+    r"^[ \t]*(?:[a-z]+[ \t]+)*function\b[ \t]*(?:\*[ \t]*)?[\w$]+[ \t]*(?=<)", re.MULTILINE
 )
 # Methode sans mot de declaration : seul son corps la distingue d'un appel instancie.
 _TYPESCRIPT_METHOD = re.compile(
