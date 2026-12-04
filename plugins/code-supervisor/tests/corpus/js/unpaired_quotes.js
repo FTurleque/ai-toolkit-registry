@@ -25,5 +25,6 @@ function unquoteAll(raw) {
 function afterQuotes(userInput) {
   const label = "a \
 suite"
-  return eval(userInput + label)
+  console.log(userInput + label)
+  return label
 }

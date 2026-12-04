@@ -2219,12 +2219,58 @@
  "defaut|tout|js/unpaired_quotes.js": {
   "blocks": [],
   "file": [],
-  "lines": []
+  "lines": [
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    28,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "console.log(userInput + label)",
+    null
+   ]
+  ]
  },
  "defaut|tout|js/unpaired_quotes.tsx": {
   "blocks": [],
   "file": [],
-  "lines": []
+  "lines": [
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    7,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "const half = console.log(userInput) / 2",
+    null
+   ],
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    16,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "http://exemple.invalid\" onClick={() => console.log('onPick')} />",
+    null
+   ],
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    27,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "const filled = console.log(userInput)",
+    null
+   ]
+  ]
  },
  "defaut|tout|kt/ExpressionBodies.kt": {
   "blocks": [],
@@ -5022,12 +5068,58 @@
  "defaut|un_sur_sept|js/unpaired_quotes.js": {
   "blocks": [],
   "file": [],
-  "lines": []
+  "lines": [
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    28,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "console.log(userInput + label)",
+    null
+   ]
+  ]
  },
  "defaut|un_sur_sept|js/unpaired_quotes.tsx": {
   "blocks": [],
   "file": [],
-  "lines": []
+  "lines": [
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    7,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "const half = console.log(userInput) / 2",
+    null
+   ],
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    16,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "http://exemple.invalid\" onClick={() => console.log('onPick')} />",
+    null
+   ],
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    27,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "const filled = console.log(userInput)",
+    null
+   ]
+  ]
  },
  "defaut|un_sur_sept|kt/ExpressionBodies.kt": {
   "blocks": [],
@@ -10940,32 +11032,20 @@
    [
     "afterQuotes",
     25,
-    29,
+    30,
     [
      "userInput"
     ],
     "",
     "function",
     "",
-    4,
-    "0b02ecda"
+    5,
+    "1f2ea614"
    ]
   ],
   "imports": [],
   "naming": [],
-  "security": [
-   [
-    "SEC.EVAL",
-    "CRITICAL",
-    "securite",
-    28,
-    0,
-    "Evaluation dynamique de code.",
-    "8109c6ac",
-    "return eval(userInput + label)",
-    null
-   ]
-  ]
+  "security": []
  },
  "extra|defaut|js/unpaired_quotes.tsx": {
   "function_bugs": [],
@@ -10995,7 +11075,7 @@
     "function",
     "export",
     3,
-    "daed8a74"
+    "ead02eb6"
    ],
    [
     "Upload",
@@ -11008,7 +11088,7 @@
     "function",
     "export",
     6,
-    "a56203f9"
+    "0b8707a2"
    ],
    [
     "fill",
@@ -11034,46 +11114,12 @@
     "function",
     "export",
     3,
-    "be065acb"
+    "004c928e"
    ]
   ],
   "imports": [],
   "naming": [],
-  "security": [
-   [
-    "SEC.EVAL",
-    "CRITICAL",
-    "securite",
-    7,
-    0,
-    "Evaluation dynamique de code.",
-    "8109c6ac",
-    "const half = eval(userInput) / 2",
-    null
-   ],
-   [
-    "SEC.EVAL",
-    "CRITICAL",
-    "securite",
-    16,
-    0,
-    "Evaluation dynamique de code.",
-    "8109c6ac",
-    "http://exemple.invalid\" onClick={() => eval('onPick')} />",
-    null
-   ],
-   [
-    "SEC.EVAL",
-    "CRITICAL",
-    "securite",
-    27,
-    0,
-    "Evaluation dynamique de code.",
-    "8109c6ac",
-    "const filled = eval(userInput)",
-    null
-   ]
-  ]
+  "security": []
  },
  "extra|defaut|kt/ExpressionBodies.kt": {
   "function_bugs": [],
@@ -17851,32 +17897,20 @@
    [
     "afterQuotes",
     25,
-    29,
+    30,
     [
      "userInput"
     ],
     "",
     "function",
     "",
-    4,
-    "0b02ecda"
+    5,
+    "1f2ea614"
    ]
   ],
   "imports": [],
   "naming": [],
-  "security": [
-   [
-    "SEC.EVAL",
-    "CRITICAL",
-    "securite",
-    28,
-    0,
-    "Evaluation dynamique de code.",
-    "8109c6ac",
-    "return eval(userInput + label)",
-    null
-   ]
-  ]
+  "security": []
  },
  "extra|seuils_fonctions|js/unpaired_quotes.tsx": {
   "function_bugs": [],
@@ -17918,7 +17952,7 @@
     "function",
     "export",
     3,
-    "daed8a74"
+    "ead02eb6"
    ],
    [
     "Upload",
@@ -17931,7 +17965,7 @@
     "function",
     "export",
     6,
-    "a56203f9"
+    "0b8707a2"
    ],
    [
     "fill",
@@ -17957,46 +17991,12 @@
     "function",
     "export",
     3,
-    "be065acb"
+    "004c928e"
    ]
   ],
   "imports": [],
   "naming": [],
-  "security": [
-   [
-    "SEC.EVAL",
-    "CRITICAL",
-    "securite",
-    7,
-    0,
-    "Evaluation dynamique de code.",
-    "8109c6ac",
-    "const half = eval(userInput) / 2",
-    null
-   ],
-   [
-    "SEC.EVAL",
-    "CRITICAL",
-    "securite",
-    16,
-    0,
-    "Evaluation dynamique de code.",
-    "8109c6ac",
-    "http://exemple.invalid\" onClick={() => eval('onPick')} />",
-    null
-   ],
-   [
-    "SEC.EVAL",
-    "CRITICAL",
-    "securite",
-    27,
-    0,
-    "Evaluation dynamique de code.",
-    "8109c6ac",
-    "const filled = eval(userInput)",
-    null
-   ]
-  ]
+  "security": []
  },
  "extra|seuils_fonctions|kt/ExpressionBodies.kt": {
   "function_bugs": [],
@@ -22438,19 +22438,7 @@
   "function_quality": [],
   "imports": [],
   "naming": [],
-  "security": [
-   [
-    "SEC.EVAL",
-    "CRITICAL",
-    "securite",
-    28,
-    0,
-    "Evaluation dynamique de code.",
-    "8109c6ac",
-    "return eval(userInput + label)",
-    null
-   ]
-  ]
+  "security": []
  },
  "partial|seuils_fonctions|js/unpaired_quotes.tsx": {
   "function_bugs": [],
@@ -22469,41 +22457,7 @@
   ],
   "imports": [],
   "naming": [],
-  "security": [
-   [
-    "SEC.EVAL",
-    "CRITICAL",
-    "securite",
-    7,
-    0,
-    "Evaluation dynamique de code.",
-    "8109c6ac",
-    "const half = eval(userInput) / 2",
-    null
-   ],
-   [
-    "SEC.EVAL",
-    "CRITICAL",
-    "securite",
-    16,
-    0,
-    "Evaluation dynamique de code.",
-    "8109c6ac",
-    "http://exemple.invalid\" onClick={() => eval('onPick')} />",
-    null
-   ],
-   [
-    "SEC.EVAL",
-    "CRITICAL",
-    "securite",
-    27,
-    0,
-    "Evaluation dynamique de code.",
-    "8109c6ac",
-    "const filled = eval(userInput)",
-    null
-   ]
-  ]
+  "security": []
  },
  "partial|seuils_fonctions|kt/ExpressionBodies.kt": {
   "function_bugs": [],
@@ -26414,7 +26368,19 @@
     null
    ]
   ],
-  "lines": []
+  "lines": [
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    28,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "console.log(userInput + label)",
+    null
+   ]
+  ]
  },
  "seuils_bas|tout|js/unpaired_quotes.tsx": {
   "blocks": [],
@@ -26458,9 +26424,9 @@
     "convention",
     16,
     0,
-    "Ligne de 63 caracteres (seuil 60).",
+    "Ligne de 70 caracteres (seuil 60).",
     "b875b8b0",
-    "http://exemple.invalid\" onClick={() => eval('onPick')} />",
+    "http://exemple.invalid\" onClick={() => console.log('onPick')} />",
     null
    ],
    [
@@ -26475,7 +26441,41 @@
     null
    ]
   ],
-  "lines": []
+  "lines": [
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    7,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "const half = console.log(userInput) / 2",
+    null
+   ],
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    16,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "http://exemple.invalid\" onClick={() => console.log('onPick')} />",
+    null
+   ],
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    27,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "const filled = console.log(userInput)",
+    null
+   ]
+  ]
  },
  "seuils_bas|tout|kt/ExpressionBodies.kt": {
   "blocks": [],
@@ -30165,7 +30165,19 @@
     null
    ]
   ],
-  "lines": []
+  "lines": [
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    28,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "console.log(userInput + label)",
+    null
+   ]
+  ]
  },
  "seuils_bas|un_sur_sept|js/unpaired_quotes.tsx": {
   "blocks": [],
@@ -30198,9 +30210,9 @@
     "convention",
     16,
     0,
-    "Ligne de 63 caracteres (seuil 60).",
+    "Ligne de 70 caracteres (seuil 60).",
     "b875b8b0",
-    "http://exemple.invalid\" onClick={() => eval('onPick')} />",
+    "http://exemple.invalid\" onClick={() => console.log('onPick')} />",
     null
    ],
    [
@@ -30215,7 +30227,41 @@
     null
    ]
   ],
-  "lines": []
+  "lines": [
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    7,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "const half = console.log(userInput) / 2",
+    null
+   ],
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    16,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "http://exemple.invalid\" onClick={() => console.log('onPick')} />",
+    null
+   ],
+   [
+    "BUG.STDOUT",
+    "MINOR",
+    "convention",
+    27,
+    0,
+    "Ecriture sur la sortie standard dans du code de production.",
+    "ce626c7d",
+    "const filled = console.log(userInput)",
+    null
+   ]
+  ]
  },
  "seuils_bas|un_sur_sept|kt/ExpressionBodies.kt": {
   "blocks": [],

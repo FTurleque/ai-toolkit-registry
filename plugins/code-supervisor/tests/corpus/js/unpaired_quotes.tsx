@@ -4,7 +4,7 @@ export function Notice({ limit }: { limit: number }) {
 }
 
 export function afterNotice(userInput: string) {
-  const half = eval(userInput) / 2
+  const half = console.log(userInput) / 2
   return half
 }
 
@@ -13,7 +13,7 @@ export function Upload({ onPick }: { onPick: () => void }) {
   return (
     <input accept="image/png,
       image/*" title="voir
-      http://exemple.invalid" onClick={() => eval('onPick')} />
+      http://exemple.invalid" onClick={() => console.log('onPick')} />
   )
 }
 
@@ -24,6 +24,6 @@ export function fill(template: string) {
 }
 
 export function afterFill(userInput: string) {
-  const filled = eval(userInput)
+  const filled = console.log(userInput)
   return filled
 }
