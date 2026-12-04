@@ -9,9 +9,8 @@ import re
 from dataclasses import dataclass
 from typing import List, Optional, Tuple
 
-from bodyless import closing_parenthesis
 from declarations import parenthesis_after_clause
-from positions import split_top
+from positions import closing_parenthesis, parameters
 
 _BINDING = re.compile(r"[ \t]*(?P<mods>(?:export[ \t]+)?(?:const|let|var))[ \t]+(?P<name>[A-Za-z_$][\w$]*)")
 _ASSIGNMENT = re.compile(r"[ \t]*=(?![=>])")
@@ -73,15 +72,6 @@ def _after_arrow(text: str, closing: int) -> Optional[int]:
     return _after_top_level(text, return_type.end(), "=>") if return_type else None
 
 
-def _parameters(raw: str) -> List[str]:
-    """Parametres de `raw`. Le `>` d'une `=>` (type fonction, valeur par defaut) ne ferme aucune paire."""
-    parts, start = [], 0
-    for masked in split_top(raw.replace("=>", "=_")):
-        parts.append(raw[start:start + len(masked)].strip())
-        start += len(masked) + 1
-    return [part for part in parts if part]
-
-
 def _head(text: str, start: int, generics: bool) -> Optional[Tuple[List[str], int]]:
     """Tete de fonction flechee ecrite en `start` : (parametres, position qui suit sa `=>`), ou None."""
     start = _ASYNC.match(text, start).end()
@@ -96,7 +86,7 @@ def _head(text: str, start: int, generics: bool) -> Optional[Tuple[List[str], in
         return None
     closing = parenthesis + 1 + length
     after = _after_arrow(text, closing)
-    return None if after is None else (_parameters(text[parenthesis + 1:closing]), after)
+    return None if after is None else (parameters(text[parenthesis + 1:closing]), after)
 
 
 def _body_start(text: str, after_arrow: int, generics: bool) -> int:

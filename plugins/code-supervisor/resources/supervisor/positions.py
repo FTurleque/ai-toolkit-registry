@@ -1,38 +1,133 @@
-"""Calculs de position dans le texte nettoye : parametres, accolade fermante, numero de ligne."""
+"""Calculs de position dans le texte nettoye : parametres, parenthese et accolade fermantes, numero de ligne."""
 from __future__ import annotations
 
+import re
 from typing import List, Optional, Tuple
+
+# Ce que lit le decoupage des parametres. Dans `inert`, ni `<` ni `>` n'ouvre ou ne ferme une paire : fleche,
+# decalage, `<=`, canal Go `<-`, comparaison ecrite entre deux blancs.
+_PARAMETER_TOKEN = re.compile(r"(?P<inert>=>|->|<<|<=|<-|(?<=\s)<(?=\s))|[()\[\]{}<>,]")
+_CLOSINGS = {"(": ")", "[": "]", "{": "}", "<": ">"}
+# La fleche d'un rappel, et les paires qui l'eloignent des arguments de l'appel. Les accolades n'en sont pas :
+# un rappel s'ecrit aussi dans un objet d'options.
+_ARGUMENT_TOKEN = re.compile(r"=>|->|[()\[\]]")
+# Debut facultatif d'une fonction passee a un appel, et le nom seul de son parametre (`x =>`).
+_ASYNC = re.compile(r"(?:async\s+(?=[\w$(]))?")
+_NAME = re.compile(r"[\w$]+")
+# Ce qui suit la `)` d'un appel et jamais celle d'une declaration : chainage, argument suivant, fermante.
+_CALL_CONTINUATION = re.compile(r"\s*(?:\?\.|[.,)\]])")
+
+
+def closing_parenthesis(after: str) -> Optional[int]:
+    """Position de la `)` qui ferme la parenthese ouverte juste avant `after`, parentheses echappees ignorees."""
+    depth = 1
+    for position, character in enumerate(after):
+        if character in "()" and after[position - 1:position] != "\\":
+            depth += 1 if character == "(" else -1
+            if depth == 0:
+                return position
+    return None
 
 
 def match_params(sig_text: str) -> Optional[Tuple[List[str], int]]:
     """A partir d'un texte commencant juste apres '(' : retourne (params, index apres ')')."""
-    depth = 1
-    for position, character in enumerate(sig_text):
-        if character in "(<[":
-            depth += 1
-        elif character in ")>]":
-            depth -= 1
-            if depth == 0:
-                params = [part.strip() for part in split_top(sig_text[:position]) if part.strip()]
-                return params, position + 1
-    return None
+    closing = closing_parenthesis(sig_text)
+    return None if closing is None else (parameters(sig_text[:closing]), closing + 1)
+
+
+def parameters(raw: str) -> List[str]:
+    """Parametres de la liste `raw`, sans les blancs ni les elements vides (virgule finale)."""
+    return [part.strip() for part in split_top(raw) if part.strip()]
+
+
+def _abandon_angles(opened: List[Tuple[str, List[int]]]) -> None:
+    """Un `<` reste sans `>` est une comparaison : ses virgules reviennent a la paire qui l'entoure."""
+    while opened[-1][0] == ">":
+        commas = opened.pop()[1]
+        opened[-1][1].extend(commas)
+
+
+def _open_pairs(raw: str) -> List[Tuple[str, List[int]]]:
+    """Paires que `raw` laisse ouvertes, la racine en tete : (fermante attendue, virgules qu'elle entoure). Une
+    fermante sans ouvrante est ignoree."""
+    opened: List[Tuple[str, List[int]]] = [("", [])]    # par paire ouverte : sa fermante, et ses virgules
+    for token in _PARAMETER_TOKEN.finditer(raw):
+        value = token.group()
+        if token.group("inert"):
+            continue
+        if value == ",":
+            opened[-1][1].append(token.start())
+        elif value in _CLOSINGS:
+            opened.append((_CLOSINGS[value], []))
+        else:
+            if value != ">":
+                _abandon_angles(opened)
+            if opened[-1][0] == value:
+                opened.pop()
+    return opened
+
+
+def _top_commas(raw: str) -> List[int]:
+    """Positions des virgules de `raw` qu'aucune paire n'entoure."""
+    opened = _open_pairs(raw)
+    _abandon_angles(opened)
+    return opened[0][1]
+
+
+def _inside_generic(raw: str) -> bool:
+    """`raw` laisse ouvert un `<` : ce qui le suit appartient a des arguments de type."""
+    return any(closing == ">" for closing, _ in _open_pairs(raw))
 
 
 def split_top(raw: str) -> List[str]:
     """Decoupe `raw` aux virgules qu'aucune paire n'entoure."""
-    parts, depth, current = [], 0, []
-    for character in raw:
-        if character in "(<[{":
+    commas = _top_commas(raw)
+    return [raw[start:end] for start, end in zip([0] + [comma + 1 for comma in commas], commas + [len(raw)])]
+
+
+def match_callback(sig_text: str) -> Optional[Tuple[List[str], int]]:
+    """Comme `match_params`, mais arrete a la premiere fleche ecrite parmi les arguments, hors de toute
+    parenthese, de tout crochet et de tout generique : (arguments jusqu'a elle, index qui la suit), ou None sans
+    rappel. La suite, corps du rappel compris, n'est pas lue."""
+    depth = 0
+    for token in _ARGUMENT_TOKEN.finditer(sig_text):
+        value = token.group()
+        if value in ("(", "["):
             depth += 1
-        elif character in ")>]}":
+        elif value in (")", "]"):
             depth -= 1
-        if character == "," and depth == 0:
-            parts.append("".join(current))
-            current = []
-            continue
-        current.append(character)
-    parts.append("".join(current))
-    return parts
+            if depth < 0:
+                return None
+        elif depth == 0 and not _inside_generic(sig_text[:token.start()]):
+            return parameters(sig_text[:token.end()]), token.end()
+    return None
+
+
+def is_arrow_function(argument: str) -> bool:
+    """`argument`, qui s'acheve par une fleche (`=>`, `->`), est lui-meme une fonction passee a un appel : `x =>`,
+    `(a, b) ->`, `async (a): T =>`. Un parametre declare commence par son nom (`ecoute: (a) => void`,
+    `rappel = () => {}`)."""
+    head = argument[_ASYNC.match(argument).end():-2].rstrip()
+    if _NAME.fullmatch(head):
+        return True
+    closing = closing_parenthesis(head[1:]) if head.startswith("(") else None
+    if closing is None:
+        return False
+    annotation = head[closing + 2:].lstrip()    # apres la `)` : rien, ou le type de retour
+    return not annotation or annotation.startswith(":")
+
+
+def signature_readings(sig_text: str) -> List[Tuple[List[str], int]]:
+    """Lectures de la parenthese ouverte juste avant `sig_text`, par ordre de preference : (parametres, index qui
+    les clot).
+
+    Un rappel passe en argument, ou une `)` que suit un chainage, font de la ligne un appel : rien n'est lu
+    au-dela de la fleche du rappel. Sinon la liste entiere, puis le rappel d'un objet d'options."""
+    callback, whole = match_callback(sig_text), match_params(sig_text)
+    if callback and (is_arrow_function(callback[0][-1])
+                     or (whole and _CALL_CONTINUATION.match(sig_text, whole[1]))):
+        return [callback]
+    return [reading for reading in (whole, callback) if reading]
 
 
 def line_offsets(lines: List[str]) -> List[int]:

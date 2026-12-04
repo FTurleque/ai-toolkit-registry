@@ -1,8 +1,11 @@
-"""Langages ou le `;` est facultatif : reconnaitre une signature apparente qu'aucun corps ne suit."""
+"""Situer le corps qui suit une signature apparente, ou reconnaitre qu'aucun ne la suit : le `;` n'est pas
+partout obligatoire."""
 from __future__ import annotations
 
 import re
-from typing import Optional
+from typing import Optional, Tuple
+
+from positions import closing_parenthesis
 
 # Le `:` qui suit les parametres y ouvre un type de retour (ou la branche d'un ternaire).
 _ANNOTATED_LANGS = {"js", "ts"}
@@ -42,21 +45,15 @@ _TYPE_BRACE = {
 }
 _HEADER_WINDOW = 2000   # caracteres examines apres la `)` pour trouver le corps
 
+_BODY_SEARCH_WINDOW = 400   # caracteres examines apres la liste de parametres pour trouver `{`, `;` ou `=>`
+# Corps-expression (Kotlin, Scala) : `= valeur` juste apres les parametres, avec un type de retour eventuel.
+# `= {` ouvre un corps a bloc (Scala) ; `=>` est traite a part.
+_EXPRESSION_BODY = re.compile(r"^\s*(?::[^={;]*)?=(?![=>])\s*(?=[^\s{])")
+
 
 def _declares(signature: str) -> bool:
     """La ligne declare une fonction : aucun appel ne s'ecrit ainsi."""
     return bool(_DECLARATION_WORD.search(signature) or _DECLARING_NAME.search(signature))
-
-
-def closing_parenthesis(after: str) -> Optional[int]:
-    """Position de la `)` qui ferme la parenthese ouverte juste avant `after`, parentheses echappees ignorees."""
-    depth = 1
-    for position, character in enumerate(after):
-        if character in "()" and after[position - 1:position] != "\\":
-            depth += 1 if character == "(" else -1
-            if depth == 0:
-                return position
-    return None
 
 
 def _ends_statement(between: str) -> bool:
@@ -141,3 +138,30 @@ def body_position(lang: str, text: str, closing: int) -> Optional[int]:
         elif character in closings and text[position - 1:position + 1] not in ("=>", "->"):
             depth -= 1
     return None
+
+
+def _body_marks(tail: str) -> Tuple[Optional[int], Optional[int]]:
+    """Positions, dans `tail`, de la `{` et de la `=>` qui precedent tout `;`, ou None."""
+    semi = tail.find(";")
+    brace, arrow = (mark if mark != -1 and (semi == -1 or mark < semi) else None
+                    for mark in (tail.find("{"), tail.find("=>")))
+    return brace, arrow
+
+
+def body_after(lang: str, signature: str, after: str, consumed: int) -> Optional[int]:
+    """Position, dans `after` qui suit `nom(`, de ce qui ouvre le corps place apres les parametres clos en
+    `consumed` : sa `{`, ou le `=` d'un corps tenu sur sa ligne. None : declaration sans corps, ou appel.
+
+    `signature` est la ligne jusqu'au nom."""
+    tail = after[consumed:consumed + _BODY_SEARCH_WINDOW]
+    brace, arrow = _body_marks(tail)
+    mark = arrow if brace is None else brace
+    if mark is not None and lacks_body(lang, signature, after, consumed + mark):
+        return None
+    semi = tail.find(";")
+    # Corps-expression : il n'a pas d'accolade a lui, celle qui suit est a une autre fonction. Un `;` sur la
+    # meme ligne dit autre chose (`= default;`, `= delete;`, `= 0;` en C++) : pas de corps.
+    ends_on_line = semi != -1 and "\n" not in tail[:semi]
+    if _EXPRESSION_BODY.match(tail) and not ends_on_line:
+        return consumed + tail.index("=")
+    return None if mark is None else consumed + mark
