@@ -15,7 +15,7 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 - `<-` (canal Go), `<<`, `<=` et une comparaison écrite entre deux blancs n'ouvrent plus de paire. Une fonction Go à paramètre `<-chan` ou `chan<-`, ou Python à valeur par défaut `1 << 20`, n'était pas vue ou perdait tous ses paramètres.
 - Rust : l'apostrophe d'une durée de vie (`&'a str`) n'est plus prise pour l'ouverture d'un caractère, qui masquait le code jusqu'à l'apostrophe suivante.
 - Un rappel à flèche reste mesuré sous le nom de l'appelé, lu jusqu'à sa flèche. Une comparaison dans un appel (`assertTrue(a >= 0 && b > c,`) n'en fait plus une fonction.
-- Des constats nouveaux peuvent apparaître sur du code inchangé dès qu'il est modifié (fonctions et paramètres enfin lus), d'autres disparaissent avec les fonctions inexistantes. En Go et en Rust, un appel contenant `<`, `<=`, `<<` ou `<-` devant une `{` (`if dansBornes(i < n) {`) est désormais lu comme une fonction, comme tout appel de ce genre (voir les limites connues).
+- Des constats nouveaux peuvent apparaître sur du code inchangé dès qu'il est modifié (fonctions et paramètres enfin lus), d'autres disparaissent avec les fonctions inexistantes. En Go et en Rust, un appel contenant `<`, `<=`, `<<` ou `<-` devant une `{` (`if dansBornes(i < n) {`) est désormais lu comme une fonction, comme tout appel de ce genre (voir les limites connues). En Kotlin, une fonction à paramètre fonction dont le corps-expression court sur plusieurs lignes est comptée sur sa seule première ligne, comme tout corps-expression.
 
 ### Corrigé — `code-supervisor` 1.5.6 : constantes fléchées, annotations Java, extensions Kotlin et noms réservés
 
