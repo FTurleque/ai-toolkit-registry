@@ -9,7 +9,7 @@ La suite `precision` affirme, elle, un résultat attendu : aucun CRITICAL sur du
 
 ```bash
 python plugins/code-supervisor/tests/run_tests.py                # compare le moteur aux références
-python plugins/code-supervisor/tests/run_tests.py --only rules   # une seule suite : manifest, precision, security, hook, rules, install, isolation ou llm
+python plugins/code-supervisor/tests/run_tests.py --only rules   # une seule suite : manifest, precision, duration, security, hook, rules, install, isolation ou llm
 python plugins/code-supervisor/tests/run_tests.py --update       # régénère golden/ après un changement voulu
 python plugins/code-supervisor/tests/run_tests.py --script ~/.claude/hooks/supervisor.py   # moteur installé
 ```
@@ -18,12 +18,13 @@ Aucune dépendance en dehors de Python et de `git`. La CI les rejoue sur Linux. 
 demandent le CLI `claude` et sont ignorées sauf si `SUPERVISOR_CLI_IT=1` ou `SUPERVISOR_LLM_IT=1` (voir plus
 bas) : la CI ne les lance jamais.
 
-## Huit suites
+## Neuf suites
 
 | Suite | Ce qu'elle exerce | Référence |
 |---|---|---|
 | `manifest` | la cohérence de `hooks/hooks.json` avec le README et `install.py` | aucune : assertions |
 | `precision` | le moteur complet sur `precision/`, du code propre : zéro CRITICAL attendu | aucune : assertions |
+| `duration` | la lecture de longues entrées derrière un `<` resté ouvert ou abandonné : les arguments attendus, en moins de 5 s chacune | aucune : assertions |
 | `security` | la frontière de confiance : ce qui n'est pas le projet n'exécute rien et n'est pas lu | aucune : assertions |
 | `hook` | le hook de bout en bout : charge utile sur stdin, sortie sur stdout, dans des dépôts git jetables | `golden/hook_scenarios.json` |
 | `rules` | toutes les règles de détection sur `corpus/` : par ligne, par bloc, par fichier, sécurité, nommage, imports, complexité et bugs par fonction, extraction des fonctions, duplication | `golden/rules.json` |

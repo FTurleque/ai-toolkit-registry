@@ -9,6 +9,13 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Corrigé — `code-supervisor` 1.5.8 : la lecture des paramètres pouvait durer un temps quadratique
+
+- Derrière un `<` écrit sans blancs et resté sans `>` (`i<n`), chaque flèche suivante faisait relire le texte précédent : un appel de 87 Ko portant 8 000 flèches demandait une trentaine de secondes. Il demande désormais quelques centièmes de seconde.
+- De nombreux `<` restés sans `>` puis abandonnés (`a<b,` répété avant une `}` ou une `)`) faisaient recopier leurs virgules à chaque niveau : chaque virgule n'est plus déplacée qu'une fois.
+- Les fonctions et leurs paramètres sont lus comme en 1.5.7.
+- Nouvelle suite de tests `duration`, qui borne la durée de ces lectures.
+
 ### Corrigé — `code-supervisor` 1.5.7 : des paramètres étaient tronqués, fusionnés ou perdus
 
 - Le `>` d'une flèche (`=>`, `->`) ne ferme plus rien : dans `a: (x: number) => void, b: number`, les deux paramètres sont lus, en TypeScript, JavaScript, Kotlin, Swift et Rust, fonctions génériques comprises.
