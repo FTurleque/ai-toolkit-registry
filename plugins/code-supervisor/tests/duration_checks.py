@@ -53,4 +53,8 @@ def problems(engine_dir: str) -> List[str]:
         import positions
     finally:
         sys.path.remove(engine_dir)
-    return [problem for case in _cases() for problem in _problems_of(positions, case)]
+    for case in _cases():
+        found = _problems_of(positions, case)
+        if found:
+            return found    # un moteur lent sur une entree le serait bien davantage sur les suivantes
+    return []
