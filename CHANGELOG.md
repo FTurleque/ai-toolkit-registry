@@ -9,6 +9,13 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Corrigé — `code-supervisor` 1.5.4 : ni appel ni signature sans corps ne sont des fonctions
+
+- En Go, Kotlin et Swift, un appel que ne suit aucun corps (`return sum(i) / len(i)`) ne devient plus une fonction qui s'étend jusqu'à l'accolade suivante, pas plus qu'un bloc `var (` ou `const (` ou une méthode d'interface en Go. Une déclaration `fun`, `func`, `init` ou `subscript` reste lue quelle que soit la place de son accolade, comme un accesseur à corps-expression (`get() = valeur`).
+- En TypeScript, une signature sans corps ni `;` à type de retour (`fermer(): void` dans une interface, surcharge, fichier `.d.ts`) n'est plus lue comme une fonction. Un type de retour écrit sur plusieurs lignes reste suivi de son corps.
+- En JavaScript et TypeScript, l'appel qui précède le `:` d'un ternaire en fin de ligne n'est plus une fonction.
+- Des constats auparavant attribués à ces fonctions disparaissent.
+
 ### Corrigé — `code-supervisor` 1.5.3 : un appel n'est plus pris pour une fonction en JavaScript et TypeScript
 
 - Un appel que ne suit aucun corps (`return sum(items) / items.length`) ne devient plus une fonction qui s'étend sur les instructions suivantes : les mesures de longueur et de complexité et les règles par fonction ne portent plus sur ces fonctions inexistantes.

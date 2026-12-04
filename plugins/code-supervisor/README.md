@@ -336,10 +336,13 @@ Priorite : `log_dir` (configuration utilisateur ou du moteur, chemin libre), pui
   lisent le texte ligne a ligne. Un corps-expression ecrit sur plusieurs lignes (`fun total() = a +` puis
   `b` en Kotlin) n'est compte que sur sa premiere ligne ; un litteral ou un appel coupe sur plusieurs lignes
   n'est vu que morceau par morceau.
-- **Appels et signatures en JavaScript et TypeScript.** Un appel suivi d'une `{` ou d'une `=>` dans la meme
-  instruction (`return creer({`) est lu comme une fonction au nom de l'appele. Une signature sans corps ni `;`
-  a type de retour (`fermer(): void` dans une interface) s'etend jusqu'a l'accolade suivante. En Go, Kotlin et
-  Swift, ou le `;` est facultatif aussi, un appel peut etre pris pour une fonction.
+- **Appels et signatures sans `;`** (JavaScript, TypeScript, Go, Kotlin, Swift). Un appel suivi d'une `{` ou
+  d'une `=>` dans la meme instruction (`return creer({`, `if valide(x) {` en Go et Swift) est lu comme une
+  fonction au nom de l'appele. En TypeScript, une signature sans corps dont le type de retour contient une
+  accolade (`lire(): { code: number }`) est comptee comme une fonction d'une ligne. En Kotlin et Swift, une
+  signature `fun` ou `func` sans corps (interface, protocole) s'etend jusqu'a l'accolade suivante. En Scala et
+  Groovy, un appel peut etre pris pour une fonction. En Swift, `class func` est lu comme une classe : la
+  fonction n'est pas vue.
 - **Litteraux JavaScript et TypeScript.** Les expressions regulieres ne sont pas reconnues. Un guillemet sans
   fermante sur sa ligne n'ouvre pas de chaine ; hors chaine, une barre oblique inverse ne neutralise qu'une
   barre (`/` ou `\`), un guillemet ou un accent grave qui la suit. Une accolade ou un accent grave nus dans une
@@ -408,7 +411,7 @@ code-supervisor/
     │   ├── runner.py            hook, mode manuel, auto-test, etat anti-boucle
     │   ├── model.py             constat, severites, deduplication
     │   ├── source.py            langages, nettoyage, extraction des fonctions, diff git
-    │   ├── js_calls.py          appel ou signature de fonction, en JavaScript et TypeScript sans `;`
+    │   ├── bodyless.py          appel ou signature sans corps, dans les langages a `;` facultatif
     │   ├── line_rules.py        parcours par ligne commun aux regles de securite et de bugs
     │   ├── rules_security.py    secrets, injections, crypto, configuration dangereuse
     │   ├── rules_bugs.py        bugs probables, par ligne, par bloc, par fonction

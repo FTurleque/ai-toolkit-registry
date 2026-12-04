@@ -49,6 +49,11 @@
   "file": [],
   "lines": []
  },
+ "defaut|tout|go/semicolonless_calls.go": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|java/.gradle/UniqueDirCopy.java": {
   "blocks": [],
   "file": [
@@ -2081,6 +2086,11 @@
   "file": [],
   "lines": []
  },
+ "defaut|tout|js/ts/bodyless_signatures.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|js/ts/semicolonless.ts": {
   "blocks": [],
   "file": [],
@@ -2298,6 +2308,11 @@
   "lines": []
  },
  "defaut|tout|kt/Funs.kt": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|tout|kt/SemicolonlessCalls.kt": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -3363,6 +3378,11 @@
   "file": [],
   "lines": []
  },
+ "defaut|tout|swift/SemicolonlessCalls.swift": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|top_level.py": {
   "blocks": [],
   "file": [],
@@ -3424,6 +3444,11 @@
   "lines": []
  },
  "defaut|un_sur_sept|go/methods.go": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|go/semicolonless_calls.go": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -4983,6 +5008,11 @@
   "file": [],
   "lines": []
  },
+ "defaut|un_sur_sept|js/ts/bodyless_signatures.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|un_sur_sept|js/ts/semicolonless.ts": {
   "blocks": [],
   "file": [],
@@ -5167,6 +5197,11 @@
   "lines": []
  },
  "defaut|un_sur_sept|kt/Funs.kt": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|kt/SemicolonlessCalls.kt": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -5970,6 +6005,11 @@
   "lines": []
  },
  "defaut|un_sur_sept|scala/Blocks.scala": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|swift/SemicolonlessCalls.swift": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -7385,6 +7425,79 @@
     "helper"
    ]
   ],
+  "security": []
+ },
+ "extra|defaut|go/semicolonless_calls.go": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "ratio",
+    9,
+    11,
+    [
+     "items []int"
+    ],
+    "",
+    "",
+    "func",
+    2,
+    "1eeb6741"
+   ],
+   [
+    "next",
+    13,
+    15,
+    [
+     "value int"
+    ],
+    "",
+    "",
+    "func",
+    2,
+    "ab2987cb"
+   ],
+   [
+    "publish",
+    17,
+    26,
+    [
+     "queue *Queue"
+    ],
+    "",
+    "",
+    "func",
+    9,
+    "ee2771ff"
+   ],
+   [
+    "spread",
+    29,
+    34,
+    [
+     "first int",
+     "second int"
+    ],
+    "",
+    "",
+    "func",
+    5,
+    "38ed4e67"
+   ],
+   [
+    "Queue.Drain",
+    36,
+    36,
+    [],
+    "Queue",
+    "",
+    "func",
+    0,
+    "e3b0c442"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
   "security": []
  },
  "extra|defaut|java/.gradle/UniqueDirCopy.java": {
@@ -11210,6 +11323,130 @@
     "",
     2,
     "d0d1756f"
+   ],
+   [
+    "choose",
+    53,
+    55,
+    [
+     "items"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "f8548ee0"
+   ],
+   [
+    "afterTernary",
+    57,
+    59,
+    [
+     "a"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "57562f47"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|defaut|js/ts/bodyless_signatures.ts": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "ouvrir",
+    11,
+    13,
+    [
+     "chemin: unknown"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "115ae3bb"
+   ],
+   [
+    "Base.journal",
+    17,
+    19,
+    [
+     "entree: string"
+    ],
+    "Base",
+    "",
+    "protected",
+    2,
+    "0c20385f"
+   ],
+   [
+    "choisir",
+    23,
+    27,
+    [
+     "valeur: string"
+    ],
+    "",
+    "function",
+    "export",
+    4,
+    "b20d9e3f"
+   ],
+   [
+    "charger",
+    29,
+    33,
+    [
+     "cle: string"
+    ],
+    "",
+    "function",
+    "export",
+    4,
+    "9b7f4478"
+   ],
+   [
+    "accolade",
+    35,
+    38,
+    [
+     "cle: string"
+    ],
+    "",
+    "function",
+    "export",
+    3,
+    "dc52d080"
+   ],
+   [
+    "conditionnel",
+    40,
+    44,
+    [
+     "valeur: Valeur"
+    ],
+    "",
+    "function",
+    "export",
+    4,
+    "015b4f6d"
+   ],
+   [
+    "rappel",
+    46,
+    49,
+    [],
+    "",
+    "function",
+    "export",
+    3,
+    "2f3c8004"
    ]
   ],
   "imports": [],
@@ -11710,6 +11947,110 @@
     "fun",
     0,
     "e3b0c442"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|defaut|kt/SemicolonlessCalls.kt": {
+  "function_bugs": [
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    3,
+    5,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "fun ratio(): Int {",
+    "Basket.ratio"
+   ]
+  ],
+  "function_quality": [],
+  "functions": [
+   [
+    "Basket.ratio",
+    3,
+    5,
+    [],
+    "Basket",
+    "",
+    "fun",
+    2,
+    "d1c1c571"
+   ],
+   [
+    "Basket.publish",
+    7,
+    15,
+    [],
+    "Basket",
+    "",
+    "fun",
+    8,
+    "9716b2f0"
+   ],
+   [
+    "Basket.withLock",
+    12,
+    14,
+    [
+     "items"
+    ],
+    "Basket",
+    "",
+    "",
+    2,
+    "27bcd2d5"
+   ],
+   [
+    "Basket.constructor",
+    18,
+    21,
+    [
+     "first: Int"
+    ],
+    "Basket",
+    "",
+    "",
+    3,
+    "9c851220"
+   ],
+   [
+    "Basket.pick",
+    23,
+    26,
+    [
+     "values: List<T>"
+    ],
+    "Basket",
+    "fun <T>",
+    "private suspend",
+    3,
+    "a889a3ab"
+   ],
+   [
+    "get",
+    31,
+    31,
+    [],
+    "",
+    "",
+    "",
+    0,
+    "e3d01afd"
+   ],
+   [
+    "afterAccessor",
+    33,
+    35,
+    [],
+    "",
+    "",
+    "fun",
+    2,
+    "5f0742d0"
    ]
   ],
   "imports": [],
@@ -13122,6 +13463,88 @@
   "naming": [],
   "security": []
  },
+ "extra|defaut|swift/SemicolonlessCalls.swift": {
+  "function_bugs": [
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    3,
+    5,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "func ratio() -> Int {",
+    "Basket.ratio"
+   ]
+  ],
+  "function_quality": [],
+  "functions": [
+   [
+    "Basket.ratio",
+    3,
+    5,
+    [],
+    "Basket",
+    "",
+    "func",
+    2,
+    "d1c1c571"
+   ],
+   [
+    "Basket.publish",
+    7,
+    13,
+    [],
+    "Basket",
+    "",
+    "func",
+    6,
+    "bb47f58c"
+   ],
+   [
+    "Basket.init",
+    16,
+    20,
+    [
+     "items: [Int]"
+    ],
+    "Basket",
+    "",
+    "",
+    4,
+    "bfd69e1f"
+   ],
+   [
+    "Basket.subscript",
+    22,
+    26,
+    [
+     "index: Int"
+    ],
+    "Basket",
+    "",
+    "",
+    4,
+    "83cd6dd7"
+   ],
+   [
+    "Basket.load",
+    28,
+    34,
+    [
+     "source: String"
+    ],
+    "Basket",
+    "mutating func",
+    "",
+    6,
+    "d1b5dcc6"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|defaut|top_level.py": {
   "function_bugs": [],
   "function_quality": [],
@@ -13637,6 +14060,91 @@
     "helper"
    ]
   ],
+  "security": []
+ },
+ "extra|seuils_fonctions|go/semicolonless_calls.go": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    17,
+    26,
+    "publish fait 9 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "func publish(queue *Queue) {",
+    "publish"
+   ]
+  ],
+  "functions": [
+   [
+    "ratio",
+    9,
+    11,
+    [
+     "items []int"
+    ],
+    "",
+    "",
+    "func",
+    2,
+    "1eeb6741"
+   ],
+   [
+    "next",
+    13,
+    15,
+    [
+     "value int"
+    ],
+    "",
+    "",
+    "func",
+    2,
+    "ab2987cb"
+   ],
+   [
+    "publish",
+    17,
+    26,
+    [
+     "queue *Queue"
+    ],
+    "",
+    "",
+    "func",
+    9,
+    "ee2771ff"
+   ],
+   [
+    "spread",
+    29,
+    34,
+    [
+     "first int",
+     "second int"
+    ],
+    "",
+    "",
+    "func",
+    5,
+    "38ed4e67"
+   ],
+   [
+    "Queue.Drain",
+    36,
+    36,
+    [],
+    "Queue",
+    "",
+    "func",
+    0,
+    "e3b0c442"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
   "security": []
  },
  "extra|seuils_fonctions|java/.gradle/UniqueDirCopy.java": {
@@ -18450,6 +18958,130 @@
     "",
     2,
     "d0d1756f"
+   ],
+   [
+    "choose",
+    53,
+    55,
+    [
+     "items"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "f8548ee0"
+   ],
+   [
+    "afterTernary",
+    57,
+    59,
+    [
+     "a"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "57562f47"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|seuils_fonctions|js/ts/bodyless_signatures.ts": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "ouvrir",
+    11,
+    13,
+    [
+     "chemin: unknown"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "115ae3bb"
+   ],
+   [
+    "Base.journal",
+    17,
+    19,
+    [
+     "entree: string"
+    ],
+    "Base",
+    "",
+    "protected",
+    2,
+    "0c20385f"
+   ],
+   [
+    "choisir",
+    23,
+    27,
+    [
+     "valeur: string"
+    ],
+    "",
+    "function",
+    "export",
+    4,
+    "b20d9e3f"
+   ],
+   [
+    "charger",
+    29,
+    33,
+    [
+     "cle: string"
+    ],
+    "",
+    "function",
+    "export",
+    4,
+    "9b7f4478"
+   ],
+   [
+    "accolade",
+    35,
+    38,
+    [
+     "cle: string"
+    ],
+    "",
+    "function",
+    "export",
+    3,
+    "dc52d080"
+   ],
+   [
+    "conditionnel",
+    40,
+    44,
+    [
+     "valeur: Valeur"
+    ],
+    "",
+    "function",
+    "export",
+    4,
+    "015b4f6d"
+   ],
+   [
+    "rappel",
+    46,
+    49,
+    [],
+    "",
+    "function",
+    "export",
+    3,
+    "2f3c8004"
    ]
   ],
   "imports": [],
@@ -19030,6 +19662,122 @@
     "fun",
     0,
     "e3b0c442"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|seuils_fonctions|kt/SemicolonlessCalls.kt": {
+  "function_bugs": [
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    3,
+    5,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "fun ratio(): Int {",
+    "Basket.ratio"
+   ]
+  ],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    7,
+    15,
+    "Basket.publish fait 8 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "fun publish() {",
+    "Basket.publish"
+   ]
+  ],
+  "functions": [
+   [
+    "Basket.ratio",
+    3,
+    5,
+    [],
+    "Basket",
+    "",
+    "fun",
+    2,
+    "d1c1c571"
+   ],
+   [
+    "Basket.publish",
+    7,
+    15,
+    [],
+    "Basket",
+    "",
+    "fun",
+    8,
+    "9716b2f0"
+   ],
+   [
+    "Basket.withLock",
+    12,
+    14,
+    [
+     "items"
+    ],
+    "Basket",
+    "",
+    "",
+    2,
+    "27bcd2d5"
+   ],
+   [
+    "Basket.constructor",
+    18,
+    21,
+    [
+     "first: Int"
+    ],
+    "Basket",
+    "",
+    "",
+    3,
+    "9c851220"
+   ],
+   [
+    "Basket.pick",
+    23,
+    26,
+    [
+     "values: List<T>"
+    ],
+    "Basket",
+    "fun <T>",
+    "private suspend",
+    3,
+    "a889a3ab"
+   ],
+   [
+    "get",
+    31,
+    31,
+    [],
+    "",
+    "",
+    "",
+    0,
+    "e3d01afd"
+   ],
+   [
+    "afterAccessor",
+    33,
+    35,
+    [],
+    "",
+    "",
+    "fun",
+    2,
+    "5f0742d0"
    ]
   ],
   "imports": [],
@@ -20749,6 +21497,111 @@
   "naming": [],
   "security": []
  },
+ "extra|seuils_fonctions|swift/SemicolonlessCalls.swift": {
+  "function_bugs": [
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    3,
+    5,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "func ratio() -> Int {",
+    "Basket.ratio"
+   ]
+  ],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    7,
+    13,
+    "Basket.publish fait 6 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "func publish() {",
+    "Basket.publish"
+   ],
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    28,
+    34,
+    "Basket.load fait 6 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "mutating func load(source: String)",
+    "Basket.load"
+   ]
+  ],
+  "functions": [
+   [
+    "Basket.ratio",
+    3,
+    5,
+    [],
+    "Basket",
+    "",
+    "func",
+    2,
+    "d1c1c571"
+   ],
+   [
+    "Basket.publish",
+    7,
+    13,
+    [],
+    "Basket",
+    "",
+    "func",
+    6,
+    "bb47f58c"
+   ],
+   [
+    "Basket.init",
+    16,
+    20,
+    [
+     "items: [Int]"
+    ],
+    "Basket",
+    "",
+    "",
+    4,
+    "bfd69e1f"
+   ],
+   [
+    "Basket.subscript",
+    22,
+    26,
+    [
+     "index: Int"
+    ],
+    "Basket",
+    "",
+    "",
+    4,
+    "83cd6dd7"
+   ],
+   [
+    "Basket.load",
+    28,
+    34,
+    [
+     "source: String"
+    ],
+    "Basket",
+    "mutating func",
+    "",
+    6,
+    "d1b5dcc6"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|seuils_fonctions|top_level.py": {
   "function_bugs": [],
   "function_quality": [],
@@ -21003,6 +21856,25 @@
     "helper"
    ]
   ],
+  "security": []
+ },
+ "partial|seuils_fonctions|go/semicolonless_calls.go": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    17,
+    26,
+    "publish fait 9 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "func publish(queue *Queue) {",
+    "publish"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
   "security": []
  },
  "partial|seuils_fonctions|java/.gradle/UniqueDirCopy.java": {
@@ -23314,6 +24186,13 @@
   "naming": [],
   "security": []
  },
+ "partial|seuils_fonctions|js/ts/bodyless_signatures.ts": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "partial|seuils_fonctions|js/ts/semicolonless.ts": {
   "function_bugs": [],
   "function_quality": [],
@@ -23446,6 +24325,25 @@
  "partial|seuils_fonctions|kt/Funs.kt": {
   "function_bugs": [],
   "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "partial|seuils_fonctions|kt/SemicolonlessCalls.kt": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    7,
+    15,
+    "Basket.publish fait 8 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "fun publish() {",
+    "Basket.publish"
+   ]
+  ],
   "imports": [],
   "naming": [],
   "security": []
@@ -24336,6 +25234,36 @@
   "naming": [],
   "security": []
  },
+ "partial|seuils_fonctions|swift/SemicolonlessCalls.swift": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    7,
+    13,
+    "Basket.publish fait 6 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "func publish() {",
+    "Basket.publish"
+   ],
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    28,
+    34,
+    "Basket.load fait 6 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "mutating func load(source: String)",
+    "Basket.load"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "partial|seuils_fonctions|top_level.py": {
   "function_bugs": [],
   "function_quality": [],
@@ -24518,6 +25446,23 @@
     "Ligne de 69 caracteres (seuil 60).",
     "b875b8b0",
     "func (s Server) Handle(request string, retries int) (string, error) {",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|tout|go/semicolonless_calls.go": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    3,
+    0,
+    "Ligne de 85 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Sans point-virgule : un appel ou une signature d'interface n'est pas une fonction.",
     null
    ]
   ],
@@ -27141,6 +28086,45 @@
   ],
   "lines": []
  },
+ "seuils_bas|tout|js/ts/bodyless_signatures.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 78 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Signatures sans corps ni `;`, a type de retour : aucune n'est une fonction.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    22,
+    0,
+    "Ligne de 81 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Fonctions reelles a type de retour sur plusieurs lignes : toutes restent vues.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    40,
+    0,
+    "Ligne de 67 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function conditionnel(valeur: Valeur): Valeur extends string",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|tout|js/ts/semicolonless.ts": {
   "blocks": [],
   "file": [
@@ -27552,6 +28536,23 @@
  "seuils_bas|tout|kt/Funs.kt": {
   "blocks": [],
   "file": [],
+  "lines": []
+ },
+ "seuils_bas|tout|kt/SemicolonlessCalls.kt": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    29,
+    0,
+    "Ligne de 83 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Accesseurs a corps-expression : ni `fun`, ni accolade, et ce sont des fonctions.",
+    null
+   ]
+  ],
   "lines": []
  },
  "seuils_bas|tout|limitdup/Filler.java": {
@@ -28850,6 +29851,11 @@
   "file": [],
   "lines": []
  },
+ "seuils_bas|tout|swift/SemicolonlessCalls.swift": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "seuils_bas|tout|top_level.py": {
   "blocks": [],
   "file": [
@@ -29026,6 +30032,23 @@
     "Ligne de 69 caracteres (seuil 60).",
     "b875b8b0",
     "func (s Server) Handle(request string, retries int) (string, error) {",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|go/semicolonless_calls.go": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    3,
+    0,
+    "Ligne de 85 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Sans point-virgule : un appel ou une signature d'interface n'est pas une fonction.",
     null
    ]
   ],
@@ -31072,6 +32095,34 @@
   ],
   "lines": []
  },
+ "seuils_bas|un_sur_sept|js/ts/bodyless_signatures.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 78 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Signatures sans corps ni `;`, a type de retour : aucune n'est une fonction.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    22,
+    0,
+    "Ligne de 81 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Fonctions reelles a type de retour sur plusieurs lignes : toutes restent vues.",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|un_sur_sept|js/ts/semicolonless.ts": {
   "blocks": [],
   "file": [
@@ -31417,6 +32468,23 @@
  "seuils_bas|un_sur_sept|kt/Funs.kt": {
   "blocks": [],
   "file": [],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|kt/SemicolonlessCalls.kt": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    29,
+    0,
+    "Ligne de 83 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Accesseurs a corps-expression : ni `fun`, ni accolade, et ce sont des fonctions.",
+    null
+   ]
+  ],
   "lines": []
  },
  "seuils_bas|un_sur_sept|limitdup/Filler.java": {
@@ -32388,6 +33456,11 @@
   "lines": []
  },
  "seuils_bas|un_sur_sept|scala/Blocks.scala": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|swift/SemicolonlessCalls.swift": {
   "blocks": [],
   "file": [],
   "lines": []

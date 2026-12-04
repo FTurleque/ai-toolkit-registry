@@ -18,7 +18,7 @@ import sys
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Set, Tuple
 
-from js_calls import is_call_without_body
+from bodyless import lacks_body
 
 C_FAMILY = {
     ".java": "java", ".kt": "kotlin", ".kts": "kotlin", ".scala": "scala",
@@ -660,7 +660,7 @@ def _function_from_signature(sf: SourceFile, text: str, offsets: List[int], i: i
     tail = after[consumed:consumed + _BODY_SEARCH_WINDOW]
     brace, arrow = _body_marks(tail)
     mark = arrow if brace is None else brace
-    if mark is not None and sf.lang in _JAVASCRIPT_LANGS and is_call_without_body(after, consumed + mark):
+    if mark is not None and lacks_body(sf.lang, match.string[:match.end("name")], after, consumed + mark):
         return None
     semi = tail.find(";")
     returns = (match.group("ret") or "").strip()
