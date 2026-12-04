@@ -1,6 +1,6 @@
 // Sans point-virgule : appels et signatures TypeScript.
 export function total(lines: number[]): number {
-  return round(lines.reduce(add, 0))
+  return round(sumOf(lines))
 }
 
 export function each(visit: (line: string) => void, lines: string[]) {

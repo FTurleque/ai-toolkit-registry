@@ -640,6 +640,14 @@ def _line_offsets(lines: List[str]) -> List[int]:
     return offsets
 
 
+def _body_marks(tail: str) -> Tuple[Optional[int], Optional[int]]:
+    """Positions, dans `tail`, de la `{` et de la `=>` qui precedent tout `;`, ou None."""
+    semi = tail.find(";")
+    brace, arrow = (mark if mark != -1 and (semi == -1 or mark < semi) else None
+                    for mark in (tail.find("{"), tail.find("=>")))
+    return brace, arrow
+
+
 def _function_from_signature(sf: SourceFile, text: str, offsets: List[int], i: int, match, owner: str) -> Optional[Function]:
     """Fonction dont la signature (reconnue par `match`) commence a la ligne i, ou None : declaration sans corps,
     ou appel."""
@@ -650,13 +658,11 @@ def _function_from_signature(sf: SourceFile, text: str, offsets: List[int], i: i
         return None
     params, consumed = parsed
     tail = after[consumed:consumed + _BODY_SEARCH_WINDOW]
-    # corps = accolade ouvrante avant tout ';'
-    brace, semi, arrow = tail.find("{"), tail.find(";"), tail.find("=>")
-    has_block = brace != -1 and (semi == -1 or brace < semi)
-    has_arrow = arrow != -1 and (semi == -1 or arrow < semi)
-    if sf.lang in _JAVASCRIPT_LANGS and (has_block or has_arrow) and is_call_without_body(
-            after, consumed + (brace if has_block else arrow)):
+    brace, arrow = _body_marks(tail)
+    mark = arrow if brace is None else brace
+    if mark is not None and sf.lang in _JAVASCRIPT_LANGS and is_call_without_body(after, consumed + mark):
         return None
+    semi = tail.find(";")
     returns = (match.group("ret") or "").strip()
     modifiers = (match.group("mods") or "").strip()
     # Corps-expression : il n'a pas d'accolade a lui, celle qui suit est a une autre fonction. Un `;` sur la
@@ -667,7 +673,7 @@ def _function_from_signature(sf: SourceFile, text: str, offsets: List[int], i: i
             name=match.group("name"), start=i + 1, end=i + 1, params=params,
             body=[clean[i]], owner=owner, returns=returns, modifiers=modifiers,
         )
-    if has_block:
+    if brace is not None:
         end_abs = _match_brace(text, offsets[i] + match.end() + consumed + brace)
         start_line = i + 1
         end_line = _line_of(offsets, end_abs) if end_abs else min(len(clean), i + 1)
@@ -675,7 +681,7 @@ def _function_from_signature(sf: SourceFile, text: str, offsets: List[int], i: i
             name=match.group("name"), start=start_line, end=end_line, params=params,
             body=clean[start_line:end_line], owner=owner, returns=returns, modifiers=modifiers,
         )
-    if has_arrow:
+    if arrow is not None:
         return Function(
             name=match.group("name"), start=i + 1, end=i + 1, params=params,
             body=[clean[i]], owner=owner, returns=returns, modifiers=modifiers,
