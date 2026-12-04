@@ -343,14 +343,23 @@ Priorite : `log_dir` (configuration utilisateur ou du moteur, chemin libre), pui
   signature `fun` ou `func` sans corps (interface, protocole) s'etend jusqu'a l'accolade suivante. En Scala et
   Groovy, un appel peut etre pris pour une fonction. En Swift, `class func` est lu comme une classe : la
   fonction n'est pas vue.
-- **Formes de declaration non vues.** En JavaScript et TypeScript, une fonction flechee affectee a un nom
-  (`const doubler = (valeur) => {`) n'est jamais lue, generique ou non. Une fonction generique est lue en Go,
-  Swift et TypeScript (`function` et methodes), pas en C# ni en Rust. Annotations sur la ligne de la
-  declaration : lues en Kotlin devant `fun`, pas en Java (`@Override public ...`), en Swift (`@objc func`)
-  ni en TypeScript. En Kotlin, une fonction d'extension (`fun String.nom(`) ou au nom entre accents graves
-  n'est pas vue. Une fonction generique, un `init?` ou une declaration annotee n'est lue qu'avec son corps.
-  Sans parametres de type, un type de retour TypeScript qui contient une accolade avant le corps
-  (`? { code: number }`) arrete la fonction a cette accolade.
+- **Formes de declaration non vues.** En JavaScript et TypeScript, une fonction affectee n'est lue que sous la
+  forme d'une constante ou d'une variable flechee (`const`, `let`, `var`) : ni `const f = function () {`, ni
+  propriete flechee de classe ou d'objet (`traiter = (evenement) => {`). Une fleche sans accolades dont la
+  premiere ligne s'acheve sur une ouvrante (`=> (`, `=> envoyer({`) va jusqu'a la fermante de cette paire ; sinon
+  elle est lue jusqu'a cette seule ligne (chaine d'appels ou ternaire poursuivis ensuite). Une fonction generique
+  est lue en Go, Swift et TypeScript, pas en C# ni en Rust. Annotations sur la ligne de la declaration : lues en
+  Java et, devant `fun`, en Kotlin, pas en Swift (`@objc func`), en TypeScript, ni quand leurs arguments courent
+  sur plusieurs lignes. Une methode Java generique sans modificateur (`<T> T lire(`), une definition C++
+  qualifiee (`Classe::methode(`) et un nom Kotlin entre accents graves ne sont pas vus. Une fonction generique,
+  un `init?`, une extension Kotlin ou une declaration annotee n'est lue qu'avec son corps. Sans parametres de
+  type, un type de retour TypeScript qui contient une accolade avant le corps (`? { code: number }`) arrete la
+  fonction a cette accolade.
+- **Noms partages avec un mot-cle.** Une fonction nommee `match`, `and`, `or`, `assert` ou `lambda` n'est lue que
+  si sa ligne la declare : mot `fun`, `func`, `fn`, `def` ou `function`, obligatoire en Go, Kotlin, PHP, Rust,
+  Scala et Swift ; ailleurs un type ou un modificateur devant le nom, et son corps. En Go, JavaScript, Kotlin,
+  Swift et TypeScript, une signature de ce nom sans corps n'est pas lue. Une methode JavaScript ou TypeScript de
+  ce nom ouvre son accolade ou son type de retour sur la ligne de la `)`.
 - **Litteraux JavaScript et TypeScript.** Les expressions regulieres ne sont pas reconnues. Un guillemet sans
   fermante sur sa ligne n'ouvre pas de chaine ; hors chaine, une barre oblique inverse ne neutralise qu'une
   barre (`/` ou `\`), un guillemet ou un accent grave qui la suit. Une accolade ou un accent grave nus dans une
@@ -395,6 +404,7 @@ Priorite : `log_dir` (configuration utilisateur ou du moteur, chemin libre), pui
 | Chaine de bout en bout avec la couche modele | suite `llm`, vrai CLI et `haiku` : bug detecte, diff propre sans CRITICAL, session absente, delai depasse et sortie non JSON sans blocage |
 | Frontiere de confiance | suite `security` : depots jetables a temoins inoffensifs, aucun temoin execute. Suite `isolation`, Windows et Claude Code 2.1.292 : rien du depot relu n'est charge par le relecteur |
 | Fonctions generiques en Go et TypeScript | 341 extractions TypeScript ajoutees, toutes aux bornes du compilateur TypeScript ; 189 extractions Go aux bornes que donne la mise en forme `gofmt`. Swift : verifie sur le corpus seulement |
+| Constantes flechees, annotations Java, extensions Kotlin | 12 871 extractions JavaScript et TypeScript ajoutees, comparees au compilateur TypeScript : toutes des fonctions reelles, 12 640 aux bornes exactes, aucune fin au-dela de la fin reelle. 1 953 extractions Java, toutes exactes selon `javac` |
 | CRITICAL en usage reel (526 passes, trois projets) | 67 constats distincts relus : faux positifs corriges dans six motifs, cas de corpus pour chacun |
 | Justesse des CRITICAL | suite `precision` : aucun CRITICAL sur 8 fichiers propres en six langages |
 | Extraction des fonctions JavaScript et TypeScript sans `;` | 212 fichiers `.js`, `.mjs` et `.ts` d'un projet, compares au compilateur TypeScript : aucune fonction nommee perdue, 95 % des extractions aux bornes exactes. `.jsx` et `.tsx` : non verifies sur du code reel |
@@ -421,7 +431,9 @@ code-supervisor/
     │   ├── model.py             constat, severites, deduplication
     │   ├── source.py            langages, nettoyage, extraction des fonctions, diff git
     │   ├── bodyless.py          appel ou signature sans corps, dans les langages a `;` facultatif
-    │   ├── declarations.py      parametres de type, `init?` et annotations qui cachent une declaration
+    │   ├── declarations.py      parametres de type, `init?`, annotations et recepteurs qui cachent une declaration
+    │   ├── arrows.py            constantes flechees JavaScript et TypeScript
+    │   ├── reserved_names.py    fonctions dont le nom est aussi un mot-cle ou un appel courant
     │   ├── positions.py         parametres, accolade fermante, numero de ligne
     │   ├── line_rules.py        parcours par ligne commun aux regles de securite et de bugs
     │   ├── rules_security.py    secrets, injections, crypto, configuration dangereuse

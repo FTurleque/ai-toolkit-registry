@@ -7246,6 +7246,32 @@
   "function_quality": [],
   "functions": [
    [
+    "match",
+    1,
+    3,
+    [
+     "const char* motif"
+    ],
+    "",
+    "bool",
+    "",
+    2,
+    "584f54ec"
+   ],
+   [
+    "lambda",
+    5,
+    7,
+    [
+     "int valeur"
+    ],
+    "",
+    "unsigned int",
+    "static",
+    2,
+    "707cabac"
+   ],
+   [
     "combiner",
     9,
     18,
@@ -8791,7 +8817,78 @@
  "extra|defaut|java/InlineAnnotations.java": {
   "function_bugs": [],
   "function_quality": [],
-  "functions": [],
+  "functions": [
+   [
+    "InlineAnnotations.toString",
+    4,
+    6,
+    [],
+    "InlineAnnotations",
+    "String",
+    "public",
+    2,
+    "64c5850e"
+   ],
+   [
+    "InlineAnnotations.verifierTotal",
+    8,
+    10,
+    [],
+    "InlineAnnotations",
+    "void",
+    "",
+    2,
+    "b3542e82"
+   ],
+   [
+    "InlineAnnotations.convertir",
+    12,
+    14,
+    [
+     "Object source"
+    ],
+    "InlineAnnotations",
+    "static <T> List<T>",
+    "private",
+    2,
+    "480b5a1a"
+   ],
+   [
+    "InlineAnnotations.horloge",
+    16,
+    18,
+    [],
+    "InlineAnnotations",
+    "Clock",
+    "public",
+    2,
+    "8181c156"
+   ],
+   [
+    "InlineAnnotations.repondre",
+    20,
+    22,
+    [
+     "@PathVariable(\"__\") String id"
+    ],
+    "InlineAnnotations",
+    "String",
+    "public",
+    2,
+    "4e9dd9ba"
+   ],
+   [
+    "InlineAnnotations.fermer",
+    24,
+    27,
+    [],
+    "InlineAnnotations",
+    "void",
+    "public synchronized",
+    3,
+    "217d364f"
+   ]
+  ],
   "imports": [],
   "naming": [],
   "security": []
@@ -8911,6 +9008,58 @@
   "function_bugs": [],
   "function_quality": [],
   "functions": [
+   [
+    "KeywordNames.match",
+    4,
+    6,
+    [
+     "String candidat"
+    ],
+    "KeywordNames",
+    "boolean",
+    "public",
+    2,
+    "cf68d285"
+   ],
+   [
+    "KeywordNames.and",
+    8,
+    10,
+    [
+     "KeywordNames autre"
+    ],
+    "KeywordNames",
+    "KeywordNames",
+    "",
+    2,
+    "464fa7e5"
+   ],
+   [
+    "KeywordNames.or",
+    12,
+    14,
+    [
+     "KeywordNames autre"
+    ],
+    "KeywordNames",
+    "KeywordNames",
+    "",
+    2,
+    "c1b8e6d4"
+   ],
+   [
+    "KeywordNames.lambda",
+    16,
+    18,
+    [
+     "int valeur"
+    ],
+    "KeywordNames",
+    "void",
+    "static",
+    2,
+    "0e0b935b"
+   ],
    [
     "KeywordNames.controler",
     22,
@@ -10871,6 +11020,19 @@
     "a15bb346"
    ],
    [
+    "arrow",
+    5,
+    5,
+    [
+     "c"
+    ],
+    "",
+    "",
+    "const",
+    0,
+    "66d52dc3"
+   ],
+   [
     "Widget.render",
     10,
     10,
@@ -10998,7 +11160,178 @@
  "extra|defaut|js/arrow_constants.js": {
   "function_bugs": [],
   "function_quality": [],
-  "functions": [],
+  "functions": [
+   [
+    "doubler",
+    2,
+    4,
+    [
+     "valeur"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "63564b12"
+   ],
+   [
+    "charger",
+    6,
+    8,
+    [
+     "adresse"
+    ],
+    "",
+    "",
+    "export const",
+    2,
+    "55e1d846"
+   ],
+   [
+    "unSeul",
+    10,
+    12,
+    [
+     "valeur"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "44804f7a"
+   ],
+   [
+    "surPlusieursLignes",
+    14,
+    19,
+    [
+     "gauche",
+     "droite"
+    ],
+    "",
+    "",
+    "let",
+    5,
+    "5c6ae40b"
+   ],
+   [
+    "avecDefaut",
+    21,
+    23,
+    [
+     "fabrique = () => 1",
+     "suivant"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "d5c966fd"
+   ],
+   [
+    "court",
+    25,
+    25,
+    [
+     "gauche",
+     "droite"
+    ],
+    "",
+    "",
+    "const",
+    0,
+    "fba06f2e"
+   ],
+   [
+    "memoriser",
+    27,
+    29,
+    [
+     "cle"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "7076eb5c"
+   ],
+   [
+    "Carte",
+    31,
+    35,
+    [
+     "{ titre }"
+    ],
+    "",
+    "",
+    "const",
+    4,
+    "5fca64d0"
+   ],
+   [
+    "surLaLigneSuivante",
+    37,
+    40,
+    [
+     "valeur"
+    ],
+    "",
+    "",
+    "const",
+    3,
+    "a5ca32b4"
+   ],
+   [
+    "vide",
+    54,
+    54,
+    [],
+    "",
+    "",
+    "const",
+    0,
+    "e3b0c442"
+   ],
+   [
+    "tripler",
+    57,
+    57,
+    [
+     "valeur"
+    ],
+    "",
+    "",
+    "const",
+    0,
+    "2d5305e8"
+   ],
+   [
+    "nettoyer",
+    60,
+    60,
+    [
+     "texte"
+    ],
+    "",
+    "",
+    "const",
+    0,
+    "11ab98ba"
+   ],
+   [
+    "publier",
+    64,
+    66,
+    [
+     "message"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "0a7d9073"
+   ]
+  ],
   "imports": [],
   "naming": [],
   "security": []
@@ -11410,6 +11743,71 @@
   "function_quality": [],
   "functions": [
    [
+    "Selecteur.match",
+    2,
+    4,
+    [
+     "chemin"
+    ],
+    "Selecteur",
+    "",
+    "",
+    2,
+    "c83fb01a"
+   ],
+   [
+    "Selecteur.and",
+    6,
+    8,
+    [
+     "autre"
+    ],
+    "Selecteur",
+    "",
+    "",
+    2,
+    "7fc62539"
+   ],
+   [
+    "Selecteur.or",
+    10,
+    12,
+    [
+     "autre"
+    ],
+    "Selecteur",
+    "",
+    "static",
+    2,
+    "7fc62539"
+   ],
+   [
+    "Selecteur.assert",
+    14,
+    16,
+    [
+     "condition"
+    ],
+    "Selecteur",
+    "",
+    "async",
+    2,
+    "33b5298c"
+   ],
+   [
+    "lambda",
+    19,
+    21,
+    [
+     "valeur"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "44804f7a"
+   ],
+   [
     "verifier",
     25,
     33,
@@ -11638,6 +12036,19 @@
     "",
     9,
     "971cfd54"
+   ],
+   [
+    "later",
+    22,
+    22,
+    [
+     "value"
+    ],
+    "",
+    "",
+    "const",
+    0,
+    "6a992e9a"
    ],
    [
     "onSeparateLine",
@@ -11934,9 +12345,162 @@
  "extra|defaut|js/types/ArrowConstants.ts": {
   "function_bugs": [],
   "function_quality": [],
-  "functions": [],
+  "functions": [
+   [
+    "doubler",
+    1,
+    3,
+    [
+     "valeur: number"
+    ],
+    "",
+    "",
+    "export const",
+    2,
+    "63564b12"
+   ],
+   [
+    "traiter",
+    5,
+    7,
+    [
+     "evenement"
+    ],
+    "",
+    "",
+    "export const",
+    2,
+    "7ee26403"
+   ],
+   [
+    "identite",
+    9,
+    11,
+    [
+     "valeur: Valeur"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "44804f7a"
+   ],
+   [
+    "filtrer",
+    13,
+    15,
+    [
+     "entrees: Entree[]"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "950633a4"
+   ],
+   [
+    "estTexte",
+    17,
+    19,
+    [
+     "valeur: unknown"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "f53b1496"
+   ],
+   [
+    "lireCode",
+    21,
+    23,
+    [],
+    "",
+    "",
+    "export const",
+    2,
+    "604dcc1f"
+   ],
+   [
+    "relier",
+    25,
+    27,
+    [
+     "suite"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "81d8f300"
+   ],
+   [
+    "annoncer",
+    29,
+    31,
+    [
+     "rappel: (code: number) => void",
+     "code: number"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "2f3e885b"
+   ],
+   [
+    "signaler",
+    42,
+    45,
+    [
+     "message: string"
+    ],
+    "",
+    "",
+    "const",
+    3,
+    "54ca7590"
+   ],
+   [
+    "Recherche.or",
+    56,
+    56,
+    [
+     "autre: Recherche"
+    ],
+    "Recherche",
+    "",
+    "",
+    0,
+    "e3b0c442"
+   ]
+  ],
   "imports": [],
-  "naming": [],
+  "naming": [
+   [
+    "NAM.VAGUE_METHOD",
+    "MAJOR",
+    "nommage",
+    5,
+    0,
+    "La methode `traiter` a un nom qui ne decrit pas son effet.",
+    "f6dd48f9",
+    "export const traiter: Gestionnaire<Evenement> = async (evenement) => {",
+    "traiter"
+   ],
+   [
+    "NAM.VAGUE_VERB",
+    "MAJOR",
+    "nommage",
+    5,
+    0,
+    "La methode `traiter` utilise un verbe passe-partout.",
+    "e7e5486f",
+    "export const traiter: Gestionnaire<Evenement> = async (evenement) => {",
+    "traiter"
+   ]
+  ],
   "security": []
  },
  "extra|defaut|js/types/Generics.ts": {
@@ -12494,17 +13058,123 @@
   "function_quality": [],
   "functions": [
    [
-    "fun",
-    19,
-    21,
+    "abreger",
+    1,
+    3,
     [
-     "(Int) -"
+     "taille: Int"
     ],
     "",
     "",
+    "fun",
+    2,
+    "3d15b6b3"
+   ],
+   [
+    "second",
+    5,
+    7,
+    [],
     "",
+    "",
+    "private fun",
+    2,
+    "0146a23c"
+   ],
+   [
+    "cumuler",
+    9,
+    9,
+    [],
+    "",
+    "",
+    "fun",
+    0,
+    "89840c99"
+   ],
+   [
+    "ouZero",
+    11,
+    13,
+    [],
+    "",
+    "",
+    "fun",
+    2,
+    "1abec9f2"
+   ],
+   [
+    "creer",
+    15,
+    17,
+    [],
+    "",
+    "",
+    "fun",
+    2,
+    "3770c5d3"
+   ],
+   [
+    "appliquer",
+    19,
+    21,
+    [],
+    "",
+    "",
+    "fun",
     2,
     "98c3ce1b"
+   ],
+   [
+    "evaluer",
+    23,
+    28,
+    [
+     "cle: Cle",
+     "argument: Int"
+    ],
+    "",
+    "",
+    "fun",
+    5,
+    "14f9276c"
+   ],
+   [
+    "Routes.declarer",
+    31,
+    33,
+    [],
+    "Routes",
+    "",
+    "override suspend fun",
+    2,
+    "2879cc3a"
+   ],
+   [
+    "Routes.encadrer",
+    35,
+    37,
+    [
+     "epaisseur: Int"
+    ],
+    "Routes",
+    "",
+    "fun",
+    2,
+    "70fbdc38"
+   ],
+   [
+    "Routes.and",
+    39,
+    41,
+    [
+     "autre: Boolean"
+    ],
+    "Routes",
+    "infix fun",
+    "",
+    2,
+    "4f336441"
    ],
    [
     "lancer",
@@ -12588,6 +13258,32 @@
   "function_bugs": [],
   "function_quality": [],
   "functions": [
+   [
+    "KeywordNames.match",
+    2,
+    4,
+    [
+     "candidat: String"
+    ],
+    "KeywordNames",
+    "",
+    "fun",
+    2,
+    "6921447f"
+   ],
+   [
+    "KeywordNames.and",
+    6,
+    8,
+    [
+     "autre: KeywordNames"
+    ],
+    "KeywordNames",
+    "infix fun",
+    "",
+    2,
+    "4f336441"
+   ],
    [
     "KeywordNames.controler",
     10,
@@ -12847,6 +13543,32 @@
   "function_bugs": [],
   "function_quality": [],
   "functions": [
+   [
+    "Filtre.match",
+    3,
+    5,
+    [
+     "$candidat"
+    ],
+    "Filtre",
+    "function",
+    "public",
+    2,
+    "83305630"
+   ],
+   [
+    "Filtre.and",
+    7,
+    9,
+    [
+     "$autre"
+    ],
+    "Filtre",
+    "function",
+    "public",
+    2,
+    "e4df97e3"
+   ],
    [
     "Filtre.classer",
     11,
@@ -14071,6 +14793,47 @@
   "function_quality": [],
   "functions": [
    [
+    "and",
+    2,
+    4,
+    [
+     "self",
+     "autre: Filtre"
+    ],
+    "",
+    "pub fn",
+    "",
+    2,
+    "957c3fcb"
+   ],
+   [
+    "or",
+    6,
+    8,
+    [
+     "self",
+     "autre: Filtre"
+    ],
+    "",
+    "fn",
+    "",
+    2,
+    "a92117ff"
+   ],
+   [
+    "lambda",
+    11,
+    13,
+    [
+     "valeur: i32"
+    ],
+    "",
+    "fn",
+    "",
+    2,
+    "7b956f87"
+   ],
+   [
     "classer",
     15,
     20,
@@ -14560,6 +15323,32 @@
    ]
   ],
   "functions": [
+   [
+    "match",
+    1,
+    3,
+    [
+     "const char* motif"
+    ],
+    "",
+    "bool",
+    "",
+    2,
+    "584f54ec"
+   ],
+   [
+    "lambda",
+    5,
+    7,
+    [
+     "int valeur"
+    ],
+    "",
+    "unsigned int",
+    "static",
+    2,
+    "707cabac"
+   ],
    [
     "combiner",
     9,
@@ -16403,7 +17192,78 @@
  "extra|seuils_fonctions|java/InlineAnnotations.java": {
   "function_bugs": [],
   "function_quality": [],
-  "functions": [],
+  "functions": [
+   [
+    "InlineAnnotations.toString",
+    4,
+    6,
+    [],
+    "InlineAnnotations",
+    "String",
+    "public",
+    2,
+    "64c5850e"
+   ],
+   [
+    "InlineAnnotations.verifierTotal",
+    8,
+    10,
+    [],
+    "InlineAnnotations",
+    "void",
+    "",
+    2,
+    "b3542e82"
+   ],
+   [
+    "InlineAnnotations.convertir",
+    12,
+    14,
+    [
+     "Object source"
+    ],
+    "InlineAnnotations",
+    "static <T> List<T>",
+    "private",
+    2,
+    "480b5a1a"
+   ],
+   [
+    "InlineAnnotations.horloge",
+    16,
+    18,
+    [],
+    "InlineAnnotations",
+    "Clock",
+    "public",
+    2,
+    "8181c156"
+   ],
+   [
+    "InlineAnnotations.repondre",
+    20,
+    22,
+    [
+     "@PathVariable(\"__\") String id"
+    ],
+    "InlineAnnotations",
+    "String",
+    "public",
+    2,
+    "4e9dd9ba"
+   ],
+   [
+    "InlineAnnotations.fermer",
+    24,
+    27,
+    [],
+    "InlineAnnotations",
+    "void",
+    "public synchronized",
+    3,
+    "217d364f"
+   ]
+  ],
   "imports": [],
   "naming": [],
   "security": []
@@ -16535,6 +17395,58 @@
   "function_bugs": [],
   "function_quality": [],
   "functions": [
+   [
+    "KeywordNames.match",
+    4,
+    6,
+    [
+     "String candidat"
+    ],
+    "KeywordNames",
+    "boolean",
+    "public",
+    2,
+    "cf68d285"
+   ],
+   [
+    "KeywordNames.and",
+    8,
+    10,
+    [
+     "KeywordNames autre"
+    ],
+    "KeywordNames",
+    "KeywordNames",
+    "",
+    2,
+    "464fa7e5"
+   ],
+   [
+    "KeywordNames.or",
+    12,
+    14,
+    [
+     "KeywordNames autre"
+    ],
+    "KeywordNames",
+    "KeywordNames",
+    "",
+    2,
+    "c1b8e6d4"
+   ],
+   [
+    "KeywordNames.lambda",
+    16,
+    18,
+    [
+     "int valeur"
+    ],
+    "KeywordNames",
+    "void",
+    "static",
+    2,
+    "0e0b935b"
+   ],
    [
     "KeywordNames.controler",
     22,
@@ -19012,6 +19924,19 @@
     "a15bb346"
    ],
    [
+    "arrow",
+    5,
+    5,
+    [
+     "c"
+    ],
+    "",
+    "",
+    "const",
+    0,
+    "66d52dc3"
+   ],
+   [
     "Widget.render",
     10,
     10,
@@ -19185,7 +20110,178 @@
  "extra|seuils_fonctions|js/arrow_constants.js": {
   "function_bugs": [],
   "function_quality": [],
-  "functions": [],
+  "functions": [
+   [
+    "doubler",
+    2,
+    4,
+    [
+     "valeur"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "63564b12"
+   ],
+   [
+    "charger",
+    6,
+    8,
+    [
+     "adresse"
+    ],
+    "",
+    "",
+    "export const",
+    2,
+    "55e1d846"
+   ],
+   [
+    "unSeul",
+    10,
+    12,
+    [
+     "valeur"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "44804f7a"
+   ],
+   [
+    "surPlusieursLignes",
+    14,
+    19,
+    [
+     "gauche",
+     "droite"
+    ],
+    "",
+    "",
+    "let",
+    5,
+    "5c6ae40b"
+   ],
+   [
+    "avecDefaut",
+    21,
+    23,
+    [
+     "fabrique = () => 1",
+     "suivant"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "d5c966fd"
+   ],
+   [
+    "court",
+    25,
+    25,
+    [
+     "gauche",
+     "droite"
+    ],
+    "",
+    "",
+    "const",
+    0,
+    "fba06f2e"
+   ],
+   [
+    "memoriser",
+    27,
+    29,
+    [
+     "cle"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "7076eb5c"
+   ],
+   [
+    "Carte",
+    31,
+    35,
+    [
+     "{ titre }"
+    ],
+    "",
+    "",
+    "const",
+    4,
+    "5fca64d0"
+   ],
+   [
+    "surLaLigneSuivante",
+    37,
+    40,
+    [
+     "valeur"
+    ],
+    "",
+    "",
+    "const",
+    3,
+    "a5ca32b4"
+   ],
+   [
+    "vide",
+    54,
+    54,
+    [],
+    "",
+    "",
+    "const",
+    0,
+    "e3b0c442"
+   ],
+   [
+    "tripler",
+    57,
+    57,
+    [
+     "valeur"
+    ],
+    "",
+    "",
+    "const",
+    0,
+    "2d5305e8"
+   ],
+   [
+    "nettoyer",
+    60,
+    60,
+    [
+     "texte"
+    ],
+    "",
+    "",
+    "const",
+    0,
+    "11ab98ba"
+   ],
+   [
+    "publier",
+    64,
+    66,
+    [
+     "message"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "0a7d9073"
+   ]
+  ],
   "imports": [],
   "naming": [],
   "security": []
@@ -19714,6 +20810,71 @@
   ],
   "functions": [
    [
+    "Selecteur.match",
+    2,
+    4,
+    [
+     "chemin"
+    ],
+    "Selecteur",
+    "",
+    "",
+    2,
+    "c83fb01a"
+   ],
+   [
+    "Selecteur.and",
+    6,
+    8,
+    [
+     "autre"
+    ],
+    "Selecteur",
+    "",
+    "",
+    2,
+    "7fc62539"
+   ],
+   [
+    "Selecteur.or",
+    10,
+    12,
+    [
+     "autre"
+    ],
+    "Selecteur",
+    "",
+    "static",
+    2,
+    "7fc62539"
+   ],
+   [
+    "Selecteur.assert",
+    14,
+    16,
+    [
+     "condition"
+    ],
+    "Selecteur",
+    "",
+    "async",
+    2,
+    "33b5298c"
+   ],
+   [
+    "lambda",
+    19,
+    21,
+    [
+     "valeur"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "44804f7a"
+   ],
+   [
     "verifier",
     25,
     33,
@@ -19988,6 +21149,19 @@
     "",
     9,
     "971cfd54"
+   ],
+   [
+    "later",
+    22,
+    22,
+    [
+     "value"
+    ],
+    "",
+    "",
+    "const",
+    0,
+    "6a992e9a"
    ],
    [
     "onSeparateLine",
@@ -20307,9 +21481,162 @@
  "extra|seuils_fonctions|js/types/ArrowConstants.ts": {
   "function_bugs": [],
   "function_quality": [],
-  "functions": [],
+  "functions": [
+   [
+    "doubler",
+    1,
+    3,
+    [
+     "valeur: number"
+    ],
+    "",
+    "",
+    "export const",
+    2,
+    "63564b12"
+   ],
+   [
+    "traiter",
+    5,
+    7,
+    [
+     "evenement"
+    ],
+    "",
+    "",
+    "export const",
+    2,
+    "7ee26403"
+   ],
+   [
+    "identite",
+    9,
+    11,
+    [
+     "valeur: Valeur"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "44804f7a"
+   ],
+   [
+    "filtrer",
+    13,
+    15,
+    [
+     "entrees: Entree[]"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "950633a4"
+   ],
+   [
+    "estTexte",
+    17,
+    19,
+    [
+     "valeur: unknown"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "f53b1496"
+   ],
+   [
+    "lireCode",
+    21,
+    23,
+    [],
+    "",
+    "",
+    "export const",
+    2,
+    "604dcc1f"
+   ],
+   [
+    "relier",
+    25,
+    27,
+    [
+     "suite"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "81d8f300"
+   ],
+   [
+    "annoncer",
+    29,
+    31,
+    [
+     "rappel: (code: number) => void",
+     "code: number"
+    ],
+    "",
+    "",
+    "const",
+    2,
+    "2f3e885b"
+   ],
+   [
+    "signaler",
+    42,
+    45,
+    [
+     "message: string"
+    ],
+    "",
+    "",
+    "const",
+    3,
+    "54ca7590"
+   ],
+   [
+    "Recherche.or",
+    56,
+    56,
+    [
+     "autre: Recherche"
+    ],
+    "Recherche",
+    "",
+    "",
+    0,
+    "e3b0c442"
+   ]
+  ],
   "imports": [],
-  "naming": [],
+  "naming": [
+   [
+    "NAM.VAGUE_METHOD",
+    "MAJOR",
+    "nommage",
+    5,
+    0,
+    "La methode `traiter` a un nom qui ne decrit pas son effet.",
+    "f6dd48f9",
+    "export const traiter: Gestionnaire<Evenement> = async (evenement) => {",
+    "traiter"
+   ],
+   [
+    "NAM.VAGUE_VERB",
+    "MAJOR",
+    "nommage",
+    5,
+    0,
+    "La methode `traiter` utilise un verbe passe-partout.",
+    "e7e5486f",
+    "export const traiter: Gestionnaire<Evenement> = async (evenement) => {",
+    "traiter"
+   ]
+  ],
   "security": []
  },
  "extra|seuils_fonctions|js/types/Generics.ts": {
@@ -20947,17 +22274,123 @@
   "function_quality": [],
   "functions": [
    [
-    "fun",
-    19,
-    21,
+    "abreger",
+    1,
+    3,
     [
-     "(Int) -"
+     "taille: Int"
     ],
     "",
     "",
+    "fun",
+    2,
+    "3d15b6b3"
+   ],
+   [
+    "second",
+    5,
+    7,
+    [],
     "",
+    "",
+    "private fun",
+    2,
+    "0146a23c"
+   ],
+   [
+    "cumuler",
+    9,
+    9,
+    [],
+    "",
+    "",
+    "fun",
+    0,
+    "89840c99"
+   ],
+   [
+    "ouZero",
+    11,
+    13,
+    [],
+    "",
+    "",
+    "fun",
+    2,
+    "1abec9f2"
+   ],
+   [
+    "creer",
+    15,
+    17,
+    [],
+    "",
+    "",
+    "fun",
+    2,
+    "3770c5d3"
+   ],
+   [
+    "appliquer",
+    19,
+    21,
+    [],
+    "",
+    "",
+    "fun",
     2,
     "98c3ce1b"
+   ],
+   [
+    "evaluer",
+    23,
+    28,
+    [
+     "cle: Cle",
+     "argument: Int"
+    ],
+    "",
+    "",
+    "fun",
+    5,
+    "14f9276c"
+   ],
+   [
+    "Routes.declarer",
+    31,
+    33,
+    [],
+    "Routes",
+    "",
+    "override suspend fun",
+    2,
+    "2879cc3a"
+   ],
+   [
+    "Routes.encadrer",
+    35,
+    37,
+    [
+     "epaisseur: Int"
+    ],
+    "Routes",
+    "",
+    "fun",
+    2,
+    "70fbdc38"
+   ],
+   [
+    "Routes.and",
+    39,
+    41,
+    [
+     "autre: Boolean"
+    ],
+    "Routes",
+    "infix fun",
+    "",
+    2,
+    "4f336441"
    ],
    [
     "lancer",
@@ -21053,6 +22486,32 @@
    ]
   ],
   "functions": [
+   [
+    "KeywordNames.match",
+    2,
+    4,
+    [
+     "candidat: String"
+    ],
+    "KeywordNames",
+    "",
+    "fun",
+    2,
+    "6921447f"
+   ],
+   [
+    "KeywordNames.and",
+    6,
+    8,
+    [
+     "autre: KeywordNames"
+    ],
+    "KeywordNames",
+    "infix fun",
+    "",
+    2,
+    "4f336441"
+   ],
    [
     "KeywordNames.controler",
     10,
@@ -21449,6 +22908,32 @@
    ]
   ],
   "functions": [
+   [
+    "Filtre.match",
+    3,
+    5,
+    [
+     "$candidat"
+    ],
+    "Filtre",
+    "function",
+    "public",
+    2,
+    "83305630"
+   ],
+   [
+    "Filtre.and",
+    7,
+    9,
+    [
+     "$autre"
+    ],
+    "Filtre",
+    "function",
+    "public",
+    2,
+    "e4df97e3"
+   ],
    [
     "Filtre.classer",
     11,
@@ -22889,6 +24374,47 @@
    ]
   ],
   "functions": [
+   [
+    "and",
+    2,
+    4,
+    [
+     "self",
+     "autre: Filtre"
+    ],
+    "",
+    "pub fn",
+    "",
+    2,
+    "957c3fcb"
+   ],
+   [
+    "or",
+    6,
+    8,
+    [
+     "self",
+     "autre: Filtre"
+    ],
+    "",
+    "fn",
+    "",
+    2,
+    "a92117ff"
+   ],
+   [
+    "lambda",
+    11,
+    13,
+    [
+     "valeur: i32"
+    ],
+    "",
+    "fn",
+    "",
+    2,
+    "7b956f87"
+   ],
    [
     "classer",
     15,

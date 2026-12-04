@@ -18,9 +18,11 @@ import sys
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Set, Tuple
 
-from bodyless import lacks_body
+from arrows import read_arrow
+from bodyless import closing_parenthesis, lacks_body
 from declarations import Header, signature_lines
 from positions import line_of, line_offsets, match_brace, match_params, split_top
+from reserved_names import SHARED_NAMES, declares_shared_name
 
 C_FAMILY = {
     ".java": "java", ".kt": "kotlin", ".kts": "kotlin", ".scala": "scala",
@@ -571,9 +573,9 @@ _C_SIG = re.compile(
 )
 _C_KEYWORDS_NOT_FUNC = {
     "if", "for", "while", "switch", "catch", "return", "new", "else", "do", "try",
-    "synchronized", "case", "throw", "super", "this", "assert", "import", "package",
-    "yield", "await", "typeof", "instanceof", "in", "of", "and", "or", "not", "with",
-    "elif", "except", "finally", "lambda", "match", "when", "require", "println",
+    "synchronized", "case", "throw", "super", "this", "import", "package",
+    "yield", "await", "typeof", "instanceof", "in", "of", "not", "with",
+    "elif", "except", "finally", "when", "require", "println",
 }
 # Methode Go : `func (s *Server) Name(` : le receveur precede le nom, et son type tient lieu de classe englobante.
 _GO_METHOD = re.compile(
@@ -596,6 +598,7 @@ def extract_functions(sf: SourceFile) -> List[Function]:
 
 
 _BODY_SEARCH_WINDOW = 400   # caracteres examines apres la liste de parametres pour trouver `{`, `;` ou `=>`
+_PARAMETERS_WINDOW = 2000   # caracteres examines pour la `)` d'une signature au nom partage avec un mot-cle
 
 
 def _body_marks(tail: str) -> Tuple[Optional[int], Optional[int]]:
@@ -679,15 +682,45 @@ def _go_receiver_type(receiver: str) -> str:
     return names[-1] if names else ""
 
 
+def _arrow_function(reading: _Reading, index: int, owner: str) -> Optional[Function]:
+    """Constante flechee declaree a la ligne `index` (JavaScript, TypeScript)."""
+    lang, clean = reading.source_file.lang, reading.source_file.clean_lines
+    if lang not in _JAVASCRIPT_LANGS:
+        return None
+    arrow = read_arrow(reading.text, reading.offsets[index], generics=lang == "ts")
+    if not arrow:
+        return None
+    body_line, end_line = line_of(reading.offsets, arrow.body), line_of(reading.offsets, arrow.end)
+    # Sans accolades, une expression qui tient sur sa ligne est elle-meme le corps.
+    inline = reading.text[arrow.body] != "{" and body_line == end_line
+    body = [clean[body_line - 1]] if inline else clean[index + 1:end_line]
+    return Function(name=arrow.name, start=index + 1, end=end_line, params=arrow.params, body=body,
+                    owner=owner, modifiers=arrow.modifiers)
+
+
+def _names_function(reading: _Reading, index: int, match: re.Match) -> bool:
+    """Le nom reconnu a la ligne `index` peut etre celui d'une fonction."""
+    name = match.group("name")
+    if name not in SHARED_NAMES:
+        return name not in _C_KEYWORDS_NOT_FUNC
+    start = reading.offsets[index] + match.end()
+    after = reading.text[start:start + _PARAMETERS_WINDOW]
+    closing = closing_parenthesis(after)
+    return closing is not None and declares_shared_name(reading.source_file.lang, match, after, closing)
+
+
 def _function_on_line(reading: _Reading, index: int, owner: str) -> Optional[Function]:
     """Fonction declaree a la ligne `index`."""
+    arrow = _arrow_function(reading, index, owner)
+    if arrow:
+        return arrow
     line = reading.signatures[index]
     go_method = _GO_METHOD.match(line)
     if go_method:
         receiver_type = _go_receiver_type(go_method.group("receiver")) or owner
         return _function_from_signature(reading, _Declaration(index, go_method, receiver_type))
     match = _C_SIG.match(line)
-    if not match or match.group("name") in _C_KEYWORDS_NOT_FUNC:
+    if not match or not _names_function(reading, index, match):
         return None
     declaration = _Declaration(index, match, owner)
     header = reading.headers.get(index)
