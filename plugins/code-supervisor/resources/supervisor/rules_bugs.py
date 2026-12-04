@@ -86,6 +86,13 @@ _ENTRY_POINT_SUFFIXES = ("Main.java", "__main__.py")
 _DIVISION_BY_COUNT = re.compile(
     r"(?<![/*])/\s*(?P<divisor>(?:[\w$]+(?:\(\))?\s*\.\s*)*(?:size\(\)|(?:length|count|total|n)\b))")
 _ZERO_GUARD = re.compile(r"(?:==\s*0|!=\s*0|>\s*0|isEmpty|> 0)")
+# En JavaScript et TypeScript, une division suit un operande ; ailleurs la barre ouvre une expression
+# reguliere (`(/total/`, `return /count/`) ou ferme une balise (`</total>`).
+_OPERAND_END = re.compile(r"(?:[\w$)\]'\"`]!*|\+\+|--)\Z")
+_REGEX_PREFIX_WORD = re.compile(
+    r"(?<![.\w$])(?:case|default|delete|do|else|in|instanceof|new|of|return|throw|typeof|void|yield|await)\Z")
+# Assez pour le plus long de ces mots et le caractere qui le precede.
+_OPERAND_WINDOW = 16
 
 
 def _skip_stdout(sf, line, rx) -> bool:
@@ -402,11 +409,23 @@ def _is_tested_for_value(body: str, divisor: str) -> bool:
         r"\b(?:if|elif|while)\b\s*\(?\s*(?:not\s+|!\s*)?%s\s*(?:\)|:|\band\b|\bor\b|\belse\b|&&|\|\|)" % name, body))
 
 
-def _is_unguarded_division(body: str) -> bool:
+def _follows_operand(body: str, slash: int) -> bool:
+    """La barre a la position `slash` suit-elle un operande, blancs et fins de ligne mis a part ?"""
+    end = slash
+    while end and body[end - 1].isspace():
+        end -= 1
+    before = body[max(0, end - _OPERAND_WINDOW):end]
+    return bool(_OPERAND_END.search(before)) and not _REGEX_PREFIX_WORD.search(before)
+
+
+def _is_unguarded_division(body: str, lang: str) -> bool:
     """Division par une taille ou un compteur, sans aucune garde dans la fonction."""
     if _ZERO_GUARD.search(body):
         return False
-    return any(not _is_tested_for_value(body, m.group("divisor")) for m in _DIVISION_BY_COUNT.finditer(body))
+    has_regex_literals = lang in ("js", "ts")
+    return any(not _is_tested_for_value(body, m.group("divisor"))
+               for m in _DIVISION_BY_COUNT.finditer(body)
+               if not has_regex_literals or _follows_operand(body, m.start()))
 
 
 def check_function_bugs(sf: SourceFile, functions: List[Function]) -> List[Finding]:
@@ -435,7 +454,7 @@ def check_function_bugs(sf: SourceFile, functions: List[Function]) -> List[Findi
                 evidence=sf.snippet(fn.start),
             ))
         # division entiere ou division par une variable sans garde
-        if _is_unguarded_division(body):
+        if _is_unguarded_division(body, sf.lang):
             findings.append(Finding(
                 rule="BUG.DIV_ZERO", category=CAT_BUG, severity=MAJOR,
                 message="Division par une valeur qui peut valoir zero, sans garde.",

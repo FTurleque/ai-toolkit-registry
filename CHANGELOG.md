@@ -9,6 +9,10 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Corrigé — `code-supervisor` 1.5.2 : une expression régulière n'est pas une division
+
+- En JavaScript et TypeScript, `BUG.DIV_ZERO` ne lit une barre comme une division que si elle suit un opérande : `/total/` après `(`, `,`, `=`, `:`, `!` ou `return`, et la balise `</total>`, ne déclenchent plus la règle.
+
 ### Corrigé — `code-supervisor` 1.5.1 : deux faux positifs sur JavaScript et TypeScript
 
 - En JavaScript et TypeScript, un guillemet sans fermante sur sa ligne (`/href="([^"]*)"/g`, apostrophe d'un texte JSX) n'ouvre plus de chaîne, et `\/`, `\"`, `\'` hors chaîne n'ouvrent ni commentaire ni chaîne : les fonctions qui suivent sont de nouveau vues, avec leurs vraies bornes. Une valeur d'attribut JSX peut courir sur plusieurs lignes. Une chaîne continuée d'une ligne à l'autre garde ses numéros de ligne.
