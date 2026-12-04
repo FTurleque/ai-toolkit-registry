@@ -7,6 +7,6 @@ func Drain(source <-chan int, sink chan<- int, limit int) {
 	}
 }
 
-func Merge[Item any](left <-chan Item, right <-chan Item, size int) <-chan Item {
-	return fanIn(left, right, size)
+func Merge[Item any](left <-chan Item, size int, right <-chan Item) <-chan Item {
+	return fanIn(left, size, right)
 }

@@ -7877,14 +7877,14 @@
     12,
     [
      "left <-chan Item",
-     "right <-chan Item",
-     "size int"
+     "size int",
+     "right <-chan Item"
     ],
     "",
     "",
     "func",
     2,
-    "3e357bcc"
+    "ec18d4a9"
    ]
   ],
   "imports": [],
@@ -12944,7 +12944,7 @@
     "function",
     "export",
     2,
-    "c27d651a"
+    "243b6c99"
    ],
    [
     "clamp",
@@ -13712,7 +13712,7 @@
     "",
     "fun",
     2,
-    "000280bb"
+    "fcbdea31"
    ],
    [
     "repeat",
@@ -15457,7 +15457,7 @@
    [
     "compose",
     2,
-    5,
+    4,
     [
      "first: fn(u8) -> u8",
      "second: fn(u8) -> u8",
@@ -15466,13 +15466,13 @@
     "",
     "fn",
     "",
-    3,
-    "d95108aa"
+    2,
+    "cfaf6a7c"
    ],
    [
     "attempt",
-    7,
-    9,
+    6,
+    8,
     [
      "job: Box<dyn Fn() -> Result<(), String>>",
      "retries: usize"
@@ -15664,7 +15664,7 @@
     "",
     "func",
     2,
-    "f470a807"
+    "6e2755a9"
    ],
    [
     "apply",
@@ -15679,7 +15679,7 @@
     "",
     "func",
     2,
-    "0e28f5b4"
+    "f82166aa"
    ]
   ],
   "imports": [],
@@ -16512,7 +16512,7 @@
     12,
     "Merge prend 3 parametres (seuil 2).",
     "714e54b3",
-    "func Merge[Item any](left <-chan Item, right <-chan Item, size int) <-chan Item {",
+    "func Merge[Item any](left <-chan Item, size int, right <-chan Item) <-chan Item {",
     "Merge"
    ]
   ],
@@ -16538,14 +16538,14 @@
     12,
     [
      "left <-chan Item",
-     "right <-chan Item",
-     "size int"
+     "size int",
+     "right <-chan Item"
     ],
     "",
     "",
     "func",
     2,
-    "3e357bcc"
+    "ec18d4a9"
    ]
   ],
   "imports": [],
@@ -22775,7 +22775,7 @@
     "function",
     "export",
     2,
-    "c27d651a"
+    "243b6c99"
    ],
    [
     "clamp",
@@ -23657,7 +23657,7 @@
     "",
     "fun",
     2,
-    "000280bb"
+    "fcbdea31"
    ],
    [
     "repeat",
@@ -25780,7 +25780,7 @@
     "MINOR",
     "complexite",
     2,
-    5,
+    4,
     "compose prend 3 parametres (seuil 2).",
     "714e54b3",
     "fn compose(first: fn(u8) -> u8, second: fn(u8) -> u8, seed: u8) -> u8 {",
@@ -25791,7 +25791,7 @@
    [
     "compose",
     2,
-    5,
+    4,
     [
      "first: fn(u8) -> u8",
      "second: fn(u8) -> u8",
@@ -25800,13 +25800,13 @@
     "",
     "fn",
     "",
-    3,
-    "d95108aa"
+    2,
+    "cfaf6a7c"
    ],
    [
     "attempt",
-    7,
-    9,
+    6,
+    8,
     [
      "job: Box<dyn Fn() -> Result<(), String>>",
      "retries: usize"
@@ -26021,7 +26021,7 @@
     "",
     "func",
     2,
-    "f470a807"
+    "6e2755a9"
    ],
    [
     "apply",
@@ -26036,7 +26036,7 @@
     "",
     "func",
     2,
-    "0e28f5b4"
+    "f82166aa"
    ]
   ],
   "imports": [],
@@ -30490,7 +30490,7 @@
     0,
     "Ligne de 81 caracteres (seuil 60).",
     "b875b8b0",
-    "func Merge[Item any](left <-chan Item, right <-chan Item, size int) <-chan Item {",
+    "func Merge[Item any](left <-chan Item, size int, right <-chan Item) <-chan Item {",
     null
    ]
   ],
@@ -35757,7 +35757,7 @@
     "CNV.LINE_LENGTH",
     "MINOR",
     "convention",
-    7,
+    6,
     0,
     "Ligne de 82 caracteres (seuil 60).",
     "b875b8b0",
@@ -36091,7 +36091,7 @@
     0,
     "Ligne de 81 caracteres (seuil 60).",
     "b875b8b0",
-    "func Merge[Item any](left <-chan Item, right <-chan Item, size int) <-chan Item {",
+    "func Merge[Item any](left <-chan Item, size int, right <-chan Item) <-chan Item {",
     null
    ]
   ],
@@ -40215,7 +40215,7 @@
     "CNV.LINE_LENGTH",
     "MINOR",
     "convention",
-    7,
+    6,
     0,
     "Ligne de 82 caracteres (seuil 60).",
     "b875b8b0",

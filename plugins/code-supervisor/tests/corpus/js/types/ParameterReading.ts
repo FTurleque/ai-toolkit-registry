@@ -17,7 +17,7 @@ export class Emitter {
 }
 
 export function combine<Value>(merge: (left: Value, right: Value) => Value, seed: Value, items: Value[]) {
-  return items.reduce(merge, seed)
+  return items.length ? merge(seed, items[0]) : seed
 }
 
 // Un `<` de comparaison n'ouvre aucune paire : les parametres suivants ne sont pas fusionnes.

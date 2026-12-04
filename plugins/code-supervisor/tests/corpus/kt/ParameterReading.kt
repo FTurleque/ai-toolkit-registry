@@ -1,6 +1,6 @@
 // Le `>` d'une fleche ne ferme aucune paire : chaque parametre est lu.
 fun retry(operation: (attempt: Int) -> Boolean, attempts: Int, delayMillis: Long) {
-    repeat(attempts) { operation(it) }
+    repeat(attempts) { operation(it + delayMillis.toInt()) }
 }
 
 fun <T> transform(values: List<T>, mapper: (T) -> T, accepted: (T) -> Boolean): List<T> {
