@@ -2,15 +2,14 @@
 from __future__ import annotations
 
 import re
-from typing import List, Optional, Tuple
+from typing import List, NamedTuple, Optional, Tuple
 
-# Ce que lit le decoupage des parametres. Dans `inert`, ni `<` ni `>` n'ouvre ou ne ferme une paire : fleche,
-# decalage, `<=`, canal Go `<-`, comparaison ecrite entre deux blancs.
+# Ce que lisent le decoupage des parametres et la recherche d'un rappel. Dans `inert`, ni `<` ni `>` n'ouvre ou ne
+# ferme une paire : fleche, decalage, `<=`, canal Go `<-`, comparaison ecrite entre deux blancs.
 _PARAMETER_TOKEN = re.compile(r"(?P<inert>=>|->|<<|<=|<-|(?<=\s)<(?=\s))|[()\[\]{}<>,]")
 _CLOSINGS = {"(": ")", "[": "]", "{": "}", "<": ">"}
-# La fleche d'un rappel, et les paires qui l'eloignent des arguments de l'appel. Les accolades n'en sont pas :
-# un rappel s'ecrit aussi dans un objet d'options.
-_ARGUMENT_TOKEN = re.compile(r"=>|->|[()\[\]]")
+# La fleche d'un rappel. Un `<=` ou un `<-` qui prend son premier caractere n'en laisse pas de lexeme.
+_ARROWS = ("=>", "->")
 # Debut facultatif d'une fonction passee a un appel, et le nom seul de son parametre (`x =>`).
 _ASYNC = re.compile(r"(?:async\s+(?=[\w$(]))?")
 _NAME = re.compile(r"[\w$]+")
@@ -40,43 +39,54 @@ def parameters(raw: str) -> List[str]:
     return [part.strip() for part in split_top(raw) if part.strip()]
 
 
-def _abandon_angles(opened: List[Tuple[str, List[int]]]) -> None:
-    """Un `<` reste sans `>` est une comparaison : ses virgules reviennent a la paire qui l'entoure."""
-    while opened[-1][0] == ">":
-        commas = opened.pop()[1]
-        opened[-1][1].extend(commas)
+class _Pair(NamedTuple):
+    """Paire ouverte pendant la lecture : sa fermante, les virgules qu'elle entoure, et `generic` si un `<` reste
+    ouvert ici ou plus bas dans la pile."""
+    closing: str
+    commas: List[int]
+    generic: bool
 
 
-def _open_pairs(raw: str) -> List[Tuple[str, List[int]]]:
-    """Paires que `raw` laisse ouvertes, la racine en tete : (fermante attendue, virgules qu'elle entoure). Une
-    fermante sans ouvrante est ignoree."""
-    opened: List[Tuple[str, List[int]]] = [("", [])]    # par paire ouverte : sa fermante, et ses virgules
-    for token in _PARAMETER_TOKEN.finditer(raw):
-        value = token.group()
-        if token.group("inert"):
-            continue
-        if value == ",":
-            opened[-1][1].append(token.start())
-        elif value in _CLOSINGS:
-            opened.append((_CLOSINGS[value], []))
-        else:
-            if value != ">":
-                _abandon_angles(opened)
-            if opened[-1][0] == value:
-                opened.pop()
-    return opened
+def _unopened() -> List[_Pair]:
+    """Pile des paires avant toute lecture : la racine seule."""
+    return [_Pair("", [], False)]
+
+
+def _abandon_angles(opened: List[_Pair]) -> None:
+    """Un `<` reste sans `>` est une comparaison : ses virgules reviennent a la paire qui l'entoure. Chaque virgule
+    n'est deplacee qu'une fois."""
+    first = len(opened)
+    while opened[first - 1].closing == ">":
+        first -= 1
+    for abandoned in opened[first:]:
+        opened[first - 1].commas.extend(abandoned.commas)
+    del opened[first:]
+
+
+def _read_token(opened: List[_Pair], token: re.Match) -> None:
+    """Porte dans `opened` ce que le lexeme ouvre, ferme ou separe. Une fermante sans ouvrante est ignoree."""
+    value = token.group()
+    if token.group("inert"):
+        return
+    if value == ",":
+        opened[-1].commas.append(token.start())
+    elif value in _CLOSINGS:
+        closing = _CLOSINGS[value]
+        opened.append(_Pair(closing, [], closing == ">" or opened[-1].generic))
+    else:
+        if value != ">":
+            _abandon_angles(opened)
+        if opened[-1].closing == value:
+            opened.pop()
 
 
 def _top_commas(raw: str) -> List[int]:
     """Positions des virgules de `raw` qu'aucune paire n'entoure."""
-    opened = _open_pairs(raw)
+    opened = _unopened()
+    for token in _PARAMETER_TOKEN.finditer(raw):
+        _read_token(opened, token)
     _abandon_angles(opened)
-    return opened[0][1]
-
-
-def _inside_generic(raw: str) -> bool:
-    """`raw` laisse ouvert un `<` : ce qui le suit appartient a des arguments de type."""
-    return any(closing == ">" for closing, _ in _open_pairs(raw))
+    return opened[0].commas
 
 
 def split_top(raw: str) -> List[str]:
@@ -88,17 +98,20 @@ def split_top(raw: str) -> List[str]:
 def match_callback(sig_text: str) -> Optional[Tuple[List[str], int]]:
     """Comme `match_params`, mais arrete a la premiere fleche ecrite parmi les arguments, hors de toute
     parenthese, de tout crochet et de tout generique : (arguments jusqu'a elle, index qui la suit), ou None sans
-    rappel. La suite, corps du rappel compris, n'est pas lue."""
+    rappel. Les accolades n'eloignent pas des arguments : un rappel s'ecrit aussi dans un objet d'options. La suite,
+    corps du rappel compris, n'est pas lue, et la duree reste lineaire."""
     depth = 0
-    for token in _ARGUMENT_TOKEN.finditer(sig_text):
+    opened = _unopened()
+    for token in _PARAMETER_TOKEN.finditer(sig_text):
         value = token.group()
+        _read_token(opened, token)
         if value in ("(", "["):
             depth += 1
         elif value in (")", "]"):
             depth -= 1
             if depth < 0:
                 return None
-        elif depth == 0 and not _inside_generic(sig_text[:token.start()]):
+        elif value in _ARROWS and depth == 0 and not opened[-1].generic:
             return parameters(sig_text[:token.end()]), token.end()
     return None
 
