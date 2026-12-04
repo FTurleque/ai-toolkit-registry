@@ -23,13 +23,31 @@ _CHAINED_LINE = re.compile(r"\s*\??\.(?!\.)")
 _UNFINISHED_TYPE = (":", "|", "&", "?", "=>", " extends", " is", " keyof", " typeof")
 _TYPE_CONTINUATION = re.compile(r"\s*(?:[{|&?:.]|=>|(?:extends|is)\b)")
 
+# En-tete d'une declaration, de la `)` des parametres a son corps. Ce qui peut l'ouvrir (en Go, tout type) :
+_HEADER_START = {
+    "go": re.compile(""),
+    "kotlin": re.compile(r"\s*(?:\{|:|=(?!=)|where\b)"),
+    "swift": re.compile(r"\s*(?:\{|->|(?:async|throws|rethrows|where)\b)"),
+    "ts": re.compile(r"\s*[{:]"),
+}
+# Ce qui, en fin de ligne ou en tete de la suivante, le prolonge. Le `?` final n'attend une suite qu'en
+# TypeScript : en Kotlin et Swift il termine un type optionnel.
+_UNFINISHED_HEADER = (":", "|", "&", "->", ",", "=", " where")
+_HEADER_CONTINUATION = re.compile(r"\s*(?:[{|&?:.,=]|->|(?:extends|is|where|async|throws|rethrows)\b)")
+# Apres ceci, une `{` ouvre un type (objet TypeScript, `struct{` ou `interface{` Go), non le corps.
+_TYPE_BRACE = {
+    "go": re.compile(r"\b(?:struct|interface)$"),
+    "ts": re.compile(r"(?:[:|&?<]|=>|\b(?:extends|is))$"),
+}
+_HEADER_WINDOW = 2000   # caracteres examines apres la `)` pour trouver le corps
+
 
 def _declares(signature: str) -> bool:
     """La ligne declare une fonction : aucun appel ne s'ecrit ainsi."""
     return bool(_DECLARATION_WORD.search(signature) or _DECLARING_NAME.search(signature))
 
 
-def _closing_parenthesis(after: str) -> Optional[int]:
+def closing_parenthesis(after: str) -> Optional[int]:
     """Position de la `)` qui ferme la parenthese ouverte juste avant `after`, parentheses echappees ignorees."""
     depth = 1
     for position, character in enumerate(after):
@@ -76,7 +94,7 @@ def lacks_body(lang: str, signature: str, after: str, body_mark: int) -> bool:
     celle d'un rappel, mesure sous le nom de l'appele."""
     if lang not in _SEMICOLONLESS_LANGS or (lang in _KEYWORD_LANGS and _declares(signature)):
         return False
-    closing = _closing_parenthesis(after)
+    closing = closing_parenthesis(after)
     if closing is None or body_mark < closing:
         return False
     if lang in _ANNOTATED_LANGS and _RETURN_TYPE.match(after, closing + 1):
@@ -84,3 +102,41 @@ def lacks_body(lang: str, signature: str, after: str, body_mark: int) -> bool:
     if _BODY_AFTER_PARAMS.match(after, closing + 1):
         return False
     return _ends_statement(after[closing + 1:body_mark])
+
+
+def _opens_body(lang: str, text: str, start: int, position: int) -> bool:
+    """text[position], hors de toute paire, ouvre le corps de l'en-tete commence a `start`."""
+    if text[position] == "{":
+        type_brace = _TYPE_BRACE.get(lang)
+        return not (type_brace and type_brace.search(text[start:position].rstrip()))
+    return lang == "kotlin" and text[position] == "=" and text[position + 1:position + 2] != "="
+
+
+def _ends_header(lang: str, text: str, start: int, position: int) -> bool:
+    """text[position], hors de toute paire, clot un en-tete qu'aucun corps ne suit."""
+    if text[position] != "\n":
+        return text[position] in ";)]}"
+    unfinished = _UNFINISHED_HEADER + (_UNFINISHED_TYPE if lang == "ts" else ())
+    return not (_HEADER_CONTINUATION.match(text, position + 1) or text[start:position].rstrip().endswith(unfinished))
+
+
+def body_position(lang: str, text: str, closing: int) -> Optional[int]:
+    """Position de la `{` (ou du `=` d'un corps-expression Kotlin) qui ouvre le corps de la declaration dont
+    la `)` des parametres est en text[closing], ou None : signature sans corps, ou appel."""
+    start = closing + 1
+    if not _HEADER_START[lang].match(text, start):
+        return None
+    openings, closings = ("([{", ")]}") if lang == "go" else ("([{<", ")]}>")     # Go : `<-chan`
+    depth = 0
+    for position in range(start, min(len(text), start + _HEADER_WINDOW)):
+        character = text[position]
+        if depth == 0:
+            if _opens_body(lang, text, start, position):
+                return position
+            if _ends_header(lang, text, start, position):
+                return None
+        if character in openings:
+            depth += 1
+        elif character in closings and text[position - 1:position + 1] not in ("=>", "->"):
+            depth -= 1
+    return None
