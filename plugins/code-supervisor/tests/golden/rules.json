@@ -2076,6 +2076,16 @@
    ]
   ]
  },
+ "defaut|tout|js/semicolonless_calls.js": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|tout|js/ts/semicolonless.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|js/ts/service.ts": {
   "blocks": [
    [
@@ -4964,6 +4974,16 @@
   "lines": []
  },
  "defaut|un_sur_sept|js/security.js": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|js/semicolonless_calls.js": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|js/ts/semicolonless.ts": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -11068,6 +11088,194 @@
     null
    ]
   ]
+ },
+ "extra|defaut|js/semicolonless_calls.js": {
+  "function_bugs": [
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    2,
+    4,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "function ratio(items) {",
+    "ratio"
+   ]
+  ],
+  "function_quality": [],
+  "functions": [
+   [
+    "ratio",
+    2,
+    4,
+    [
+     "items"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "65dd3fa9"
+   ],
+   [
+    "next",
+    6,
+    8,
+    [
+     "a"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "57562f47"
+   ],
+   [
+    "publish",
+    10,
+    18,
+    [
+     "queue"
+    ],
+    "",
+    "function",
+    "async",
+    8,
+    "8357296c"
+   ],
+   [
+    "defer",
+    20,
+    29,
+    [
+     "task"
+    ],
+    "",
+    "function",
+    "",
+    9,
+    "971cfd54"
+   ],
+   [
+    "onSeparateLine",
+    32,
+    36,
+    [
+     "first",
+     "second"
+    ],
+    "",
+    "function",
+    "",
+    4,
+    "e046ea78"
+   ],
+   [
+    "read",
+    39,
+    41,
+    [
+     "key"
+    ],
+    "",
+    "",
+    "",
+    2,
+    "076b2a82"
+   ],
+   [
+    "useEffect",
+    44,
+    46,
+    [
+     "() ="
+    ],
+    "",
+    "",
+    "",
+    2,
+    "7fc995e9"
+   ],
+   [
+    "watch",
+    48,
+    50,
+    [
+     "source(store)",
+     "async (value) ="
+    ],
+    "",
+    "",
+    "",
+    2,
+    "d0d1756f"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|defaut|js/ts/semicolonless.ts": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "total",
+    2,
+    4,
+    [
+     "lines: number[]"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "069e31df"
+   ],
+   [
+    "each",
+    6,
+    8,
+    [
+     "visit: (line: string) ="
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "52017460"
+   ],
+   [
+    "isReady",
+    10,
+    13,
+    [
+     "state: unknown"
+    ],
+    "",
+    "function",
+    "export",
+    3,
+    "2861981d"
+   ],
+   [
+    "Journal.write",
+    16,
+    21,
+    [
+     "entry: string"
+    ],
+    "Journal",
+    "",
+    "",
+    5,
+    "45b382a8"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
  },
  "extra|defaut|js/ts/service.ts": {
   "function_bugs": [],
@@ -18098,6 +18306,217 @@
    ]
   ]
  },
+ "extra|seuils_fonctions|js/semicolonless_calls.js": {
+  "function_bugs": [
+   [
+    "BUG.DIV_ZERO",
+    "MAJOR",
+    "bug",
+    2,
+    4,
+    "Division par une valeur qui peut valoir zero, sans garde.",
+    "0e1c79b0",
+    "function ratio(items) {",
+    "ratio"
+   ]
+  ],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    10,
+    18,
+    "publish fait 8 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "async function publish(queue) {",
+    "publish"
+   ],
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    20,
+    29,
+    "defer fait 9 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "function defer(task) {",
+    "defer"
+   ]
+  ],
+  "functions": [
+   [
+    "ratio",
+    2,
+    4,
+    [
+     "items"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "65dd3fa9"
+   ],
+   [
+    "next",
+    6,
+    8,
+    [
+     "a"
+    ],
+    "",
+    "function",
+    "",
+    2,
+    "57562f47"
+   ],
+   [
+    "publish",
+    10,
+    18,
+    [
+     "queue"
+    ],
+    "",
+    "function",
+    "async",
+    8,
+    "8357296c"
+   ],
+   [
+    "defer",
+    20,
+    29,
+    [
+     "task"
+    ],
+    "",
+    "function",
+    "",
+    9,
+    "971cfd54"
+   ],
+   [
+    "onSeparateLine",
+    32,
+    36,
+    [
+     "first",
+     "second"
+    ],
+    "",
+    "function",
+    "",
+    4,
+    "e046ea78"
+   ],
+   [
+    "read",
+    39,
+    41,
+    [
+     "key"
+    ],
+    "",
+    "",
+    "",
+    2,
+    "076b2a82"
+   ],
+   [
+    "useEffect",
+    44,
+    46,
+    [
+     "() ="
+    ],
+    "",
+    "",
+    "",
+    2,
+    "7fc995e9"
+   ],
+   [
+    "watch",
+    48,
+    50,
+    [
+     "source(store)",
+     "async (value) ="
+    ],
+    "",
+    "",
+    "",
+    2,
+    "d0d1756f"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|seuils_fonctions|js/ts/semicolonless.ts": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "total",
+    2,
+    4,
+    [
+     "lines: number[]"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "069e31df"
+   ],
+   [
+    "each",
+    6,
+    8,
+    [
+     "visit: (line: string) ="
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "52017460"
+   ],
+   [
+    "isReady",
+    10,
+    13,
+    [
+     "state: unknown"
+    ],
+    "",
+    "function",
+    "export",
+    3,
+    "2861981d"
+   ],
+   [
+    "Journal.write",
+    16,
+    21,
+    [
+     "entry: string"
+    ],
+    "Journal",
+    "",
+    "",
+    5,
+    "45b382a8"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|seuils_fonctions|js/ts/service.ts": {
   "function_bugs": [],
   "function_quality": [
@@ -22865,6 +23284,43 @@
    ]
   ]
  },
+ "partial|seuils_fonctions|js/semicolonless_calls.js": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    10,
+    18,
+    "publish fait 8 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "async function publish(queue) {",
+    "publish"
+   ],
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    20,
+    29,
+    "defer fait 9 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "function defer(task) {",
+    "defer"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "partial|seuils_fonctions|js/ts/semicolonless.ts": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "partial|seuils_fonctions|js/ts/service.ts": {
   "function_bugs": [],
   "function_quality": [
@@ -26667,6 +27123,40 @@
     null
    ]
   ]
+ },
+ "seuils_bas|tout|js/semicolonless_calls.js": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 74 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Sans point-virgule : un appel seul sur sa ligne n'est pas une fonction.",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|tout|js/ts/semicolonless.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    6,
+    0,
+    "Ligne de 70 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function each(visit: (line: string) => void, lines: string[]) {",
+    null
+   ]
+  ],
+  "lines": []
  },
  "seuils_bas|tout|js/ts/service.ts": {
   "blocks": [
@@ -30563,6 +31053,40 @@
  "seuils_bas|un_sur_sept|js/security.js": {
   "blocks": [],
   "file": [],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|js/semicolonless_calls.js": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 74 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Sans point-virgule : un appel seul sur sa ligne n'est pas une fonction.",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|js/ts/semicolonless.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    6,
+    0,
+    "Ligne de 70 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function each(visit: (line: string) => void, lines: string[]) {",
+    null
+   ]
+  ],
   "lines": []
  },
  "seuils_bas|un_sur_sept|js/ts/service.ts": {
