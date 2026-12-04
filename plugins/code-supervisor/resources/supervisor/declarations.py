@@ -1,6 +1,7 @@
 """Decorations qui separent une declaration de la forme `nom(` que lisent les expressions regulieres de
 `source` : parametres de type (`func F[T any](`, `function f<T>(`), `?` ou `!` d'un `init?` Swift,
-annotations Kotlin sur la ligne de `fun`.
+annotations Java ou Kotlin sur la ligne de la declaration, recepteur d'une fonction d'extension Kotlin
+(`fun String.nom(`).
 
 Elles sont remplacees par autant d'espaces, sauts de ligne compris : les positions dans le texte sont
 conservees, et une clause ecrite sur plusieurs lignes rejoint la ligne qui la declare. Une declaration n'est
@@ -24,6 +25,16 @@ _ARGUMENTS = r"\((?:[^()\n]|\((?:[^()\n]|\([^()\n]*\))*\))*\)"
 _KOTLIN_ANNOTATIONS = re.compile(
     r"^[ \t]*(?P<hidden>(?:@[\w.:]+(?:%s)?[ \t]*)+)(?=(?:[a-z]+[ \t]+)*fun\b)" % _ARGUMENTS, re.MULTILINE
 )
+_KOTLIN_FUN = re.compile(r"^[ \t]*(?:(?:@[\w.:]+(?:%s)?|[a-z]+)[ \t]+)*fun\b[ \t]*" % _ARGUMENTS, re.MULTILINE)
+_EXTENSION_NAME = re.compile(r"\.[ \t]*(?P<name>[A-Za-z_]\w*)[ \t]*(?=\()")
+_ENDS_WITH_WORD = re.compile(r"\w$")
+# `@interface` declare une annotation, il n'en applique pas une.
+_JAVA_ANNOTATION = re.compile(r"@(?!interface\b)[\w.]+(?:[ \t]*%s)?" % _ARGUMENTS)
+# Debut d'une ligne Java : annotations et modificateurs, dans tout ordre.
+_JAVA_PREFIX = re.compile(
+    r"^[ \t]*(?:(?:%s)[ \t]*|[a-z][a-z-]*[ \t]+)+" % _JAVA_ANNOTATION.pattern, re.MULTILINE
+)
+_JAVA_TYPE_WORD = re.compile(r"\b(?:class|interface|enum|record)\b")
 _GO_FUNCTION = re.compile(r"^[ \t]*func[ \t]+[A-Za-z_]\w*[ \t]*(?=\[)", re.MULTILINE)
 _SWIFT_DECLARATION = re.compile(
     r"^[ \t]*(?:\w+[ \t]+)*(?:func[ \t]+\w+|subscript|init(?P<failable>[?!])?)(?=[<(])", re.MULTILINE
@@ -40,7 +51,7 @@ _TYPESCRIPT_METHOD = re.compile(
 _OPENING_PARENTHESIS = re.compile(r"\s*\(")
 
 
-def _parenthesis_after_clause(text: str, start: int) -> Optional[int]:
+def parenthesis_after_clause(text: str, start: int) -> Optional[int]:
     """Position de la `(` qui suit la clause ouverte en text[start] (`<` ou `[`), ou None."""
     angles = text[start] == "<"     # entre crochets (Go), `<-chan` n'ouvre rien
     openings, closings = ("<([{", ">)]}") if angles else ("([{", ")]}")
@@ -60,7 +71,7 @@ def _parenthesis_after_clause(text: str, start: int) -> Optional[int]:
 def _clause_decorations(pattern: re.Pattern, text: str) -> Iterator[_Decoration]:
     """Parametres de type qui suivent chaque declaration reconnue par `pattern`."""
     for match in pattern.finditer(text):
-        parenthesis = _parenthesis_after_clause(text, match.end())
+        parenthesis = parenthesis_after_clause(text, match.end())
         if parenthesis is not None:
             yield match.end(), parenthesis, parenthesis
 
@@ -77,10 +88,30 @@ def _typescript_decorations(text: str) -> Iterator[_Decoration]:
 def _swift_decorations(text: str) -> Iterator[_Decoration]:
     for match in _SWIFT_DECLARATION.finditer(text):
         end = match.end()
-        parenthesis = _parenthesis_after_clause(text, end) if text[end] == "<" else end
+        parenthesis = parenthesis_after_clause(text, end) if text[end] == "<" else end
         start = match.start("failable") if match.group("failable") else end
         if parenthesis is not None and start < parenthesis:     # sans `?` ni parametres de type, rien a masquer
             yield start, parenthesis, parenthesis
+
+
+def _extension_name(text: str, start: int) -> Optional[re.Match]:
+    """`.nom` suivi de sa `(`, apres le recepteur d'une fonction d'extension ecrit a partir de `start`, ou None."""
+    depth = 0
+    for position in range(start, min(len(text), start + _CLAUSE_WINDOW)):
+        character = text[position]
+        if depth == 0:
+            name = _EXTENSION_NAME.match(text, position)
+            if name:
+                return name
+            # `nom(` sans point : les parametres d'une fonction qui n'est pas une extension.
+            plain = character == "(" and _ENDS_WITH_WORD.search(text[start:position].rstrip())
+            if plain or character in "={\n":
+                return None
+        if character in "<(":
+            depth += 1
+        elif character in ">)" and text[position - 1:position + 1] != "->":
+            depth -= 1
+    return None
 
 
 def _kotlin_decorations(text: str) -> Iterator[_Decoration]:
@@ -89,10 +120,29 @@ def _kotlin_decorations(text: str) -> Iterator[_Decoration]:
         parenthesis = text.find("(", end, end + _PARAMETERS_WINDOW)
         if parenthesis != -1:
             yield start, end, parenthesis
+    # Apres les annotations : sur une meme ligne, l'en-tete du recepteur prevaut.
+    for match in _KOTLIN_FUN.finditer(text):
+        name = _extension_name(text, match.end())
+        if name:
+            yield match.end(), name.start("name"), name.end()
+
+
+def _java_decorations(text: str) -> Iterator[_Decoration]:
+    for prefix in _JAVA_PREFIX.finditer(text):
+        annotations = list(_JAVA_ANNOTATION.finditer(text, prefix.start(), prefix.end()))
+        # Un type annote (`record Point(`) n'est pas une methode.
+        if not annotations or _JAVA_TYPE_WORD.search(_JAVA_ANNOTATION.sub(" ", prefix.group())):
+            continue
+        line_end = text.find("\n", prefix.end())
+        parenthesis = text.find("(", prefix.end(), len(text) if line_end == -1 else line_end)
+        if parenthesis != -1:
+            for annotation in annotations:
+                yield annotation.start(), annotation.end(), parenthesis
 
 
 _DECORATIONS = {
     "go": _go_decorations,
+    "java": _java_decorations,
     "kotlin": _kotlin_decorations,
     "swift": _swift_decorations,
     "ts": _typescript_decorations,

@@ -26,6 +26,7 @@ _TYPE_CONTINUATION = re.compile(r"\s*(?:[{|&?:.]|=>|(?:extends|is)\b)")
 # En-tete d'une declaration, de la `)` des parametres a son corps. Ce qui peut l'ouvrir (en Go, tout type) :
 _HEADER_START = {
     "go": re.compile(""),
+    "java": re.compile(r"\s*(?:\{|throws\b)"),
     "kotlin": re.compile(r"\s*(?:\{|:|=(?!=)|where\b)"),
     "swift": re.compile(r"\s*(?:\{|->|(?:async|throws|rethrows|where)\b)"),
     "ts": re.compile(r"\s*[{:]"),

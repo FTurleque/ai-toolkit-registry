@@ -9,6 +9,14 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Corrigé — `code-supervisor` 1.5.6 : constantes fléchées, annotations Java, extensions Kotlin et noms réservés
+
+- JavaScript et TypeScript : les fonctions fléchées affectées à une constante ou à une variable (`const doubler = (valeur) => {`), génériques, `async`, curryfiées ou à type annoté comprises. Un type fonction, une parenthèse ou un appel affectés ne sont pas des fonctions.
+- Java : une méthode annotée sur la ligne de sa déclaration (`@Override public String toString() {`), lue seulement avec son corps.
+- Kotlin : les fonctions d'extension (`fun String.nom(`). Un récepteur de type fonction (`fun ((Int) -> String).nom(`) ne produit plus une fonction nommée `fun`.
+- Les fonctions nommées `match`, `and`, `or`, `assert` ou `lambda` sont lues quand leur ligne les déclare ; l'emploi du mot-clé, de l'opérateur ou de l'appel de même nom reste ignoré.
+- Ces fonctions sont désormais contrôlées : des constats nouveaux peuvent apparaître sur du code inchangé dès qu'il est modifié.
+
 ### Corrigé — `code-supervisor` 1.5.5 : des fonctions réelles n'étaient pas vues
 
 - Go et Swift : les fonctions génériques (`func Plus[T any](`, `func plus<T>(`), `init<S>`, `subscript<I>`, ainsi que les initialiseurs `init?` et `init!`.
