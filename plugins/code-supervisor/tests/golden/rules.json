@@ -14,6 +14,11 @@
   "file": [],
   "lines": []
  },
+ "defaut|tout|cpp/keyword_names.cpp": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|cs/Arrow.cs": {
   "blocks": [],
   "file": [],
@@ -405,6 +410,23 @@
   "file": [],
   "lines": []
  },
+ "defaut|tout|java/InlineAnnotations.java": {
+  "blocks": [],
+  "file": [],
+  "lines": [
+   [
+    "BUG.SUPPRESS",
+    "MAJOR",
+    "convention",
+    12,
+    0,
+    "Avertissement de l'outillage qualite neutralise.",
+    "20d1c2eb",
+    "@SuppressWarnings(\"unchecked\") private static <T> List<T> convertir(Object source) {",
+    null
+   ]
+  ]
+ },
  "defaut|tout|java/InlineCatches.java": {
   "blocks": [
    [
@@ -463,6 +485,34 @@
     "Capture d'exception trop large.",
     "6fc54750",
     "try { parse(s); } catch (RuntimeException e) { }",
+    null
+   ]
+  ]
+ },
+ "defaut|tout|java/KeywordNames.java": {
+  "blocks": [],
+  "file": [],
+  "lines": [
+   [
+    "BUG.ASSERT_PROD",
+    "MINOR",
+    "bug",
+    23,
+    0,
+    "Validation par assert dans du code de production : les assertions peuvent etre desactivees a l'execution.",
+    "c83d97ab",
+    "assert (condition) : \"attendu\";",
+    null
+   ],
+   [
+    "BUG.ASSERT_PROD",
+    "MINOR",
+    "bug",
+    24,
+    0,
+    "Validation par assert dans du code de production : les assertions peuvent etre desactivees a l'execution.",
+    "c83d97ab",
+    "assert condition;",
     null
    ]
   ]
@@ -2006,6 +2056,11 @@
    ]
   ]
  },
+ "defaut|tout|js/arrow_constants.js": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|js/division_guards.js": {
   "blocks": [],
   "file": [],
@@ -2063,6 +2118,11 @@
     null
    ]
   ]
+ },
+ "defaut|tout|js/keyword_names.js": {
+  "blocks": [],
+  "file": [],
+  "lines": []
  },
  "defaut|tout|js/lang_filters.js": {
   "blocks": [],
@@ -2241,6 +2301,11 @@
    ]
   ]
  },
+ "defaut|tout|js/types/ArrowConstants.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|js/types/Generics.ts": {
   "blocks": [],
   "file": [],
@@ -2322,7 +2387,17 @@
   "file": [],
   "lines": []
  },
+ "defaut|tout|kt/Extensions.kt": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|kt/Funs.kt": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|tout|kt/KeywordNames.kt": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -2394,6 +2469,11 @@
   ]
  },
  "defaut|tout|misc/duplicated.yaml": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|tout|misc/keyword_names.php": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -3383,6 +3463,11 @@
   ],
   "lines": []
  },
+ "defaut|tout|rs/keyword_names.rs": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|rs/lib.rs": {
   "blocks": [],
   "file": [],
@@ -3429,6 +3514,11 @@
   "lines": []
  },
  "defaut|un_sur_sept|cpp/Special.cpp": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|cpp/keyword_names.cpp": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -3756,6 +3846,11 @@
   "file": [],
   "lines": []
  },
+ "defaut|un_sur_sept|java/InlineAnnotations.java": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|un_sur_sept|java/InlineCatches.java": {
   "blocks": [
    [
@@ -3814,6 +3909,34 @@
     "Capture d'exception trop large.",
     "6fc54750",
     "try { parse(s); } catch (RuntimeException e) { }",
+    null
+   ]
+  ]
+ },
+ "defaut|un_sur_sept|java/KeywordNames.java": {
+  "blocks": [],
+  "file": [],
+  "lines": [
+   [
+    "BUG.ASSERT_PROD",
+    "MINOR",
+    "bug",
+    23,
+    0,
+    "Validation par assert dans du code de production : les assertions peuvent etre desactivees a l'execution.",
+    "c83d97ab",
+    "assert (condition) : \"attendu\";",
+    null
+   ],
+   [
+    "BUG.ASSERT_PROD",
+    "MINOR",
+    "bug",
+    24,
+    0,
+    "Validation par assert dans du code de production : les assertions peuvent etre desactivees a l'execution.",
+    "c83d97ab",
+    "assert condition;",
     null
    ]
   ]
@@ -4971,6 +5094,11 @@
    ]
   ]
  },
+ "defaut|un_sur_sept|js/arrow_constants.js": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|un_sur_sept|js/division_guards.js": {
   "blocks": [],
   "file": [],
@@ -5017,6 +5145,11 @@
     null
    ]
   ]
+ },
+ "defaut|un_sur_sept|js/keyword_names.js": {
+  "blocks": [],
+  "file": [],
+  "lines": []
  },
  "defaut|un_sur_sept|js/lang_filters.js": {
   "blocks": [],
@@ -5150,6 +5283,11 @@
    ]
   ]
  },
+ "defaut|un_sur_sept|js/types/ArrowConstants.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|un_sur_sept|js/types/Generics.ts": {
   "blocks": [],
   "file": [],
@@ -5231,7 +5369,17 @@
   "file": [],
   "lines": []
  },
+ "defaut|un_sur_sept|kt/Extensions.kt": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|un_sur_sept|kt/Funs.kt": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|kt/KeywordNames.kt": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -5279,6 +5427,11 @@
   ]
  },
  "defaut|un_sur_sept|misc/duplicated.yaml": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|misc/keyword_names.php": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -6032,6 +6185,11 @@
     null
    ]
   ],
+  "lines": []
+ },
+ "defaut|un_sur_sept|rs/keyword_names.rs": {
+  "blocks": [],
+  "file": [],
   "lines": []
  },
  "defaut|un_sur_sept|rs/lib.rs": {
@@ -7077,6 +7235,30 @@
     "",
     2,
     "f6ba9bcc"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|defaut|cpp/keyword_names.cpp": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "combiner",
+    9,
+    18,
+    [
+     "bool premier",
+     "bool second",
+     "bool troisieme"
+    ],
+    "",
+    "bool",
+    "",
+    9,
+    "896b3a6b"
    ]
   ],
   "imports": [],
@@ -8606,6 +8788,14 @@
   "naming": [],
   "security": []
  },
+ "extra|defaut|java/InlineAnnotations.java": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|defaut|java/InlineCatches.java": {
   "function_bugs": [],
   "function_quality": [],
@@ -8715,6 +8905,28 @@
     "p"
    ]
   ],
+  "security": []
+ },
+ "extra|defaut|java/KeywordNames.java": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "KeywordNames.controler",
+    22,
+    25,
+    [
+     "boolean condition"
+    ],
+    "KeywordNames",
+    "void",
+    "",
+    3,
+    "18b08814"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
   "security": []
  },
  "extra|defaut|java/LoopFilling.java": {
@@ -10783,6 +10995,14 @@
   ],
   "security": []
  },
+ "extra|defaut|js/arrow_constants.js": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|defaut|js/division_guards.js": {
   "function_bugs": [
    [
@@ -11179,6 +11399,28 @@
     "",
     0,
     "e3b0c442"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|defaut|js/keyword_names.js": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "verifier",
+    25,
+    33,
+    [
+     "() ="
+    ],
+    "",
+    "",
+    "",
+    8,
+    "d9e91ad7"
    ]
   ],
   "imports": [],
@@ -11687,6 +11929,14 @@
     "s"
    ]
   ],
+  "security": []
+ },
+ "extra|defaut|js/types/ArrowConstants.ts": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [],
+  "imports": [],
+  "naming": [],
   "security": []
  },
  "extra|defaut|js/types/Generics.ts": {
@@ -12239,6 +12489,39 @@
   "naming": [],
   "security": []
  },
+ "extra|defaut|kt/Extensions.kt": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "fun",
+    19,
+    21,
+    [
+     "(Int) -"
+    ],
+    "",
+    "",
+    "",
+    2,
+    "98c3ce1b"
+   ],
+   [
+    "lancer",
+    50,
+    55,
+    [],
+    "",
+    "",
+    "fun",
+    5,
+    "dbaa2114"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|defaut|kt/Funs.kt": {
   "function_bugs": [],
   "function_quality": [],
@@ -12295,6 +12578,39 @@
     "fun",
     0,
     "e3b0c442"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|defaut|kt/KeywordNames.kt": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "KeywordNames.controler",
+    10,
+    17,
+    [
+     "valeur: Int"
+    ],
+    "KeywordNames",
+    "",
+    "fun",
+    7,
+    "1e43fcf7"
+   ],
+   [
+    "vider",
+    26,
+    28,
+    [],
+    "",
+    "",
+    "fun",
+    2,
+    "aeae4385"
    ]
   ],
   "imports": [],
@@ -12523,6 +12839,28 @@
   "function_bugs": [],
   "function_quality": [],
   "functions": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|defaut|misc/keyword_names.php": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "Filtre.classer",
+    11,
+    23,
+    [
+     "$valeur"
+    ],
+    "Filtre",
+    "function",
+    "public",
+    12,
+    "0535f5a9"
+   ]
+  ],
   "imports": [],
   "naming": [],
   "security": []
@@ -13728,6 +14066,42 @@
   "naming": [],
   "security": []
  },
+ "extra|defaut|rs/keyword_names.rs": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "classer",
+    15,
+    20,
+    [
+     "gauche: bool",
+     "droite: bool"
+    ],
+    "",
+    "fn",
+    "",
+    5,
+    "4a795b65"
+   ],
+   [
+    "choisir",
+    22,
+    28,
+    [
+     "valeur: i32"
+    ],
+    "",
+    "fn",
+    "",
+    6,
+    "b98d0b4c"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|defaut|rs/lib.rs": {
   "function_bugs": [],
   "function_quality": [],
@@ -14131,6 +14505,75 @@
     "",
     2,
     "f6ba9bcc"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|seuils_fonctions|cpp/keyword_names.cpp": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.CYCLOMATIC_HIGH",
+    "MAJOR",
+    "complexite",
+    9,
+    18,
+    "combiner a une complexite cyclomatique de 6 (seuil 4) : trop de chemins d'execution pour etre testee et relue surement.",
+    "2d5a30dc",
+    "bool combiner(bool premier, bool second, bool troisieme) {",
+    "combiner"
+   ],
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    9,
+    18,
+    "combiner fait 9 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "bool combiner(bool premier, bool second, bool troisieme) {",
+    "combiner"
+   ],
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    9,
+    18,
+    "combiner prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "bool combiner(bool premier, bool second, bool troisieme) {",
+    "combiner"
+   ],
+   [
+    "CPX.CONDITION",
+    "MINOR",
+    "complexite",
+    12,
+    0,
+    "Condition composee de 2 operateurs booleens dans combiner.",
+    "002d039a",
+    "and (second or troisieme)) {",
+    "combiner"
+   ]
+  ],
+  "functions": [
+   [
+    "combiner",
+    9,
+    18,
+    [
+     "bool premier",
+     "bool second",
+     "bool troisieme"
+    ],
+    "",
+    "bool",
+    "",
+    9,
+    "896b3a6b"
    ]
   ],
   "imports": [],
@@ -15957,6 +16400,14 @@
   "naming": [],
   "security": []
  },
+ "extra|seuils_fonctions|java/InlineAnnotations.java": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|seuils_fonctions|java/InlineCatches.java": {
   "function_bugs": [],
   "function_quality": [
@@ -16078,6 +16529,28 @@
     "p"
    ]
   ],
+  "security": []
+ },
+ "extra|seuils_fonctions|java/KeywordNames.java": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "KeywordNames.controler",
+    22,
+    25,
+    [
+     "boolean condition"
+    ],
+    "KeywordNames",
+    "void",
+    "",
+    3,
+    "18b08814"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
   "security": []
  },
  "extra|seuils_fonctions|java/LoopFilling.java": {
@@ -18709,6 +19182,14 @@
   ],
   "security": []
  },
+ "extra|seuils_fonctions|js/arrow_constants.js": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|seuils_fonctions|js/division_guards.js": {
   "function_bugs": [
    [
@@ -19210,6 +19691,40 @@
     "",
     0,
     "e3b0c442"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|seuils_fonctions|js/keyword_names.js": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    25,
+    33,
+    "verifier fait 8 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "verifier(() => {",
+    "verifier"
+   ]
+  ],
+  "functions": [
+   [
+    "verifier",
+    25,
+    33,
+    [
+     "() ="
+    ],
+    "",
+    "",
+    "",
+    8,
+    "d9e91ad7"
    ]
   ],
   "imports": [],
@@ -19787,6 +20302,14 @@
     "s"
    ]
   ],
+  "security": []
+ },
+ "extra|seuils_fonctions|js/types/ArrowConstants.ts": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [],
+  "imports": [],
+  "naming": [],
   "security": []
  },
  "extra|seuils_fonctions|js/types/Generics.ts": {
@@ -20419,6 +20942,39 @@
   "naming": [],
   "security": []
  },
+ "extra|seuils_fonctions|kt/Extensions.kt": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "fun",
+    19,
+    21,
+    [
+     "(Int) -"
+    ],
+    "",
+    "",
+    "",
+    2,
+    "98c3ce1b"
+   ],
+   [
+    "lancer",
+    50,
+    55,
+    [],
+    "",
+    "",
+    "fun",
+    5,
+    "dbaa2114"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|seuils_fonctions|kt/Funs.kt": {
   "function_bugs": [],
   "function_quality": [],
@@ -20475,6 +21031,51 @@
     "fun",
     0,
     "e3b0c442"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|seuils_fonctions|kt/KeywordNames.kt": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    10,
+    17,
+    "KeywordNames.controler fait 7 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "fun controler(valeur: Int) {",
+    "KeywordNames.controler"
+   ]
+  ],
+  "functions": [
+   [
+    "KeywordNames.controler",
+    10,
+    17,
+    [
+     "valeur: Int"
+    ],
+    "KeywordNames",
+    "",
+    "fun",
+    7,
+    "1e43fcf7"
+   ],
+   [
+    "vider",
+    26,
+    28,
+    [],
+    "",
+    "",
+    "fun",
+    2,
+    "aeae4385"
    ]
   ],
   "imports": [],
@@ -20817,6 +21418,51 @@
   "function_bugs": [],
   "function_quality": [],
   "functions": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|seuils_fonctions|misc/keyword_names.php": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.LONG_FUNCTION",
+    "MAJOR",
+    "complexite",
+    11,
+    23,
+    "Filtre.classer fait 12 lignes (seuil 10).",
+    "38f77482",
+    "public function classer($valeur) {",
+    "Filtre.classer"
+   ],
+   [
+    "CPX.CONDITION",
+    "MINOR",
+    "complexite",
+    19,
+    0,
+    "Condition composee de 1 operateurs booleens dans Filtre.classer.",
+    "002d039a",
+    "$rang or die(\"vide\");",
+    "Filtre.classer"
+   ]
+  ],
+  "functions": [
+   [
+    "Filtre.classer",
+    11,
+    23,
+    [
+     "$valeur"
+    ],
+    "Filtre",
+    "function",
+    "public",
+    12,
+    "0535f5a9"
+   ]
+  ],
   "imports": [],
   "naming": [],
   "security": []
@@ -22227,6 +22873,54 @@
   "naming": [],
   "security": []
  },
+ "extra|seuils_fonctions|rs/keyword_names.rs": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    22,
+    28,
+    "choisir fait 6 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "fn choisir(valeur: i32) -> u8 {",
+    "choisir"
+   ]
+  ],
+  "functions": [
+   [
+    "classer",
+    15,
+    20,
+    [
+     "gauche: bool",
+     "droite: bool"
+    ],
+    "",
+    "fn",
+    "",
+    5,
+    "4a795b65"
+   ],
+   [
+    "choisir",
+    22,
+    28,
+    [
+     "valeur: i32"
+    ],
+    "",
+    "fn",
+    "",
+    6,
+    "b98d0b4c"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|seuils_fonctions|rs/lib.rs": {
   "function_bugs": [],
   "function_quality": [],
@@ -22660,6 +23354,58 @@
  "partial|seuils_fonctions|cpp/Special.cpp": {
   "function_bugs": [],
   "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "partial|seuils_fonctions|cpp/keyword_names.cpp": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.CYCLOMATIC_HIGH",
+    "MAJOR",
+    "complexite",
+    9,
+    18,
+    "combiner a une complexite cyclomatique de 6 (seuil 4) : trop de chemins d'execution pour etre testee et relue surement.",
+    "2d5a30dc",
+    "bool combiner(bool premier, bool second, bool troisieme) {",
+    "combiner"
+   ],
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    9,
+    18,
+    "combiner fait 9 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "bool combiner(bool premier, bool second, bool troisieme) {",
+    "combiner"
+   ],
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    9,
+    18,
+    "combiner prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "bool combiner(bool premier, bool second, bool troisieme) {",
+    "combiner"
+   ],
+   [
+    "CPX.CONDITION",
+    "MINOR",
+    "complexite",
+    12,
+    0,
+    "Condition composee de 2 operateurs booleens dans combiner.",
+    "002d039a",
+    "and (second or troisieme)) {",
+    "combiner"
+   ]
+  ],
   "imports": [],
   "naming": [],
   "security": []
@@ -23372,6 +24118,13 @@
   "naming": [],
   "security": []
  },
+ "partial|seuils_fonctions|java/InlineAnnotations.java": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "partial|seuils_fonctions|java/InlineCatches.java": {
   "function_bugs": [],
   "function_quality": [
@@ -23401,6 +24154,13 @@
     "s"
    ]
   ],
+  "security": []
+ },
+ "partial|seuils_fonctions|java/KeywordNames.java": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
   "security": []
  },
  "partial|seuils_fonctions|java/LoopFilling.java": {
@@ -24827,6 +25587,13 @@
   "naming": [],
   "security": []
  },
+ "partial|seuils_fonctions|js/arrow_constants.js": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "partial|seuils_fonctions|js/division_guards.js": {
   "function_bugs": [
    [
@@ -24990,6 +25757,25 @@
  "partial|seuils_fonctions|js/exit.test.js": {
   "function_bugs": [],
   "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "partial|seuils_fonctions|js/keyword_names.js": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    25,
+    33,
+    "verifier fait 8 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "verifier(() => {",
+    "verifier"
+   ]
+  ],
   "imports": [],
   "naming": [],
   "security": []
@@ -25184,6 +25970,13 @@
   "naming": [],
   "security": []
  },
+ "partial|seuils_fonctions|js/types/ArrowConstants.ts": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "partial|seuils_fonctions|js/types/Generics.ts": {
   "function_bugs": [],
   "function_quality": [
@@ -25313,9 +26106,35 @@
   "naming": [],
   "security": []
  },
+ "partial|seuils_fonctions|kt/Extensions.kt": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "partial|seuils_fonctions|kt/Funs.kt": {
   "function_bugs": [],
   "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "partial|seuils_fonctions|kt/KeywordNames.kt": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    10,
+    17,
+    "KeywordNames.controler fait 7 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "fun controler(valeur: Int) {",
+    "KeywordNames.controler"
+   ]
+  ],
   "imports": [],
   "naming": [],
   "security": []
@@ -25491,6 +26310,36 @@
  "partial|seuils_fonctions|misc/duplicated.yaml": {
   "function_bugs": [],
   "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "partial|seuils_fonctions|misc/keyword_names.php": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.LONG_FUNCTION",
+    "MAJOR",
+    "complexite",
+    11,
+    23,
+    "Filtre.classer fait 12 lignes (seuil 10).",
+    "38f77482",
+    "public function classer($valeur) {",
+    "Filtre.classer"
+   ],
+   [
+    "CPX.CONDITION",
+    "MINOR",
+    "complexite",
+    19,
+    0,
+    "Condition composee de 1 operateurs booleens dans Filtre.classer.",
+    "002d039a",
+    "$rang or die(\"vide\");",
+    "Filtre.classer"
+   ]
+  ],
   "imports": [],
   "naming": [],
   "security": []
@@ -26211,6 +27060,25 @@
   "naming": [],
   "security": []
  },
+ "partial|seuils_fonctions|rs/keyword_names.rs": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.FUNCTION_SIZE",
+    "MINOR",
+    "complexite",
+    22,
+    28,
+    "choisir fait 6 lignes (seuil souhaite 5).",
+    "e293d83e",
+    "fn choisir(valeur: i32) -> u8 {",
+    "choisir"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "partial|seuils_fonctions|rs/lib.rs": {
   "function_bugs": [],
   "function_quality": [],
@@ -26340,6 +27208,11 @@
   "lines": []
  },
  "seuils_bas|tout|cpp/Special.cpp": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "seuils_bas|tout|cpp/keyword_names.cpp": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -27020,6 +27893,57 @@
   "file": [],
   "lines": []
  },
+ "seuils_bas|tout|java/InlineAnnotations.java": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    12,
+    0,
+    "Ligne de 86 caracteres (seuil 60).",
+    "b875b8b0",
+    "@SuppressWarnings(\"unchecked\") private static <T> List<T> convertir(Object source) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    20,
+    0,
+    "Ligne de 71 caracteres (seuil 60).",
+    "b875b8b0",
+    "public @ResponseBody String repondre(@PathVariable(\"id\") String id) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    36,
+    0,
+    "Ligne de 66 caracteres (seuil 60).",
+    "b875b8b0",
+    "@Foo(\"record\") public record Point(int abscisse, int ordonnee) {",
+    null
+   ]
+  ],
+  "lines": [
+   [
+    "BUG.SUPPRESS",
+    "MAJOR",
+    "convention",
+    12,
+    0,
+    "Avertissement de l'outillage qualite neutralise.",
+    "20d1c2eb",
+    "@SuppressWarnings(\"unchecked\") private static <T> List<T> convertir(Object source) {",
+    null
+   ]
+  ]
+ },
  "seuils_bas|tout|java/InlineCatches.java": {
   "blocks": [
    [
@@ -27112,6 +28036,34 @@
     "Capture d'exception trop large.",
     "6fc54750",
     "try { parse(s); } catch (RuntimeException e) { }",
+    null
+   ]
+  ]
+ },
+ "seuils_bas|tout|java/KeywordNames.java": {
+  "blocks": [],
+  "file": [],
+  "lines": [
+   [
+    "BUG.ASSERT_PROD",
+    "MINOR",
+    "bug",
+    23,
+    0,
+    "Validation par assert dans du code de production : les assertions peuvent etre desactivees a l'execution.",
+    "c83d97ab",
+    "assert (condition) : \"attendu\";",
+    null
+   ],
+   [
+    "BUG.ASSERT_PROD",
+    "MINOR",
+    "bug",
+    24,
+    0,
+    "Validation par assert dans du code de production : les assertions peuvent etre desactivees a l'execution.",
+    "c83d97ab",
+    "assert condition;",
     null
    ]
   ]
@@ -28990,6 +29942,56 @@
    ]
   ]
  },
+ "seuils_bas|tout|js/arrow_constants.js": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 66 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Une fonction flechee affectee a une constante est une fonction.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    42,
+    0,
+    "Ligne de 82 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Aucune fleche n'est affectee : ni parenthese, ni appel ne devient une fonction.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    53,
+    0,
+    "Ligne de 109 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Sans accolades, le corps ne se poursuit que par la paire qu'il ouvre en fin de ligne, dans sa declaration.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    60,
+    0,
+    "Ligne de 62 caracteres (seuil 60).",
+    "b875b8b0",
+    "const nettoyer = (texte) => texte.replace(/[<[].+/, '').trim()",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|tout|js/division_guards.js": {
   "blocks": [],
   "file": [],
@@ -29082,6 +30084,11 @@
     null
    ]
   ]
+ },
+ "seuils_bas|tout|js/keyword_names.js": {
+  "blocks": [],
+  "file": [],
+  "lines": []
  },
  "seuils_bas|tout|js/lang_filters.js": {
   "blocks": [],
@@ -29329,6 +30336,111 @@
     null
    ]
   ]
+ },
+ "seuils_bas|tout|js/types/ArrowConstants.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    5,
+    0,
+    "Ligne de 70 caracteres (seuil 60).",
+    "b875b8b0",
+    "export const traiter: Gestionnaire<Evenement> = async (evenement) => {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    13,
+    0,
+    "Ligne de 90 caracteres (seuil 60).",
+    "b875b8b0",
+    "const filtrer = <Entree extends { id: string }>(entrees: Entree[]): Promise<Entree[]> => {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    25,
+    0,
+    "Ligne de 68 caracteres (seuil 60).",
+    "b875b8b0",
+    "const relier: (suite: (code: number) => void) => void = (suite) => {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    29,
+    0,
+    "Ligne de 68 caracteres (seuil 60).",
+    "b875b8b0",
+    "const annoncer = (rappel: (code: number) => void, code: number) => {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    33,
+    0,
+    "Ligne de 73 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Types et declarations : une fleche y decrit une signature, sans corps.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    41,
+    0,
+    "Ligne de 91 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Corps-expression : mesure jusqu'a la fermante de ce que sa premiere ligne laisse ouvert.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    47,
+    0,
+    "Ligne de 69 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Signatures au nom reserve et au type de retour objet : sans corps.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    52,
+    0,
+    "Ligne de 66 caracteres (seuil 60).",
+    "b875b8b0",
+    "static assert(valeur: unknown, nom: string): asserts valeur is {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    62,
+    0,
+    "Ligne de 61 caracteres (seuil 60).",
+    "b875b8b0",
+    "declare function assert(valeur: unknown): asserts valeur is {",
+    null
+   ]
+  ],
+  "lines": []
  },
  "seuils_bas|tout|js/types/Generics.ts": {
   "blocks": [],
@@ -29791,9 +30903,76 @@
   "file": [],
   "lines": []
  },
+ "seuils_bas|tout|kt/Extensions.kt": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    9,
+    0,
+    "Ligne de 61 caracteres (seuil 60).",
+    "b875b8b0",
+    "fun List<Map<String, Int>>.cumuler(): Int = sumOf { it.size }",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    35,
+    0,
+    "Ligne de 65 caracteres (seuil 60).",
+    "b875b8b0",
+    "@Composable fun Modifier.encadrer(epaisseur: Int): Modifier {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    44,
+    0,
+    "Ligne de 64 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Signature sans corps, et appel d'une extension : rien a lire.",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|tout|kt/Funs.kt": {
   "blocks": [],
   "file": [],
+  "lines": []
+ },
+ "seuils_bas|tout|kt/KeywordNames.kt": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    20,
+    0,
+    "Ligne de 70 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Signatures sans corps : un nom reserve n'en fait pas des fonctions.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    22,
+    0,
+    "Ligne de 61 caracteres (seuil 60).",
+    "b875b8b0",
+    "fun match(requete: Requete = definedExternally): Promesse",
+    null
+   ]
+  ],
   "lines": []
  },
  "seuils_bas|tout|kt/SemicolonlessCalls.kt": {
@@ -29897,6 +31076,11 @@
   ]
  },
  "seuils_bas|tout|misc/duplicated.yaml": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "seuils_bas|tout|misc/keyword_names.php": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -31099,6 +32283,11 @@
   ],
   "lines": []
  },
+ "seuils_bas|tout|rs/keyword_names.rs": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "seuils_bas|tout|rs/lib.rs": {
   "blocks": [],
   "file": [],
@@ -31259,6 +32448,11 @@
   "lines": []
  },
  "seuils_bas|un_sur_sept|cpp/Special.cpp": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|cpp/keyword_names.cpp": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -31782,6 +32976,34 @@
   "file": [],
   "lines": []
  },
+ "seuils_bas|un_sur_sept|java/InlineAnnotations.java": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    20,
+    0,
+    "Ligne de 71 caracteres (seuil 60).",
+    "b875b8b0",
+    "public @ResponseBody String repondre(@PathVariable(\"id\") String id) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    36,
+    0,
+    "Ligne de 66 caracteres (seuil 60).",
+    "b875b8b0",
+    "@Foo(\"record\") public record Point(int abscisse, int ordonnee) {",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|un_sur_sept|java/InlineCatches.java": {
   "blocks": [
    [
@@ -31863,6 +33085,34 @@
     "Capture d'exception trop large.",
     "6fc54750",
     "try { parse(s); } catch (RuntimeException e) { }",
+    null
+   ]
+  ]
+ },
+ "seuils_bas|un_sur_sept|java/KeywordNames.java": {
+  "blocks": [],
+  "file": [],
+  "lines": [
+   [
+    "BUG.ASSERT_PROD",
+    "MINOR",
+    "bug",
+    23,
+    0,
+    "Validation par assert dans du code de production : les assertions peuvent etre desactivees a l'execution.",
+    "c83d97ab",
+    "assert (condition) : \"attendu\";",
+    null
+   ],
+   [
+    "BUG.ASSERT_PROD",
+    "MINOR",
+    "bug",
+    24,
+    0,
+    "Validation par assert dans du code de production : les assertions peuvent etre desactivees a l'execution.",
+    "c83d97ab",
+    "assert condition;",
     null
    ]
   ]
@@ -33322,6 +34572,34 @@
    ]
   ]
  },
+ "seuils_bas|un_sur_sept|js/arrow_constants.js": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 66 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Une fonction flechee affectee a une constante est une fonction.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    42,
+    0,
+    "Ligne de 82 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Aucune fleche n'est affectee : ni parenthese, ni appel ne devient une fonction.",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|un_sur_sept|js/division_guards.js": {
   "blocks": [],
   "file": [],
@@ -33392,6 +34670,11 @@
     null
    ]
   ]
+ },
+ "seuils_bas|un_sur_sept|js/keyword_names.js": {
+  "blocks": [],
+  "file": [],
+  "lines": []
  },
  "seuils_bas|un_sur_sept|js/lang_filters.js": {
   "blocks": [],
@@ -33571,6 +34854,67 @@
     null
    ]
   ]
+ },
+ "seuils_bas|un_sur_sept|js/types/ArrowConstants.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    13,
+    0,
+    "Ligne de 90 caracteres (seuil 60).",
+    "b875b8b0",
+    "const filtrer = <Entree extends { id: string }>(entrees: Entree[]): Promise<Entree[]> => {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    29,
+    0,
+    "Ligne de 68 caracteres (seuil 60).",
+    "b875b8b0",
+    "const annoncer = (rappel: (code: number) => void, code: number) => {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    41,
+    0,
+    "Ligne de 91 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Corps-expression : mesure jusqu'a la fermante de ce que sa premiere ligne laisse ouvert.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    52,
+    0,
+    "Ligne de 66 caracteres (seuil 60).",
+    "b875b8b0",
+    "static assert(valeur: unknown, nom: string): asserts valeur is {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    62,
+    0,
+    "Ligne de 61 caracteres (seuil 60).",
+    "b875b8b0",
+    "declare function assert(valeur: unknown): asserts valeur is {",
+    null
+   ]
+  ],
+  "lines": []
  },
  "seuils_bas|un_sur_sept|js/types/Generics.ts": {
   "blocks": [],
@@ -33945,9 +35289,76 @@
   "file": [],
   "lines": []
  },
+ "seuils_bas|un_sur_sept|kt/Extensions.kt": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    9,
+    0,
+    "Ligne de 61 caracteres (seuil 60).",
+    "b875b8b0",
+    "fun List<Map<String, Int>>.cumuler(): Int = sumOf { it.size }",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    35,
+    0,
+    "Ligne de 65 caracteres (seuil 60).",
+    "b875b8b0",
+    "@Composable fun Modifier.encadrer(epaisseur: Int): Modifier {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    44,
+    0,
+    "Ligne de 64 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Signature sans corps, et appel d'une extension : rien a lire.",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|un_sur_sept|kt/Funs.kt": {
   "blocks": [],
   "file": [],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|kt/KeywordNames.kt": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    20,
+    0,
+    "Ligne de 70 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Signatures sans corps : un nom reserve n'en fait pas des fonctions.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    22,
+    0,
+    "Ligne de 61 caracteres (seuil 60).",
+    "b875b8b0",
+    "fun match(requete: Requete = definedExternally): Promesse",
+    null
+   ]
+  ],
   "lines": []
  },
  "seuils_bas|un_sur_sept|kt/SemicolonlessCalls.kt": {
@@ -34005,6 +35416,11 @@
   ]
  },
  "seuils_bas|un_sur_sept|misc/duplicated.yaml": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|misc/keyword_names.php": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -34928,6 +36344,11 @@
     null
    ]
   ],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|rs/keyword_names.rs": {
+  "blocks": [],
+  "file": [],
   "lines": []
  },
  "seuils_bas|un_sur_sept|rs/lib.rs": {
