@@ -9,6 +9,13 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Corrigé — `code-supervisor` 1.5.9 : génériques espacés, annotations SAL et rappels perdus
+
+- Après un nom en `PascalCase` ou qualifié par `::`, un générique écrit avec des blancs (`Map < string, number >`, `std :: map < int, int >`) ou ouvrant sur un nombre négatif (`Range<-1, 1>`) compte de nouveau pour un seul paramètre.
+- C et C++ : les annotations SAL `_Xxx_(…)` sont ignorées à la lecture des fonctions. Elles ne sont plus des fonctions qui recouvrent le corps suivant, et une fonction annotée sur la ligne de sa signature est lue sous son nom.
+- Un rappel précédé d'une expression régulière à parenthèse échappée (`retry(/\)$/, async () => {`) est de nouveau vu.
+- Les constats attribués aux annotations disparaissent ou passent à la fonction réelle ; des constats peuvent apparaître sur les rappels enfin vus.
+
 ### Corrigé — `code-supervisor` 1.5.8 : la lecture des paramètres pouvait durer un temps quadratique
 
 - Derrière un `<` écrit sans blancs et resté sans `>` (`i<n`), chaque flèche suivante faisait relire le texte précédent : un appel de 87 Ko portant 8 000 flèches demandait une trentaine de secondes. Il demande désormais quelques centièmes de seconde.

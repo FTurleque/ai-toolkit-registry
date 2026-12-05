@@ -5,11 +5,25 @@ import re
 from typing import List, NamedTuple, Optional, Tuple
 
 # Ce que lisent le decoupage des parametres et la recherche d'un rappel. Dans `inert`, ni `<` ni `>` n'ouvre ou ne
-# ferme une paire : fleche, decalage, `<=`, canal Go `<-`, comparaison ecrite entre deux blancs.
-_PARAMETER_TOKEN = re.compile(r"(?P<inert>=>|->|<<|<=|<-|(?<=\s)<(?=\s))|[()\[\]{}<>,]")
+# ferme une paire : fleche, decalage, `<=`, canal Go `<-` (suivi d'autre chose qu'un chiffre). Une parenthese
+# echappee est ignoree.
+_PARAMETER_TOKEN = re.compile(r"(?P<inert>=>|->|<<|<=|<-(?!\d))|(?<!\\)[()]|[\[\]{}<>,]")
 _CLOSINGS = {"(": ")", "[": "]", "{": "}", "<": ">"}
 # La fleche d'un rappel. Un `<=` ou un `<-` qui prend son premier caractere n'en laisse pas de lexeme.
 _ARROWS = ("=>", "->")
+# Un `<` ecrit entre deux blancs, ou devant un nombre negatif, se lit aussi comme une comparaison. Il n'ouvre des
+# arguments de type qu'apres un nom de type (`Map`, `std::map`) et devant une liste de types que ferme un `>`.
+_TYPE_NAME_BEFORE = re.compile(r"(?:\b[A-Z]\w*[a-z]\w*|::\s*\w+)\s*\Z")
+_NOT_IN_TYPE_LIST = re.compile(r"[^\w$\s.,:?*&|\[\]-]")
+# Apres le `>` d'une liste de types ne vient ni nombre, ni litteral, ni signe : ce `>`-la compare.
+_NOT_AFTER_TYPE_LIST = re.compile(r"\s*[\d\"'!-]")
+_TYPE_NAME_WINDOW = 80      # caracteres examines avant le `<` pour le nom du type
+_TYPE_LIST_WINDOW = 200     # caracteres examines apres lui pour le `>` qui le ferme
+# Annotation SAL de C et C++ (`_Success_(`, `_Pre_satisfies_(`) : elle qualifie une declaration, elle n'en est pas
+# une.
+_SAL_ANNOTATION = re.compile(r"(?<![\w$])_[A-Z]\w*_[ \t]*\(")
+_ANNOTATION_WINDOW = 2000   # caracteres examines pour la `)` d'une annotation
+_NOT_NEWLINE = re.compile(r"[^\n]")
 # Debut facultatif d'une fonction passee a un appel, et le nom seul de son parametre (`x =>`).
 _ASYNC = re.compile(r"(?:async\s+(?=[\w$(]))?")
 _NAME = re.compile(r"[\w$]+")
@@ -26,6 +40,23 @@ def closing_parenthesis(after: str) -> Optional[int]:
             if depth == 0:
                 return position
     return None
+
+
+def without_sal_annotations(text: str) -> str:
+    """`text` ou chaque annotation SAL et ses arguments deviennent des blancs, lignes et positions conservees. Une
+    annotation dont la `)` n'est pas trouvee reste telle quelle."""
+    parts: List[str] = []
+    kept_from = 0
+    for annotation in _SAL_ANNOTATION.finditer(text):
+        if annotation.start() < kept_from:
+            continue    # ecrite dans une annotation deja effacee
+        closing = closing_parenthesis(text[annotation.end():annotation.end() + _ANNOTATION_WINDOW])
+        if closing is None:
+            continue
+        end = annotation.end() + closing + 1
+        parts += [text[kept_from:annotation.start()], _NOT_NEWLINE.sub(" ", text[annotation.start():end])]
+        kept_from = end
+    return "".join(parts) + text[kept_from:]
 
 
 def match_params(sig_text: str) -> Optional[Tuple[List[str], int]]:
@@ -63,6 +94,33 @@ def _abandon_angles(opened: List[_Pair]) -> None:
     del opened[first:]
 
 
+def _closes_type_list(raw: str, opening: int) -> bool:
+    """Le `<` en raw[opening] ouvre une liste de types que ferme un `>`."""
+    depth = 0
+    for position in range(opening, min(len(raw), opening + _TYPE_LIST_WINDOW)):
+        character = raw[position]
+        if character == "<":
+            depth += 1
+        elif character == ">":
+            if raw[position - 1] == "-":    # la fleche d'un lambda
+                return False
+            depth -= 1
+            if depth == 0:
+                return not _NOT_AFTER_TYPE_LIST.match(raw, position + 1)
+        elif _NOT_IN_TYPE_LIST.match(character):
+            return False
+    return False
+
+
+def _compares(raw: str, opening: int) -> bool:
+    """Le `<` en raw[opening] est une comparaison."""
+    spaced = raw[opening - 1:opening].isspace() and raw[opening + 1:opening + 2].isspace()
+    if not spaced and not raw.startswith("-", opening + 1):
+        return False
+    name = _TYPE_NAME_BEFORE.search(raw, max(0, opening - _TYPE_NAME_WINDOW), opening)
+    return not (name and _closes_type_list(raw, opening))
+
+
 def _read_token(opened: List[_Pair], token: re.Match) -> None:
     """Porte dans `opened` ce que le lexeme ouvre, ferme ou separe. Une fermante sans ouvrante est ignoree."""
     value = token.group()
@@ -71,8 +129,9 @@ def _read_token(opened: List[_Pair], token: re.Match) -> None:
     if value == ",":
         opened[-1].commas.append(token.start())
     elif value in _CLOSINGS:
-        closing = _CLOSINGS[value]
-        opened.append(_Pair(closing, [], closing == ">" or opened[-1].generic))
+        if value != "<" or not _compares(token.string, token.start()):
+            closing = _CLOSINGS[value]
+            opened.append(_Pair(closing, [], closing == ">" or opened[-1].generic))
     else:
         if value != ">":
             _abandon_angles(opened)

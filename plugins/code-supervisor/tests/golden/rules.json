@@ -14,6 +14,11 @@
   "file": [],
   "lines": []
  },
+ "defaut|tout|cpp/annotations.cpp": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|cpp/keyword_names.cpp": {
   "blocks": [],
   "file": [],
@@ -1778,6 +1783,11 @@
    ]
   ]
  },
+ "defaut|tout|java/types/LambdaComparisons.java": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|java/util/Helper.java": {
   "blocks": [],
   "file": [],
@@ -2337,6 +2347,11 @@
   "lines": []
  },
  "defaut|tout|js/types/Shapes.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|tout|js/types/SpacedGenerics.ts": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -3523,6 +3538,11 @@
   "file": [],
   "lines": []
  },
+ "defaut|tout|swift/KeyPaths.swift": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|tout|swift/ParameterReading.swift": {
   "blocks": [],
   "file": [],
@@ -3559,6 +3579,11 @@
   "lines": []
  },
  "defaut|un_sur_sept|cpp/Special.cpp": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|cpp/annotations.cpp": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -4927,6 +4952,11 @@
    ]
   ]
  },
+ "defaut|un_sur_sept|java/types/LambdaComparisons.java": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
  "defaut|un_sur_sept|java/util/Helper.java": {
   "blocks": [],
   "file": [],
@@ -5364,6 +5394,11 @@
   "lines": []
  },
  "defaut|un_sur_sept|js/types/Shapes.ts": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|js/types/SpacedGenerics.ts": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -6288,6 +6323,11 @@
   "lines": []
  },
  "defaut|un_sur_sept|swift/GenericInitializers.swift": {
+  "blocks": [],
+  "file": [],
+  "lines": []
+ },
+ "defaut|un_sur_sept|swift/KeyPaths.swift": {
   "blocks": [],
   "file": [],
   "lines": []
@@ -7325,6 +7365,82 @@
     "",
     2,
     "f6ba9bcc"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|defaut|cpp/annotations.cpp": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "lire",
+    3,
+    8,
+    [
+     "int taille",
+     "int limite"
+    ],
+    "",
+    "int __cdecl",
+    "",
+    5,
+    "63910517"
+   ],
+   [
+    "ecrire",
+    10,
+    14,
+    [
+     "int taille"
+    ],
+    "",
+    "int",
+    "",
+    4,
+    "166ad993"
+   ],
+   [
+    "borner",
+    17,
+    19,
+    [
+     "int valeur"
+    ],
+    "",
+    "int",
+    "",
+    2,
+    "55cdf3c7"
+   ],
+   [
+    "allouer",
+    21,
+    23,
+    [
+     "size_t taille"
+    ],
+    "",
+    "_Ret_maybenull_                                   void*",
+    "",
+    2,
+    "0f69f650"
+   ],
+   [
+    "remplir",
+    28,
+    30,
+    [
+     "int mode",
+     "int taille"
+    ],
+    "",
+    "void",
+    "",
+    2,
+    "53ef8402"
    ]
   ],
   "imports": [],
@@ -11090,6 +11206,42 @@
   ],
   "security": []
  },
+ "extra|defaut|java/types/LambdaComparisons.java": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "LambdaComparisons.lancer",
+    3,
+    7,
+    [
+     "int limit"
+    ],
+    "LambdaComparisons",
+    "void",
+    "",
+    4,
+    "132eaced"
+   ],
+   [
+    "LambdaComparisons.retry",
+    4,
+    6,
+    [
+     "Tries < limit",
+     "essai ->"
+    ],
+    "LambdaComparisons",
+    "",
+    "",
+    2,
+    "9eaf261e"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|defaut|java/util/Helper.java": {
   "function_bugs": [],
   "function_quality": [],
@@ -13102,6 +13254,117 @@
     "",
     8,
     "73bba0d7"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|defaut|js/types/SpacedGenerics.ts": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "charger",
+    2,
+    4,
+    [
+     "index: Map < string, number >",
+     "source: string",
+     "taille: number"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "bcd5ff71"
+   ],
+   [
+    "indexer",
+    6,
+    8,
+    [
+     "table: Map < string, Array < number > >",
+     "cle: string"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "bb28b69a"
+   ],
+   [
+    "borner",
+    11,
+    13,
+    [
+     "plage: Range<-1, 1>",
+     "valeur: number"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "ad5a8884"
+   ],
+   [
+    "encadrer",
+    16,
+    18,
+    [
+     "bas = Taille < maximum",
+     "haut = niveau > 0",
+     "libelle = ''"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "05c0ab30"
+   ],
+   [
+    "retry",
+    21,
+    23,
+    [
+     "/\\)$/",
+     "async () =>"
+    ],
+    "",
+    "",
+    "",
+    2,
+    "6b8550fc"
+   ],
+   [
+    "retry",
+    26,
+    28,
+    [
+     "Config.Max < limit",
+     "size > 0",
+     "async () =>"
+    ],
+    "",
+    "",
+    "",
+    2,
+    "6b8550fc"
+   ],
+   [
+    "check",
+    30,
+    32,
+    [
+     "Total<-1",
+     "size>0",
+     "() =>"
+    ],
+    "",
+    "",
+    "",
+    2,
+    "b76cdf79"
    ]
   ],
   "imports": [],
@@ -15647,6 +15910,29 @@
   "naming": [],
   "security": []
  },
+ "extra|defaut|swift/KeyPaths.swift": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "trier",
+    2,
+    4,
+    [
+     "chemins: [AnyKeyPath] = [\\[Int].count, \\[Int].first]",
+     "limite: Int"
+    ],
+    "",
+    "",
+    "func",
+    2,
+    "a696d650"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|defaut|swift/ParameterReading.swift": {
   "function_bugs": [],
   "function_quality": [],
@@ -15895,6 +16181,82 @@
     "",
     2,
     "f6ba9bcc"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|seuils_fonctions|cpp/annotations.cpp": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "lire",
+    3,
+    8,
+    [
+     "int taille",
+     "int limite"
+    ],
+    "",
+    "int __cdecl",
+    "",
+    5,
+    "63910517"
+   ],
+   [
+    "ecrire",
+    10,
+    14,
+    [
+     "int taille"
+    ],
+    "",
+    "int",
+    "",
+    4,
+    "166ad993"
+   ],
+   [
+    "borner",
+    17,
+    19,
+    [
+     "int valeur"
+    ],
+    "",
+    "int",
+    "",
+    2,
+    "55cdf3c7"
+   ],
+   [
+    "allouer",
+    21,
+    23,
+    [
+     "size_t taille"
+    ],
+    "",
+    "_Ret_maybenull_                                   void*",
+    "",
+    2,
+    "0f69f650"
+   ],
+   [
+    "remplir",
+    28,
+    30,
+    [
+     "int mode",
+     "int taille"
+    ],
+    "",
+    "void",
+    "",
+    2,
+    "53ef8402"
    ]
   ],
   "imports": [],
@@ -20542,6 +20904,42 @@
   ],
   "security": []
  },
+ "extra|seuils_fonctions|java/types/LambdaComparisons.java": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "LambdaComparisons.lancer",
+    3,
+    7,
+    [
+     "int limit"
+    ],
+    "LambdaComparisons",
+    "void",
+    "",
+    4,
+    "132eaced"
+   ],
+   [
+    "LambdaComparisons.retry",
+    4,
+    6,
+    [
+     "Tries < limit",
+     "essai ->"
+    ],
+    "LambdaComparisons",
+    "",
+    "",
+    2,
+    "9eaf261e"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|seuils_fonctions|java/util/Helper.java": {
   "function_bugs": [],
   "function_quality": [],
@@ -22978,6 +23376,184 @@
     "",
     8,
     "73bba0d7"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "extra|seuils_fonctions|js/types/SpacedGenerics.ts": {
+  "function_bugs": [],
+  "function_quality": [
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    2,
+    4,
+    "charger prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "export function charger(index: Map < string, number >, source: string, taille: number) {",
+    "charger"
+   ],
+   [
+    "CPX.CYCLOMATIC",
+    "MINOR",
+    "complexite",
+    16,
+    18,
+    "encadrer a une complexite cyclomatique de 3 (seuil souhaite 2).",
+    "3fbcf346",
+    "export function encadrer(bas = Taille < maximum, haut = niveau > 0, libelle = '') {",
+    "encadrer"
+   ],
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    16,
+    18,
+    "encadrer prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "export function encadrer(bas = Taille < maximum, haut = niveau > 0, libelle = '') {",
+    "encadrer"
+   ],
+   [
+    "CPX.CONDITION",
+    "MINOR",
+    "complexite",
+    17,
+    0,
+    "Condition composee de 1 operateurs booleens dans encadrer.",
+    "002d039a",
+    "return bas || haut ? libelle : null",
+    "encadrer"
+   ],
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    26,
+    28,
+    "retry prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "retry(Config.Max < limit, size > 0, async () => {",
+    "retry"
+   ],
+   [
+    "CPX.TOO_MANY_PARAMS",
+    "MINOR",
+    "complexite",
+    30,
+    32,
+    "check prend 3 parametres (seuil 2).",
+    "714e54b3",
+    "check(Total<-1, size>0, () => {",
+    "check"
+   ]
+  ],
+  "functions": [
+   [
+    "charger",
+    2,
+    4,
+    [
+     "index: Map < string, number >",
+     "source: string",
+     "taille: number"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "bcd5ff71"
+   ],
+   [
+    "indexer",
+    6,
+    8,
+    [
+     "table: Map < string, Array < number > >",
+     "cle: string"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "bb28b69a"
+   ],
+   [
+    "borner",
+    11,
+    13,
+    [
+     "plage: Range<-1, 1>",
+     "valeur: number"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "ad5a8884"
+   ],
+   [
+    "encadrer",
+    16,
+    18,
+    [
+     "bas = Taille < maximum",
+     "haut = niveau > 0",
+     "libelle = ''"
+    ],
+    "",
+    "function",
+    "export",
+    2,
+    "05c0ab30"
+   ],
+   [
+    "retry",
+    21,
+    23,
+    [
+     "/\\)$/",
+     "async () =>"
+    ],
+    "",
+    "",
+    "",
+    2,
+    "6b8550fc"
+   ],
+   [
+    "retry",
+    26,
+    28,
+    [
+     "Config.Max < limit",
+     "size > 0",
+     "async () =>"
+    ],
+    "",
+    "",
+    "",
+    2,
+    "6b8550fc"
+   ],
+   [
+    "check",
+    30,
+    32,
+    [
+     "Total<-1",
+     "size>0",
+     "() =>"
+    ],
+    "",
+    "",
+    "",
+    2,
+    "b76cdf79"
    ]
   ],
   "imports": [],
@@ -25981,6 +26557,29 @@
   "naming": [],
   "security": []
  },
+ "extra|seuils_fonctions|swift/KeyPaths.swift": {
+  "function_bugs": [],
+  "function_quality": [],
+  "functions": [
+   [
+    "trier",
+    2,
+    4,
+    [
+     "chemins: [AnyKeyPath] = [\\[Int].count, \\[Int].first]",
+     "limite: Int"
+    ],
+    "",
+    "",
+    "func",
+    2,
+    "a696d650"
+   ]
+  ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "extra|seuils_fonctions|swift/ParameterReading.swift": {
   "function_bugs": [],
   "function_quality": [
@@ -26280,6 +26879,13 @@
   "security": []
  },
  "partial|seuils_fonctions|cpp/Special.cpp": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "partial|seuils_fonctions|cpp/annotations.cpp": {
   "function_bugs": [],
   "function_quality": [],
   "imports": [],
@@ -28429,6 +29035,13 @@
   ],
   "security": []
  },
+ "partial|seuils_fonctions|java/types/LambdaComparisons.java": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "partial|seuils_fonctions|java/util/Helper.java": {
   "function_bugs": [],
   "function_quality": [],
@@ -29076,6 +29689,13 @@
     "second"
    ]
   ],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
+ "partial|seuils_fonctions|js/types/SpacedGenerics.ts": {
+  "function_bugs": [],
+  "function_quality": [],
   "imports": [],
   "naming": [],
   "security": []
@@ -30177,6 +30797,13 @@
   "naming": [],
   "security": []
  },
+ "partial|seuils_fonctions|swift/KeyPaths.swift": {
+  "function_bugs": [],
+  "function_quality": [],
+  "imports": [],
+  "naming": [],
+  "security": []
+ },
  "partial|seuils_fonctions|swift/ParameterReading.swift": {
   "function_bugs": [],
   "function_quality": [
@@ -30306,6 +30933,45 @@
  "seuils_bas|tout|cpp/Special.cpp": {
   "blocks": [],
   "file": [],
+  "lines": []
+ },
+ "seuils_bas|tout|cpp/annotations.cpp": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 85 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Une annotation SAL n'est pas une fonction : le corps qui suit est celui de `lire`.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    16,
+    0,
+    "Ligne de 71 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Sur la ligne de la signature, l'annotation ne cache pas la fonction.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    21,
+    0,
+    "Ligne de 80 caracteres (seuil 60).",
+    "b875b8b0",
+    "_Ret_maybenull_ _Post_writable_byte_size_(taille) void* allouer(size_t taille) {",
+    null
+   ]
+  ],
   "lines": []
  },
  "seuils_bas|tout|cpp/keyword_names.cpp": {
@@ -32783,6 +33449,23 @@
    ]
   ]
  },
+ "seuils_bas|tout|java/types/LambdaComparisons.java": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 65 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Le `>` de `->` ne referme pas un generique : `retry` reste lu.",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|tout|java/util/Helper.java": {
   "blocks": [],
   "file": [],
@@ -33971,6 +34654,111 @@
     "Ligne de 77 caracteres (seuil 60).",
     "b875b8b0",
     "// Une instruction qui commence par un type n'abrite pas l'objet qui la suit.",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|tout|js/types/SpacedGenerics.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 76 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Un generique ecrit avec des blancs autour de `<` reste un seul parametre.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    2,
+    0,
+    "Ligne de 88 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function charger(index: Map < string, number >, source: string, taille: number) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    6,
+    0,
+    "Ligne de 79 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function indexer(table: Map < string, Array < number > >, cle: string) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    10,
+    0,
+    "Ligne de 67 caracteres (seuil 60).",
+    "b875b8b0",
+    "// `<-1` ouvre des arguments de type : ce n'est pas le canal de Go.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    11,
+    0,
+    "Ligne de 61 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function borner(plage: Range<-1, 1>, valeur: number) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    15,
+    0,
+    "Ligne de 74 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Des comparaisons ecrites entre blancs ne fusionnent pas les parametres.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    16,
+    0,
+    "Ligne de 83 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function encadrer(bas = Taille < maximum, haut = niveau > 0, libelle = '') {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    20,
+    0,
+    "Ligne de 80 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Une parenthese echappee dans une expression reguliere ne cache pas le rappel.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    25,
+    0,
+    "Ligne de 75 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Un `>` suivi d'un nombre compare : les deux arguments restent distincts.",
     null
    ]
   ],
@@ -35811,6 +36599,34 @@
   ],
   "lines": []
  },
+ "seuils_bas|tout|swift/KeyPaths.swift": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 104 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Le crochet d'un key path s'ouvre apres une barre oblique inverse : sa fermante ne ferme rien d'autre.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    2,
+    0,
+    "Ligne de 79 caracteres (seuil 60).",
+    "b875b8b0",
+    "func trier(chemins: [AnyKeyPath] = [\\[Int].count, \\[Int].first], limite: Int) {",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|tout|swift/ParameterReading.swift": {
   "blocks": [],
   "file": [
@@ -35963,6 +36779,45 @@
  "seuils_bas|un_sur_sept|cpp/Special.cpp": {
   "blocks": [],
   "file": [],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|cpp/annotations.cpp": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 85 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Une annotation SAL n'est pas une fonction : le corps qui suit est celui de `lire`.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    16,
+    0,
+    "Ligne de 71 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Sur la ligne de la signature, l'annotation ne cache pas la fonction.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    21,
+    0,
+    "Ligne de 80 caracteres (seuil 60).",
+    "b875b8b0",
+    "_Ret_maybenull_ _Post_writable_byte_size_(taille) void* allouer(size_t taille) {",
+    null
+   ]
+  ],
   "lines": []
  },
  "seuils_bas|un_sur_sept|cpp/keyword_names.cpp": {
@@ -37896,6 +38751,23 @@
    ]
   ]
  },
+ "seuils_bas|un_sur_sept|java/types/LambdaComparisons.java": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 65 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Le `>` de `->` ne referme pas un generique : `retry` reste lu.",
+    null
+   ]
+  ],
+  "lines": []
+ },
  "seuils_bas|un_sur_sept|java/util/Helper.java": {
   "blocks": [],
   "file": [],
@@ -38785,6 +39657,89 @@
     "Ligne de 77 caracteres (seuil 60).",
     "b875b8b0",
     "// Une instruction qui commence par un type n'abrite pas l'objet qui la suit.",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|js/types/SpacedGenerics.ts": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 76 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Un generique ecrit avec des blancs autour de `<` reste un seul parametre.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    2,
+    0,
+    "Ligne de 88 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function charger(index: Map < string, number >, source: string, taille: number) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    6,
+    0,
+    "Ligne de 79 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function indexer(table: Map < string, Array < number > >, cle: string) {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    10,
+    0,
+    "Ligne de 67 caracteres (seuil 60).",
+    "b875b8b0",
+    "// `<-1` ouvre des arguments de type : ce n'est pas le canal de Go.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    15,
+    0,
+    "Ligne de 74 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Des comparaisons ecrites entre blancs ne fusionnent pas les parametres.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    16,
+    0,
+    "Ligne de 83 caracteres (seuil 60).",
+    "b875b8b0",
+    "export function encadrer(bas = Taille < maximum, haut = niveau > 0, libelle = '') {",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    20,
+    0,
+    "Ligne de 80 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Une parenthese echappee dans une expression reguliere ne cache pas le rappel.",
     null
    ]
   ],
@@ -40253,6 +41208,34 @@
     "Ligne de 69 caracteres (seuil 60).",
     "b875b8b0",
     "// Exigences de protocole : sans corps, ce ne sont pas des fonctions.",
+    null
+   ]
+  ],
+  "lines": []
+ },
+ "seuils_bas|un_sur_sept|swift/KeyPaths.swift": {
+  "blocks": [],
+  "file": [
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    1,
+    0,
+    "Ligne de 104 caracteres (seuil 60).",
+    "b875b8b0",
+    "// Le crochet d'un key path s'ouvre apres une barre oblique inverse : sa fermante ne ferme rien d'autre.",
+    null
+   ],
+   [
+    "CNV.LINE_LENGTH",
+    "MINOR",
+    "convention",
+    2,
+    0,
+    "Ligne de 79 caracteres (seuil 60).",
+    "b875b8b0",
+    "func trier(chemins: [AnyKeyPath] = [\\[Int].count, \\[Int].first], limite: Int) {",
     null
    ]
   ],
