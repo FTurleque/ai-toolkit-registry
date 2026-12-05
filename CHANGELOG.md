@@ -9,6 +9,12 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Corrigé — `code-supervisor` 1.5.10 : un long commentaire sur une ligne ralentissait l'extraction des fonctions
+
+- Un commentaire de plusieurs dizaines de milliers de caractères sur une même ligne (en-tête d'un fichier minifié, par exemple), une fois neutralisé, faisait durer un temps quadratique la reconnaissance des classes et des signatures de cette ligne. Mesuré sous Windows : l'extraction de deux bundles minifiés de Vue (175 et 180 Ko) demandait une quarantaine à une soixantaine de secondes, elle en demande 0,02.
+- Les fonctions et leurs paramètres sont lus comme en 1.5.9.
+- La suite de tests `duration` borne aussi la durée de ces extractions.
+
 ### Corrigé — `code-supervisor` 1.5.9 : génériques espacés, annotations SAL et rappels perdus
 
 - Après un nom en `PascalCase` ou qualifié par `::`, un générique écrit avec des blancs (`Map < string, number >`, `std :: map < int, int >`) ou ouvrant sur un nombre négatif (`Range<-1, 1>`) compte de nouveau pour un seul paramètre.

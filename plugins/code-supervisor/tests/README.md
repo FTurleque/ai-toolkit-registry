@@ -24,7 +24,7 @@ bas) : la CI ne les lance jamais.
 |---|---|---|
 | `manifest` | la cohérence de `hooks/hooks.json` avec le README et `install.py` | aucune : assertions |
 | `precision` | le moteur complet sur `precision/`, du code propre : zéro CRITICAL attendu | aucune : assertions |
-| `duration` | la lecture de longues entrées derrière un `<` resté ouvert ou abandonné : les arguments attendus, en moins de 5 s chacune | aucune : assertions |
+| `duration` | la lecture de longues entrées derrière un `<` resté ouvert ou abandonné, et l'extraction des fonctions autour d'un long commentaire sur une ligne : le résultat attendu, en moins de 5 s chacune | aucune : assertions |
 | `security` | la frontière de confiance : ce qui n'est pas le projet n'exécute rien et n'est pas lu | aucune : assertions |
 | `hook` | le hook de bout en bout : charge utile sur stdin, sortie sur stdout, dans des dépôts git jetables | `golden/hook_scenarios.json` |
 | `rules` | toutes les règles de détection sur `corpus/` : par ligne, par bloc, par fichier, sécurité, nommage, imports, complexité et bugs par fonction, extraction des fonctions, duplication | `golden/rules.json` |
