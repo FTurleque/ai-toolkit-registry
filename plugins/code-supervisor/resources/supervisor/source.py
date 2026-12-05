@@ -567,12 +567,15 @@ class Function:
         return ("%s.%s" % (self.owner, self.name)) if self.owner else self.name
 
 
+# Un commentaire neutralise laisse de longues suites de blancs. Dans `_C_SIG` et `_CLASS_DECL`, une telle suite
+# n'a qu'un decoupage possible (`(?<!\s)\s+`, `[ \t]*(?![ \t])`) : sans cela, la reconnaissance d'une ligne
+# dure un temps quadratique.
 _C_SIG = re.compile(
     r"""^[ \t]*
     (?P<mods>(?:(?:public|private|protected|internal|static|final|abstract|synchronized|native|
       default|override|open|suspend|async|export|fun|func|def|sealed|inline|operator|virtual|
       unsafe|extern|const|readonly)\s+)*)
-    (?P<ret>[A-Za-z_$][\w$<>\[\],.\s?*&:]*?\s+)?
+    (?P<ret>[A-Za-z_$][\w$<>\[\],.\s?*&:]*?(?<!\s)\s+)?
     (?P<name>[A-Za-z_$][\w$]*)
     \s*\(
     """,
@@ -589,7 +592,8 @@ _GO_METHOD = re.compile(
     r"^[ \t]*(?P<mods>func)\s*\((?P<receiver>[^)]*)\)\s*(?P<ret>)(?P<name>[A-Za-z_]\w*)\s*\("
 )
 _CLASS_DECL = re.compile(
-    r"^[ \t]*(?:[\w@\[\]()., ]*\s)?(?:class|interface|enum|record|struct|trait|object)\s+([A-Za-z_$][\w$]*)"
+    r"^[ \t]*(?![ \t])(?:[\w@\[\]()., ]*\s)?"
+    r"(?:class|interface|enum|record|struct|trait|object)\s+([A-Za-z_$][\w$]*)"
 )
 
 
