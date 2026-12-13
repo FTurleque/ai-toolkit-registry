@@ -9,6 +9,13 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Retiré — plugin `openspec`
+
+- La CLI OpenSpec installe elle-même ses skills pour tout le poste (`openspec init --scope global`) et les met à jour avec elle (`openspec update`). Le plugin en livrait une seconde copie, à régénérer à la main et restée à la version 2.2.0.
+- À faire sur chaque poste : `claude plugin uninstall openspec@ai-toolkit-registry`, puis `openspec init --tools claude --scope global` si les skills n'y sont pas encore.
+- Les commandes `/openspec:<id>` n'existent plus : `/openspec-propose`, `/openspec-apply-change`… les remplacent.
+- Le skill `code-to-openspec` n'est pas concerné.
+
 ### Corrigé — `code-supervisor` 1.5.10 : un long commentaire sur une ligne ralentissait l'extraction des fonctions
 
 - Un commentaire de plusieurs dizaines de milliers de caractères sur une même ligne (en-tête d'un fichier minifié, par exemple), une fois neutralisé, faisait durer un temps quadratique la reconnaissance des classes et des signatures de cette ligne. Mesuré sous Windows : l'extraction de deux bundles minifiés de Vue (175 et 180 Ko) demandait une quarantaine à une soixantaine de secondes, elle en demande 0,02.

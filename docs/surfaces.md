@@ -77,7 +77,6 @@ artefact déclare cette surface quand il ne suppose rien de l'environnement d'ex
 | `docker-cleanup` | skill | ✅ | ⬜ | ❌ | ❌ |
 | `pr-autopilot` | skill | ✅ | ⬜ | ❌ | ❌ |
 | `code-supervisor` | plugin | ✅ | ❌ | ❌ | ❌ |
-| `openspec` | plugin | ✅ | ❌ | ❌ | ❌ |
 | `rtk` | hook | ✅ | ❌ | ❌ | ❌ |
 | `user-global-rules` | instructions | ✅ | ⬜ | ❌ | ❌ |
 | `mcp-search-net` | mcp-server | ✅ | ✅ | ❌ | ❌ |
