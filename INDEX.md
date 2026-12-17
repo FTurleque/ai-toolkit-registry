@@ -12,11 +12,11 @@ Catalogue de tous les artefacts du depot, par type.
 | Plugins | 1 |
 | Sous-agents | 0 |
 | Commandes | 0 |
-| Hooks | 1 |
+| Hooks | 2 |
 | Instructions de projet | 1 |
 | Serveurs MCP | 4 |
 | Styles de sortie | 0 |
-| **Total** | **23** |
+| **Total** | **24** |
 
 ## Skills
 
@@ -49,7 +49,8 @@ Catalogue de tous les artefacts du depot, par type.
 
 | Artefact | Description | Version | Statut | Surfaces |
 |----------|-------------|---------|--------|----------|
-| [`rtk`](hooks/rtk) | Hook PreToolUse sur Bash qui fait passer les commandes de Claude Code par RTK (Rust Token Killer) pour condenser leur sortie avant qu'elle n'entre dans le co... | 1.0.0 | experimental | Code |
+| [`rtk`](hooks/rtk) | Hook PreToolUse sur Bash qui fait passer les commandes de Claude Code par RTK (Rust Token Killer) pour condenser leur sortie avant qu'elle n'entre dans le co... | 1.0.1 | experimental | Code |
+| [`skill-usage-log`](hooks/skill-usage-log) | Hook PreToolUse sur l'outil Skill qui note chaque appel de skill fait par le modèle dans un journal JSONL local, pour vérifier que les skills se déclenchent ... | 1.0.0 | experimental | Code |
 
 ## Instructions de projet
 

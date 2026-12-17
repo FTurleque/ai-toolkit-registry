@@ -1,0 +1,17 @@
+{
+  "_doc": "Extrait a fusionner dans ~/.claude/settings.json ou <projet>/.claude/settings.json. Conserver les handlers deja presents sur le meme evenement. Le script doit etre copie dans ~/.claude/hooks/skill-usage-log/.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "args": ["python", "~/.claude/hooks/skill-usage-log/log_skill_usage.py"],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

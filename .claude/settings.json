@@ -18,8 +18,22 @@
     "archgate@archgate": true,
     "code-supervisor@ai-toolkit-registry": true
   },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/hooks/skill-usage-log/log_skill_usage.py\""
+          }
+        ]
+      }
+    ]
+  },
   "permissions": {
     "allow": [
+      "Bash(python hooks/skill-usage-log/log_skill_usage.py:*)",
       "Bash(python tools/validate.py:*)",
       "Bash(python tools/generate_index.py:*)",
       "Bash(python plugins/*/resources/supervisor.py --self-test)",

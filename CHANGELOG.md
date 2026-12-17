@@ -9,6 +9,21 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Modifié — hook `rtk` 1.0.1 : vérifié avec RTK 1.4.0
+
+Le README rend compte de la vérification sous Windows avec RTK 1.4.0 : la commande du hook
+(`rtk hook claude`) est inchangée, et `rtk verify` y signale 15 échecs de filtres liés aux fins de
+ligne, sans effet sur le hook. Aucun changement de comportement ; l'exemple reste un relevé de
+RTK 0.49.0.
+
+### Ajouté — hook `skill-usage-log` 1.0.0 (expérimental)
+
+Hook `PreToolUse` sur l'outil `Skill` : chaque appel d'un skill par le modèle ajoute une ligne à
+`~/.claude/skill-usage/skill-usage.jsonl` (ou au fichier de `SKILL_USAGE_LOG`), sans les arguments
+du skill. `python log_skill_usage.py --summary` compte les appels par skill. Un `/nom` tapé n'est
+pas journalisé : le journal mesure le déclenchement automatique. Branché aussi dans
+`.claude/settings.json` de ce dépôt.
+
 ### Retiré — plugin `openspec`
 
 - La CLI OpenSpec installe elle-même ses skills pour tout le poste (`openspec init --scope global`) et les met à jour avec elle (`openspec update`). Le plugin en livrait une seconde copie, à régénérer à la main et restée à la version 2.2.0.

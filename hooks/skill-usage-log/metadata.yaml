@@ -1,0 +1,22 @@
+kind: hook
+name: skill-usage-log
+displayName: Journal des appels de skills
+description: >-
+  Hook PreToolUse sur l'outil Skill qui note chaque appel de skill fait par le modèle dans un
+  journal JSONL local, pour vérifier que les skills se déclenchent d'eux-mêmes. À installer pour
+  mesurer l'usage réel des skills et repérer ceux dont la description ne déclenche jamais.
+version: 1.0.0
+status: experimental
+category: productivity
+tags:
+  - skills
+  - observability
+  - pre-tool-use
+  - logging
+compatibility:
+  - claude-code
+requires:
+  - python>=3.8
+authors:
+  - Fabrice Turleque
+license: MIT

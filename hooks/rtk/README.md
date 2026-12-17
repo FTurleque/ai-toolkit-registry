@@ -44,4 +44,11 @@ Retrait : `rtk init -g --uninstall`, ou retirer le handler du `settings.json` et
 - Ne s'applique qu'aux commandes que RTK sait traiter ; les autres passent inchangées.
 - `timeout` fixé à 10 s dans l'extrait (l'installation de l'éditeur n'en met pas) : le hook rend
   la main en quelques millisecondes.
-- Vérifié sous Windows avec RTK 0.49.0, hook en place dans `~/.claude/settings.json` du mainteneur.
+- Vérifié sous Windows avec RTK 1.4.0, hook en place dans `~/.claude/settings.json` du mainteneur :
+  `rtk init --show` annonce le hook `rtk hook claude`, et `rtk hook check "git status"` renvoie
+  `rtk git status`. La commande du hook est la même qu'en 0.49.0.
+- Sous Windows, `rtk verify` signale 15 échecs sur 151 tests de filtres en 1.4.0 (`\r\n` attendu,
+  `\n` obtenu : helm, liquibase, make, ping, rsync…). Le contrôle d'intégrité du hook passe ; les
+  échecs portent sur des filtres de sortie, pas sur le hook.
+- L'exemple `examples/example.md` est un relevé fait avec RTK 0.49.0 : la condensation des sorties a pu
+  évoluer depuis.
