@@ -14,9 +14,9 @@ Le validateur, le générateur d'index et la matrice des surfaces lisent les mé
 
 Faits établis, avec leur source :
 
-- Tous les types partagent un même jeu de métadonnées, validé par `schemas/artifact.schema.json` ; le schéma est fermé (`additionalProperties: false`) — [README.md](../../README.md), section « Métadonnées : un seul schéma », et [docs/conventions.md](../../docs/conventions.md), section « Métadonnées ».
-- Deux formes d'artefact, avec la raison écrite : imposer un `metadata.yaml` à un artefact mono-fichier « créerait la même information à deux endroits, et le fichier ne serait plus directement copiable vers `~/.claude/` » — [docs/architecture.md](../../docs/architecture.md), section « Deux formes d'artefact ».
-- Pour une skill, `SKILL.md` et `metadata.yaml` portent les mêmes valeurs : « C'est redondant, c'est assumé — le `SKILL.md` sert à l'outil, le `metadata.yaml` à l'outillage du dépôt » — [docs/contributing.md](../../docs/contributing.md), section 3.
+- Tous les types partagent un même jeu de métadonnées, validé par `schemas/artifact.schema.json` ; le schéma est fermé (`additionalProperties: false`) — [README.md](../../../README.md), section « Métadonnées : un seul schéma », et [docs/conventions.md](../../conventions.md), section « Métadonnées ».
+- Deux formes d'artefact, avec la raison écrite : imposer un `metadata.yaml` à un artefact mono-fichier « créerait la même information à deux endroits, et le fichier ne serait plus directement copiable vers `~/.claude/` » — [arc42 §4](../arc42/04-strategie-solution.md), section « Deux formes d'artefact ».
+- Pour une skill, `SKILL.md` et `metadata.yaml` portent les mêmes valeurs : « C'est redondant, c'est assumé — le `SKILL.md` sert à l'outil, le `metadata.yaml` à l'outillage du dépôt » — [docs/contributing.md](../../contributing.md), section 3.
 
 Ces règles sont entrées dans le dépôt avec le commit `3a04400` du 2026-10-02.
 
@@ -68,6 +68,6 @@ Périmètre : le schéma, tous les artefacts, les gabarits et les deux scripts d
 
 ## References
 
-- [schemas/artifact.schema.json](../../schemas/artifact.schema.json)
-- [tools/README.md](../../tools/README.md) — ce que le validateur vérifie et ne vérifie pas
+- [schemas/artifact.schema.json](../../../schemas/artifact.schema.json)
+- [tools/README.md](../../../tools/README.md) — ce que le validateur vérifie et ne vérifie pas
 - [ARCH-001](ARCH-001-storage-by-mechanism.md)

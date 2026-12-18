@@ -1,4 +1,7 @@
 {
   "domains": {},
-  "baseBranch": "origin/main"
+  "baseBranch": "origin/main",
+  "paths": {
+    "adrs": "docs/architecture/adr"
+  }
 }

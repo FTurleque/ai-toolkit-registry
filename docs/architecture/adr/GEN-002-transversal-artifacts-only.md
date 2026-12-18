@@ -3,7 +3,7 @@ id: GEN-002
 title: Ne contenir que des artefacts transverses, jamais la configuration IA d'une application
 domain: general
 rules: false
-files: ["README.md", "docs/architecture.md", "skills/**", "plugins/**", "agents/**", "commands/**", "hooks/**", "instructions/**", "mcp/**", "output-styles/**"]
+files: ["README.md", "docs/architecture/**", "skills/**", "plugins/**", "agents/**", "commands/**", "hooks/**", "instructions/**", "mcp/**", "output-styles/**"]
 ---
 
 # Ne contenir que des artefacts transverses, jamais la configuration IA d'une application
@@ -14,8 +14,8 @@ Le dépôt s'appelait `ai-skills-registry` ; il est devenu `ai-toolkit-registry`
 
 Faits établis :
 
-- Le [README](../../README.md) présente le dépôt comme « un registre versionné de ce qui outille Claude au quotidien », rangé par mécanisme d'exécution ([ARCH-001](ARCH-001-storage-by-mechanism.md)).
-- [instructions/README.md](../../instructions/README.md) ne prévoit que des **gabarits** : « Copier le gabarit à la racine du dépôt cible et le remplir. »
+- Le [README](../../../README.md) présente le dépôt comme « un registre versionné de ce qui outille Claude au quotidien », rangé par mécanisme d'exécution ([ARCH-001](ARCH-001-storage-by-mechanism.md)).
+- [instructions/README.md](../../../instructions/README.md) ne prévoit que des **gabarits** : « Copier le gabarit à la racine du dépôt cible et le remplir. »
 - Le mainteneur a indiqué le 2026-10-22 que chaque application possède déjà sa propre configuration IA, et que le registre ne doit porter que ce qui est global.
 
 **Alternatives (analyse d'aujourd'hui) :**
@@ -67,7 +67,7 @@ Périmètre : le contenu de tous les dossiers de type, le README racine.
 
 ## References
 
-- [README.md](../../README.md) — section « Portée »
-- [instructions/README.md](../../instructions/README.md)
+- [README.md](../../../README.md) — section « Portée »
+- [instructions/README.md](../../../instructions/README.md)
 - [ARCH-001](ARCH-001-storage-by-mechanism.md) — rangement par mécanisme
 - [GEN-001](GEN-001-claude-only-declared-surfaces.md) — périmètre des surfaces

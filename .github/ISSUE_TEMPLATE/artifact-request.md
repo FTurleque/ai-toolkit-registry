@@ -8,7 +8,7 @@ assignees: ''
 
 ## Type
 
-Un seul. La règle est dans `docs/architecture.md` : le dossier dit le mécanisme, pas le sujet.
+Un seul. La règle est dans `docs/architecture/arc42/04-strategie-solution.md` : le dossier dit le mécanisme, pas le sujet.
 
 - [ ] **skill** — un fichier d'instructions que Claude charge quand la tâche s'y prête
 - [ ] **plugin** — un paquet installable qui branche des composants sur Claude Code

@@ -7,7 +7,7 @@ context: |
 
   Projet : AI Toolkit Registry, un registre d'artefacts pour Claude (skills, plugins,
   sous-agents, commandes, hooks, instructions, serveurs MCP, styles de sortie).
-  Règles complètes dans docs/ (architecture.md, conventions.md, contributing.md).
+  Règles complètes dans docs/ (architecture/, conventions.md, contributing.md).
 
   Conventions du dépôt :
   - Le dossier dit le mécanisme, pas le sujet. Un artefact par type et par dossier de premier
@@ -30,7 +30,7 @@ rules:
     - Indiquer si un renommage ou un changement d'installation impose une version majeure
     - Toujours préciser ce qui est hors périmètre
   design:
-    - Justifier l'emplacement choisi par rapport à docs/architecture.md
+    - Justifier l'emplacement choisi par rapport à docs/architecture/arc42/04-strategie-solution.md
   tasks:
     - Partir du gabarit correspondant dans templates/ pour tout nouvel artefact
     - Terminer par python tools/validate.py (doit afficher « Aucun probleme »)

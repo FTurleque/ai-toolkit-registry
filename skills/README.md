@@ -21,7 +21,7 @@ skills/<catégorie>/<nom-du-skill>/
 
 Le dossier `<catégorie>` est la catégorie fonctionnelle, et elle doit être égale au champ
 `category` des métadonnées. Les catégories existantes se lisent dans l'arborescence ; en créer une
-nouvelle est permis, il suffit de la documenter dans `docs/architecture.md`.
+nouvelle est permis, il suffit de la documenter dans `docs/architecture/arc42/04-strategie-solution.md`.
 
 ## Ce qui déclenche une skill
 

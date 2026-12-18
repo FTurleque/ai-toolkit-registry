@@ -7,7 +7,7 @@ Comment créer et soumettre un artefact dans **AI Toolkit Registry**.
 ## 1. Choisir le type
 
 C'est la seule décision difficile, et elle se prend avant d'écrire une ligne. La règle est dans
-[architecture.md](architecture.md) : *le dossier dit le mécanisme, pas le sujet*.
+[arc42 section 4](architecture/arc42/04-strategie-solution.md) : *le dossier dit le mécanisme, pas le sujet*.
 
 | Ce que vous voulez | Type | Dossier |
 |--------------------|------|---------|
@@ -101,7 +101,7 @@ quelle que soit la qualité de sa documentation.
 - `docs/surfaces.md` : une ligne dans la matrice, avec seulement les surfaces que vous avez
   essayées.
 - `.claude-plugin/marketplace.json` : pour un plugin, l'entrée correspondante.
-- `docs/architecture.md` : si vous créez une catégorie de skill.
+- `docs/architecture/arc42/04-strategie-solution.md` : si vous créez une catégorie de skill.
 
 ---
 

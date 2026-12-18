@@ -6,7 +6,7 @@ description: >-
   pour condenser leur sortie avant qu'elle n'entre dans le contexte, avec la règle qui explique à
   Claude comment lire ces sorties. À installer pour réduire le coût en jetons des commandes
   bavardes (git, build, tests, docker).
-version: 1.0.0
+version: 1.0.1
 status: experimental
 category: productivity
 tags:
