@@ -12,7 +12,7 @@ description: >-
   un ADR », « documente cette décision d'architecture », « améliore cet ADR », ou pour la revue
   d'impact architectural d'un changement OpenSpec. N'accepte ni ne remplace jamais une décision
   sans validation humaine.
-version: 1.0.0
+version: 1.1.0
 status: experimental
 category: architecture
 tags:
@@ -84,6 +84,8 @@ Dossier `adr-policy`, voisin de ce skill : `${CLAUDE_SKILL_DIR}/../adr-policy/re
 | **Clarification de `<ID>`.** | proposer la modification, vérifier qu'elle ne change pas le sens (test : qui appliquait l'ancien texte applique le nouveau sans rien changer) |
 | **Nouvel ADR proposé.** | brouillon au statut *proposé*, dans le format du projet, à défaut `templates/adr.md` |
 | **Remplacement de `<ID>` proposé.** | exposer la contradiction (les deux textes cités), proposer le remplaçant ; **ne toucher ni à l'ancien ADR ni à son statut** avant validation |
+
+Pour un nouvel ADR ou un remplacement proposé, lire `templates/adr.md` et choisir Light, Standard ou Extended selon le risque et la réversibilité. Justifier le niveau en une phrase dans la restitution. Charger le modèle correspondant et respecter le format local. Si les ressources manquent, garder les rubriques locales et signaler la limite.
 
 5. **Rendre la décision vérifiable** (`verification.md`) : périmètre sur tous les modules concernés, contraintes observables, contrôles **qui existent réellement**, commande, part de revue humaine. Ne pas déclarer `rules: true` ni citer un test qui n'existe pas.
 6. **Relier** : changement OpenSpec, vues arc42 à mettre à jour, ligne à ajouter à l'index §9 — en références, sans copie.

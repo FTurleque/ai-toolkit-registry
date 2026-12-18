@@ -9,6 +9,10 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Ajouté — modèles de décision
+
+`adr-policy` 1.2.0 fournit trois modèles gradués et un exemple. `adr-author` 1.1.0 choisit le niveau après le filtre de pertinence. Les registres existants gardent leur format.
+
 ### Ajouté — documentation d'architecture arc42
 
 `docs/architecture/` : point d'entrée, douze sections arc42 (diagrammes C4 et de séquence en

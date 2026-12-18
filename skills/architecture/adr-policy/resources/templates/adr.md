@@ -2,7 +2,26 @@
 
 Repli quand le projet n'impose pas son propre format. S'il en a un (gabarit, ADR existants, schéma d'outil), c'est lui qu'on suit, en y faisant entrer les rubriques ci-dessous.
 
-Viser une page. Les études longues se lient, elles ne se recopient pas.
+## Choisir le niveau après le filtre de pertinence
+
+Une seule décision par document. Appliquer d'abord [la politique](../policy.md). Une convention locale, une tâche ou l'application d'un choix déjà couvert ne justifie aucun nouveau fichier. Pour une amélioration, conserver l'identifiant et le format du document existant.
+
+| Niveau | Quand le choisir | Exemple fictif |
+|---|---|---|
+| [Light](adr-light.md) | Impact durable circonscrit, retour simple, arbitrage court | Fixer l'ordre stable d'un export consommé par un partenaire |
+| [Standard](adr-standard.md) | Plusieurs modules ou alternatives avec un compromis à expliquer | [Isoler le stockage derrière une interface](example-storage.md) |
+| [Extended](adr-extended.md) | Migration difficile à inverser, risque majeur ou engagement transverse coûteux | Changer le format persistant des identifiants de plusieurs services |
+
+Le risque prime sur le nombre de modules. Choisir le niveau le plus court qui explique le choix. Viser respectivement 1, 2–3 ou 4–8 pages au maximum, sans remplir artificiellement. Lier les études longues. Un diagramme Mermaid n'est utile que s'il éclaire une frontière, une interaction ou une migration.
+
+## Mode d'emploi
+
+1. Copier le modèle du niveau choisi hors du dossier des ressources. Respecter le registre et les domaines du projet. Les modèles sont prêts à compléter pour Archgate. Pour du Markdown simple, reprendre la variante ci-dessous et y reporter les rubriques du niveau choisi sous les titres français.
+2. Remplacer les indications entre chevrons, vérifier l'unicité de l'identifiant et supprimer les références sans objet. Distinguer proposition, fait observé et hypothèse. Documenter les limites des contrôles.
+3. Vérifier le statut, les liens et l'entrée arc42 §9 si elle existe. Tester chaque règle sur un cas conforme et un cas en infraction. Une règle envisagée reste hors des contrôles actifs.
+
+Cette adaptation de [MADR](https://adr.github.io/madr/) conserve les rubriques du [schéma Archgate](https://cli.archgate.dev/reference/adr-schema/) et renvoie à [arc42 §9](https://docs.arc42.org/section-9/) pour l'index. Les trois niveaux sont une convention du registre.
+
 
 ## Rubriques attendues, quel que soit le format
 
@@ -20,65 +39,7 @@ Viser une page. Les études longues se lient, elles ne se recopient pas.
 
 Fichier `<registre>/<ID>-<slug>.md`, où `<registre>` est `paths.adrs` de `.archgate/config.json` (`docs/architecture/adr/` dans un projet arc42), à défaut `.archgate/adrs/`. Les intitulés de section restent ceux de l'outil ; le contenu est rédigé dans la langue du projet. Le schéma n'a pas de champ de statut : il s'écrit en tête de la décision.
 
-```markdown
----
-id: <PREFIXE-NNN>
-title: <titre>
-domain: <domaine enregistré>
-rules: false
-files: ["<motif>", "<motif>"]
----
-
-# <titre>
-
-## Context
-
-<Problème et contraintes. Faits établis avec leur source ; hypothèses étiquetées comme telles.>
-
-**Alternatives :**
-- **<option>** — <pourquoi écartée>. <Étudiée à l'époque (source) | Analyse du <date>.>
-
-## Decision
-
-**Statut : proposée (<date>).** <Responsables.>
-
-<Le choix, en termes observables : MUST / MUST NOT.>
-
-Périmètre : <modules et dossiers concernés>. Hors périmètre : <…>.
-
-## Do's and Don'ts
-
-### Do
-- <…>
-
-### Don't
-- <…>
-
-## Consequences
-
-### Positive
-- <…>
-
-### Negative
-- <…>
-
-### Risks
-- <…>
-
-## Compliance and Enforcement
-
-### Automated Enforcement
-- <Règle ou test existant, chemin, commande. « Aucun » si rien n'existe.>
-
-### Manual Enforcement
-- <Ce que la revue humaine vérifie.>
-
-## References
-
-- Changement OpenSpec : <lien>
-- Vues arc42 : <sections>
-- Remplace : <ID et lien> · Remplacé par : <ID et lien>
-```
+Voir les trois modèles ci-dessus. Ajouter `files` uniquement avec des motifs vérifiés.
 
 `rules: true` seulement quand le fichier `<ID>-<slug>.rules.ts` existe et a été éprouvé.
 
