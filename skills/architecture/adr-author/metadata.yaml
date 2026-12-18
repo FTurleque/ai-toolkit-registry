@@ -11,7 +11,7 @@ description: >-
   un ADR », « documente cette décision d'architecture », « améliore cet ADR », ou pour la revue
   d'impact architectural d'un changement OpenSpec. N'accepte ni ne remplace jamais une décision
   sans validation humaine.
-version: 1.0.0
+version: 1.1.0
 status: experimental
 category: architecture
 tags:
