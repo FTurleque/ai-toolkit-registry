@@ -136,6 +136,10 @@ arguments, sans shell, donc sans développement de `$HOME` ni de `~`.
 Sauvegarder le fichier avant de le modifier. Quand un hook fait partie d'un outil plus large,
 préférer sa version empaquetée en plugin : elle s'installe et se retire proprement.
 
+Pour savoir si vos skills se déclenchent d'eux-mêmes, le hook `skill-usage-log` les journalise ;
+[mesure-usage-skills.md](mesure-usage-skills.md) le compare à `/skill-doctor` et à la télémétrie
+OpenTelemetry, et décrit l'installation de cette dernière.
+
 ---
 
 ## Instructions et règles

@@ -6,7 +6,7 @@ l'essentiel pour travailler ici.
 
 ## Où va un artefact
 
-Le dossier dit le mécanisme, pas le sujet (`docs/architecture.md`). Un artefact par type et par
+Le dossier dit le mécanisme, pas le sujet (`docs/architecture/arc42/04-strategie-solution.md`). Un artefact par type et par
 dossier de premier niveau : `skills/`, `plugins/`, `agents/`, `commands/`, `hooks/`,
 `instructions/`, `mcp/`, `output-styles/`. Les composants d'un plugin vivent **dans** le plugin.
 
@@ -34,9 +34,13 @@ Après tout ajout ou modification d'artefact : valider, régénérer `INDEX.md`,
 
 ## Décisions d'architecture
 
-Registre canonique : `.archgate/adrs/` (index dans `docs/architecture.md`). Pas de dossier arc42. Les
-règles d'usage restent dans `docs/` ; un ADR en porte les raisons et y renvoie, sans les recopier.
+Documentation arc42 dans `docs/architecture/` (entrée : `docs/architecture/README.md`). Registre
+canonique des ADR : `docs/architecture/adr/` (`paths.adrs` dans `.archgate/config.json`), index en
+section 9 d'arc42. Les règles d'usage restent dans `docs/` ; un ADR en porte les raisons et y renvoie,
+sans les recopier.
 
+- Toute évolution d'architecture met à jour arc42 dans le même changement : règle dans
+  `.claude/rules/arc42-architecture.md`.
 - Avant de toucher au rangement, au schéma ou aux surfaces, lire les ADR applicables.
 - Politique de pertinence et gabarits : `skills/architecture/adr-policy/resources/`.
 - Skills : `/adr-audit` (état des décisions), `/adr-author` (faut-il un ADR ?), `/adr-check` (contrôle).
@@ -50,7 +54,7 @@ Le superviseur écrit ses rapports dans `docs/rapport-supervisor/` (jamais commi
 y compris par son propre `.gitignore`). Ce chemin est relatif au répertoire de travail : lancer les
 commandes depuis la racine, avec des chemins complets, sans `cd` vers le dossier d'un artefact.
 Sinon les rapports atterrissent dans le dossier de l'artefact. Rien de généré ne doit atterrir dans `.claude/`, qui ne
-contient que la configuration versionnée (`CLAUDE.md`, `settings.json`, `supervisor.config.json`).
+contient que la configuration versionnée (`CLAUDE.md`, `settings.json`, `supervisor.config.json`, `rules/`).
 
 ## À ne pas faire
 

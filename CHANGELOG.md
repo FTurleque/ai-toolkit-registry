@@ -9,6 +9,22 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Ajouté — documentation d'architecture arc42
+
+`docs/architecture/` : point d'entrée, douze sections arc42 (diagrammes C4 et de séquence en
+Mermaid), scénarios qualité, registre des risques et règle `.claude/rules/arc42-architecture.md`. Le
+registre d'ADR passe de `.archgate/adrs/` à `docs/architecture/adr/` (`paths.adrs` dans
+`.archgate/config.json`) ; l'ADR **GEN-003** (proposée, à accepter par le mainteneur) en consigne la
+décision. `docs/architecture.md` est fondu dans les sections 4 et 5 d'arc42 et supprimé ; les liens
+qui le citaient pointent sur ces sections.
+
+### Ajouté — guide de mesure d'usage des skills
+
+`docs/mesure-usage-skills.md` : comparaison de `/skill-doctor`, du hook `skill-usage-log` et de la
+télémétrie OpenTelemetry, et installation pas à pas d'un collecteur local (téléchargement et
+vérification de l'empreinte, configuration, bloc `env`, tâche planifiée Windows, vérification,
+confidentialité, retrait).
+
 ### Modifié — hook `rtk` 1.0.1 : vérifié avec RTK 1.4.0
 
 Le README rend compte de la vérification sous Windows avec RTK 1.4.0 : la commande du hook

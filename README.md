@@ -46,7 +46,7 @@ Ce registre est un **toolkit**, pas un cadre de gouvernance. Il ne contient que 
 transverses, réutilisables par plusieurs projets. La configuration IA propre à une application (son
 `CLAUDE.md`, ses settings, ses règles) vit dans le dépôt de cette application, jamais ici :
 `instructions/` n'en héberge que des gabarits génériques. Les raisons sont dans
-[GEN-002](.archgate/adrs/GEN-002-transversal-artifacts-only.md).
+[GEN-002](docs/architecture/adr/GEN-002-transversal-artifacts-only.md).
 
 ---
 
@@ -86,10 +86,11 @@ ai-toolkit-registry/
 ├── agents/                     sous-agents autonomes (<nom>.md)
 ├── commands/                   commandes slash (<nom>.md)
 ├── docs/
-│   ├── architecture.md         organisation du dépôt, rôle de chaque dossier
+│   ├── architecture/           documentation arc42, ADR, scénarios qualité, risques
 │   ├── conventions.md          règles de nommage, de rédaction et d'hygiène
 │   ├── surfaces.md             surfaces Claude et matrice de compatibilité
 │   ├── install.md              comment consommer chaque type d'artefact
+│   ├── mesure-usage-skills.md  mesurer l'usage réel des skills (hook, OpenTelemetry)
 │   ├── git-submodule-sync.md   partager un dépôt ou un dossier par sous-module
 │   └── contributing.md         processus de contribution détaillé
 ├── hooks/                      hooks autonomes (<nom>/)

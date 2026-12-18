@@ -12,13 +12,13 @@ files: ["skills/**", "plugins/**", "agents/**", "commands/**", "hooks/**", "inst
 
 Le registre héberge huit types d'artefacts pour Claude. Un même besoin — une revue de code, par exemple — peut prendre la forme d'une skill, d'un sous-agent, d'un plugin, ou des trois à la fois : classer par sujet ne dit pas où ranger un artefact ni comment il s'installe.
 
-Fait établi : la règle et ses raisons sont écrites dans [docs/architecture.md](../../docs/architecture.md), sections « La règle de rangement » et « Vue d'ensemble ». Elle est entrée dans le dépôt avec le commit `3a04400` du 2026-10-02 (« Restructure le registre par type d'artefact »).
+Fait établi : la règle et ses raisons sont écrites dans [arc42 §4](../arc42/04-strategie-solution.md) et [§5](../arc42/05-vue-blocs.md), sections « La règle de rangement » et « Vue d'ensemble ». Elle est entrée dans le dépôt avec le commit `3a04400` du 2026-10-02 (« Restructure le registre par type d'artefact »).
 
-**Alternatives :** aucune étude n'est consignée dans le dépôt. Le commit `3a04400` restructure une organisation antérieure ; ses raisons ne sont pas documentées au-delà de ce que dit `docs/architecture.md`. Question ouverte : quelles options ont été écartées à l'époque.
+**Alternatives :** aucune étude n'est consignée dans le dépôt. Le commit `3a04400` restructure une organisation antérieure ; ses raisons ne sont pas documentées au-delà de ce que dit la section 4 d'arc42 (`docs/architecture/arc42/04-strategie-solution.md`). Question ouverte : quelles options ont été écartées à l'époque.
 
 ## Decision
 
-**Statut : acceptée (2026-10-10).** Reprise d'une règle déjà en vigueur dans `docs/architecture.md` ; acceptée comme ADR par le mainteneur le 2026-10-10. Responsable : Fabrice Turleque.
+**Statut : acceptée (2026-10-10).** Reprise d'une règle déjà en vigueur dans la documentation d'architecture (arc42, section 4) ; acceptée comme ADR par le mainteneur le 2026-10-10. Responsable : Fabrice Turleque.
 
 - Le dossier de premier niveau d'un artefact MUST être celui de son mécanisme d'exécution : `skills/`, `plugins/`, `agents/`, `commands/`, `hooks/`, `instructions/`, `mcp/`, `output-styles/`.
 - Le champ `kind` MUST correspondre à ce dossier.
@@ -31,7 +31,7 @@ Périmètre : tous les dossiers d'artefacts et `templates/`. Hors périmètre : 
 ## Do's and Don'ts
 
 ### Do
-- Choisir le type avant d'écrire, avec le tableau de `docs/architecture.md`.
+- Choisir le type avant d'écrire, avec le tableau de la section 4.1 d'arc42.
 - Partir du gabarit du type dans `templates/`.
 
 ### Don't
@@ -63,6 +63,6 @@ Périmètre : tous les dossiers d'artefacts et `templates/`. Hors périmètre : 
 
 ## References
 
-- [docs/architecture.md](../../docs/architecture.md) — règle, vue d'ensemble, ajout d'un type
-- [docs/contributing.md](../../docs/contributing.md) — choisir le type
+- [arc42 §4](../arc42/04-strategie-solution.md) et [§5](../arc42/05-vue-blocs.md) — règle, vue d'ensemble, ajout d'un type
+- [docs/contributing.md](../../contributing.md) — choisir le type
 - [ARCH-002](ARCH-002-single-metadata-schema.md)

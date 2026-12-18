@@ -8,7 +8,7 @@ dans [docs/contributing.md](docs/contributing.md).
 ## Prérequis
 
 - Savoir quel **type** d'artefact vous ajoutez : la règle de rangement est dans
-  [docs/architecture.md](docs/architecture.md), et c'est la décision la plus importante.
+  [docs/architecture/arc42/04-strategie-solution.md](docs/architecture/arc42/04-strategie-solution.md), et c'est la décision la plus importante.
 - Connaître les conventions du dépôt : [docs/conventions.md](docs/conventions.md).
 - Python 3.8+ avec `pyyaml` et `jsonschema` pour lancer la validation.
 

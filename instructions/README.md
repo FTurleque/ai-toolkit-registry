@@ -28,7 +28,7 @@ exemple.
 Une **règle** est un fichier Markdown que Claude Code charge depuis `.claude/rules/` : même
 mécanisme qu'un `CLAUDE.md` (du contexte lu sans qu'on le demande), découpé en un fichier par
 sujet. C'est pourquoi les règles vivent ici et non dans un dossier à part : le dossier dit le
-mécanisme ([ARCH-001](../.archgate/adrs/ARCH-001-storage-by-mechanism.md)).
+mécanisme ([ARCH-001](../docs/architecture/adr/ARCH-001-storage-by-mechanism.md)).
 
 - Sans front matter, une règle est chargée au démarrage, avec la priorité d'un `CLAUDE.md`.
 - Avec un front matter `paths:` (liste de motifs glob), elle n'est chargée que lorsque Claude
@@ -69,6 +69,6 @@ comme ressource : elle fait partie de ce que la skill met en place.
 - **Règles personnelles** (portée utilisateur, comme `user-global-rules`) : copier les fichiers de
   `rules/` dans `~/.claude/rules/`. Ce sont des consignes génériques, valables pour tout dépôt ; la
   configuration propre à une application reste dans son dépôt
-  ([GEN-002](../.archgate/adrs/GEN-002-transversal-artifacts-only.md)).
+  ([GEN-002](../docs/architecture/adr/GEN-002-transversal-artifacts-only.md)).
 
 Vérifier avec `/memory` dans une nouvelle session : les fichiers chargés y sont listés.

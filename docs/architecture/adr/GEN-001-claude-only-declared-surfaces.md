@@ -12,7 +12,7 @@ files: ["schemas/**", "docs/surfaces.md", "skills/**", "plugins/**", "agents/**"
 
 Un artefact ne fonctionne pas partout : un hook n'existe que là où il y a des hooks, un script ne tourne pas sur claude.ai. Le lecteur du catalogue doit savoir où un artefact fonctionne réellement.
 
-Faits établis, source [docs/surfaces.md](../../docs/surfaces.md) :
+Faits établis, source [docs/surfaces.md](../../surfaces.md) :
 
 - « Le registre ne cible que Claude. Les autres assistants ne sont pas une dimension de ce dépôt : ce qui est portable au-delà de Claude le reste par nature, mais ce n'est ni déclaré, ni testé, ni documenté ici. »
 - Quatre surfaces : `claude-code`, `claude-desktop`, `claude-ai`, `claude-api`. Toute autre valeur de `compatibility` est une erreur de validation.
@@ -63,5 +63,5 @@ Périmètre : le champ `compatibility` de tous les artefacts, l'énumération du
 
 ## References
 
-- [docs/surfaces.md](../../docs/surfaces.md)
-- [docs/conventions.md](../../docs/conventions.md) — sens du statut d'un artefact
+- [docs/surfaces.md](../../surfaces.md)
+- [docs/conventions.md](../../conventions.md) — sens du statut d'un artefact
