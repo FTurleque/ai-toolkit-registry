@@ -45,7 +45,9 @@ python ~/.claude/skills/adr-policy/resources/adr_tool.py check --root . --json
 | `resources/arc42-openspec.md` | index en section 9, sections à revoir, revue d'impact architectural, contrôle avant archivage |
 | `resources/archgate.md` | Archgate CLI 0.59.0 : commandes, formats, sélection par diff, initialisation sans plugin |
 | `resources/verification.md` | rendre une décision vérifiable, trois catégories de résultat |
-| `resources/templates/adr.md` | gabarit d'ADR, deux variantes, procédure de remplacement |
+| `resources/templates/adr.md` | choix du niveau Light, Standard ou Extended, variantes Archgate et Markdown, procédure de remplacement |
+| `resources/templates/adr-light.md`, `adr-standard.md`, `adr-extended.md` | modèles Archgate des trois niveaux |
+| `resources/templates/example-storage.md` | exemple fictif de niveau Standard |
 | `resources/templates/reports.md` | restitutions des trois skills |
 | `resources/adr_tool.py` | inventaire et contrôles de forme |
 | `resources/tests/test_adr_tool.py` | 21 tests (`python -m unittest discover -s resources/tests`) |
