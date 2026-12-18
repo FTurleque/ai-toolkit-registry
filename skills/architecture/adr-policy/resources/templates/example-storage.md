@@ -1,5 +1,5 @@
 ---
-id: ARCH-001
+id: EX-001
 title: Isoler le stockage derrière une interface métier
 domain: architecture
 rules: false
