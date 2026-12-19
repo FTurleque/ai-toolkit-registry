@@ -9,6 +9,11 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Ajouté — étude FURY
+
+[Étude d’architecture v0.1](docs/architecture/etudes/fury/) et [exemple de suivi de sprint](docs/architecture/etudes/fury/SUIVI-exemple.md).
+Aucun changement des plugins installables.
+
 ### Ajouté — modèles de décision
 
 `adr-policy` 1.2.0 fournit trois modèles gradués et un exemple. `adr-author` 1.1.0 choisit le niveau après le filtre de pertinence. Les registres existants gardent leur format. L'exemple porte l'identifiant fictif `EX-001`, et le README d'`adr-policy` liste les trois modèles.
