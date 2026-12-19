@@ -9,14 +9,14 @@ Catalogue de tous les artefacts du depot, par type.
 | Type | Nombre |
 |------|-------:|
 | Skills | 16 |
-| Plugins | 1 |
+| Plugins | 2 |
 | Sous-agents | 0 |
 | Commandes | 0 |
 | Hooks | 2 |
 | Instructions de projet | 1 |
 | Serveurs MCP | 4 |
 | Styles de sortie | 0 |
-| **Total** | **24** |
+| **Total** | **25** |
 
 ## Skills
 
@@ -44,6 +44,7 @@ Catalogue de tous les artefacts du depot, par type.
 | Artefact | Description | Version | Statut | Surfaces |
 |----------|-------------|---------|--------|----------|
 | [`code-supervisor`](plugins/code-supervisor) | Supervision automatique du code produit par un agent, avec renvoi en correction sur probleme bloquant. | 1.5.10 | experimental | Code |
+| [`fury`](plugins/fury) | Planification locale de sprints OpenSpec, gestion des dépendances et suivi versionnable. | 0.1.0 | experimental | Code |
 
 ## Hooks
 

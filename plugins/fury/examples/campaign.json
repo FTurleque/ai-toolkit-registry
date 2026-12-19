@@ -1,0 +1,15 @@
+{
+  "campaign": "DEMO-01",
+  "approved": false,
+  "parallel": 2,
+  "sprints": [
+    {
+      "id": "SPR-01",
+      "changes": [
+        {"id": "storage", "after": [], "locks": ["data"]},
+        {"id": "logging", "after": [], "locks": ["logs"]},
+        {"id": "api", "after": ["storage", "logging"], "locks": ["api"]}
+      ]
+    }
+  ]
+}
