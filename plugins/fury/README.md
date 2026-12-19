@@ -18,6 +18,7 @@ Dans Claude Code, une fois la version du registre contenant FURY installée, uti
 ### Exemple PowerShell
 
 Depuis la racine de l’application, définir FURY_ROOT comme chemin vers le dossier plugins/fury du registre.
+Placer le manifeste dans `campaign.json` à la racine ou dans `docs/sprints/campaigns/<nom>.json`. Utiliser son chemin relatif sans lien symbolique.
 Adapter le plan aux changes réellement présents. Conserver les réponses dans decisions, sans secrets.
 Ne passer approved à true qu’après validation de l’ensemble. La première commande est en lecture seule.
 

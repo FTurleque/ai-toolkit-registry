@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from fury import run
+from fury import load_manifest, run
 
 HERE = Path(__file__).parent.resolve()
 
@@ -92,6 +92,33 @@ class Campaign(unittest.TestCase):
         self.plan["sprints"].append({"id": "SPR-02", "changes": [self.group.pop()]})
         self.assertEqual(self.go()["ready"], ["storage", "logging"])
         self.assertNotIn("Prêt", (self.table.parents[1] / "SPR-02/SUIVI.md").read_text(encoding="utf-8"))
+
+    def test_manifest_catalog(self):
+        folder = self.root / "docs/sprints/campaigns"
+        folder.mkdir(parents=True)
+        for label in ("campaign.json", "docs/sprints/campaigns/demo.json"):
+            (self.root / label).write_text(json.dumps(self.plan))
+            self.assertEqual(load_manifest(self.root, "./" + label), self.plan)
+            self.assertEqual(load_manifest(self.root, label.replace("/", '\\')), self.plan)
+
+    def test_reject_unlisted_manifest(self):
+        outside = self.root.parent / "other.json"
+        outside.write_text("{}")
+        (self.root / "other.json").write_text("{}")
+        for label in ("../other.json", str(outside), "other.json", r"..\other.json",
+                      "docs/sprints/campaigns/../../../other.json"):
+            with self.subTest(label=label), self.assertRaises(ValueError):
+                load_manifest(self.root, label)
+
+    def test_reject_redirected_manifest(self):
+        outside = self.root.parent / "other.json"
+        outside.write_text("{}")
+        try:
+            (self.root / "campaign.json").symlink_to(outside)
+        except OSError as exc:
+            self.skipTest(str(exc))
+        with self.assertRaises(ValueError):
+            load_manifest(self.root, "campaign.json")
 
     def test_escape(self):
         self.group[0]["id"] = "../outside"

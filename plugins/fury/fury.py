@@ -56,6 +56,24 @@ def inspect_change(root, name):
     return len(boxes), boxes.count(" ")
 
 
+def sprint_group(sprint, changes, sid):
+    group = {}
+    for spec in sprint["changes"]:
+        name = identifier(spec["id"])
+        check(name.lower() != "archive" and name.lower() not in changes, "Change réservé ou en double")
+        changes[name.lower()] = name
+        group[name] = spec
+        for field in ("after", "locks"):
+            check(isinstance(spec[field], list), f"{name} {field} doit être une liste")
+            for item in spec[field]:
+                identifier(item)
+    check(group, f"Sprint vide {sid}")
+    for spec in group.values():
+        for dep in spec["after"]:
+            check(dep in changes.values(), f"Dépendance absente ou future {dep}")
+    return group
+
+
 def prepare(root, plan):
     limit = plan["parallel"]
     check(type(limit) is int and 1 <= limit <= 3, "Parallélisme attendu de 1 à 3")
@@ -66,20 +84,7 @@ def prepare(root, plan):
         sid = identifier(sprint["id"])
         check(sid.lower() not in seen, "Sprint en double")
         seen.add(sid.lower())
-        group = {}
-        for spec in sprint["changes"]:
-            name = identifier(spec["id"])
-            check(name.lower() != "archive" and name.lower() not in changes, "Change réservé ou en double")
-            changes[name.lower()] = name
-            group[name] = spec
-            for field in ("after", "locks"):
-                check(isinstance(spec[field], list), f"{name} {field} doit être une liste")
-                for item in spec[field]:
-                    identifier(item)
-        check(group, f"Sprint vide {sid}")
-        for spec in group.values():
-            for dep in spec["after"]:
-                check(dep in changes.values(), f"Dépendance absente ou future {dep}")
+        group = sprint_group(sprint, changes, sid)
         result.append((sid, list(waves(group, limit))))
     check(result, "Campagne vide")
     with ThreadPoolExecutor(max_workers=limit) as pool:
@@ -92,6 +97,29 @@ def prepare(root, plan):
                 errors.append(f"{name} — {error}")
     check(not errors, "\n".join(errors))
     return result, counts
+
+
+def next_batch(schedule, done):
+    for _, batches in schedule:
+        for batch in batches:
+            remaining = [name for name in batch if name not in done]
+            if remaining:
+                return remaining
+    return []
+
+
+def sprint_rows(batches, done, active, counts):
+    rows = []
+    for index, batch in enumerate(batches, 1):
+        for name in batch:
+            state = "En attente"
+            if name in done:
+                state = "Intégré localement"
+            elif name in active:
+                state = "Prêt"
+            total, left = counts[name]
+            rows.append(f"| {name} | {index} | {total-left}/{total} | {state} |")
+    return rows
 
 
 def run(root, plan, action, change=None):
@@ -115,30 +143,14 @@ def run(root, plan, action, change=None):
               "Plan modifié, nouvelle révision nécessaire")
         done = {row[0] for row in db.execute("SELECT name FROM integrated")}
         check(all(counts[n][1] == 0 for n in done), "Tâche rouverte, révision requise")
-        ready = []
-        for sid, batches in schedule:
-            for batch in batches:
-                ready = [n for n in batch if n not in done]
-                if ready:
-                    break
-            if ready:
-                break
         if action == "accept":
-            check(change in ready, "Change hors vague active")
+            check(change in next_batch(schedule, done), "Change hors vague active")
             check(counts[change][1] == 0, "Tâches encore ouvertes")
             db.execute("INSERT INTO integrated VALUES (?)", (change,))
             done.add(change)
-        active = []
+        active = next_batch(schedule, done)
         for sid, batches in schedule:
-            rows = []
-            for index, batch in enumerate(batches, 1):
-                if not active:
-                    active = [n for n in batch if n not in done]
-                for n in batch:
-                    state = "Intégré localement" if n in done else (
-                        "Prêt" if n in active else "En attente")
-                    total, left = counts[n]
-                    rows.append(f"| {n} | {index} | {total-left}/{total} | {state} |")
+            rows = sprint_rows(batches, done, active, counts)
             render(root, sid, rows, plan["campaign"])
         db.commit()
         return {"ready": active, "integrated": sorted(done)}
@@ -166,14 +178,31 @@ def render(root, sprint, rows, campaign):
         Path(tmp.name).unlink(missing_ok=True)
 
 
+def load_manifest(root, selection):
+    """Sélectionner un fichier du catalogue local sans ouvrir le chemin fourni."""
+    root = root.resolve(strict=True)
+    label = selection.replace('\\', "/").removeprefix("./")
+    directory = root / "docs" / "sprints" / "campaigns"
+    candidates = [root / "campaign.json"]
+    if directory.resolve() == directory and directory.is_dir():
+        candidates.extend(directory.glob("*.json"))
+    for candidate in candidates:
+        if candidate.relative_to(root).as_posix() != label:
+            continue
+        check(not candidate.is_symlink() and candidate.resolve() == candidate
+              and candidate.is_file(), "Manifeste absent ou redirigé")
+        return json.loads(candidate.read_text(encoding="utf-8-sig"))
+    raise ValueError("Utiliser campaign.json ou docs/sprints/campaigns/<nom>.json")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["plan", "resume", "accept"])
-    parser.add_argument("manifest", type=Path)
+    parser.add_argument("manifest")
     parser.add_argument("change", nargs="?")
     args = parser.parse_args()
     try:
-        manifest = json.loads(args.manifest.read_text(encoding="utf-8-sig"))
+        manifest = load_manifest(Path.cwd(), args.manifest)
         print(json.dumps(run(Path.cwd(), manifest, args.action, args.change), indent=2))
     except (ValueError, KeyError, TypeError, OSError, sqlite3.Error) as exc:
         parser.error(str(exc))
