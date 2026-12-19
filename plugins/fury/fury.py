@@ -48,9 +48,9 @@ def inspect_change(root, name):
     texts = []
     for filename in ("proposal.md", "tasks.md"):
         path = inside(root, folder / filename)
-        data = path.read_text(encoding="utf-8")
-        check(data.strip(), f"{path} vide")
-        texts.append(data)
+        document = path.read_text(encoding="utf-8")
+        check(document.strip(), f"{path} vide")
+        texts.append(document)
     boxes = re.findall(r"^\s*[-*] \[([ xX])\]", texts[1], re.M)
     check(boxes, f"{name} sans tâche cochable")
     return len(boxes), boxes.count(" ")
@@ -158,24 +158,30 @@ def run(root, plan, action, change=None):
         db.close()
 
 
+def has_marker(target, marker):
+    return target.read_text(encoding="utf-8").startswith(marker + "\n")
+
+
+def write_atomically(target, content):
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=target.parent, delete=False, mode="w",
+                                     encoding="utf-8", newline="\n") as staging:
+        staging.write(content)
+    try:
+        os.replace(staging.name, target)
+    finally:
+        Path(staging.name).unlink(missing_ok=True)
+
+
 def render(root, sprint, rows, campaign):
     target = inside(root, root / "docs" / "sprints" / sprint / "SUIVI.md")
     marker = f"<!-- FURY {campaign} -->"
     check(not target.is_symlink(), "Lien symbolique refusé")
-    if target.exists():
-        check(target.read_text(encoding="utf-8").startswith(marker + "\n"),
-              f"Tableau existant protégé {target}")
+    check(not target.exists() or has_marker(target, marker), f"Tableau existant protégé {target}")
     content = "\n".join([marker, f"# {sprint} · {campaign}", "",
                          "Suivi local déclaré par le pilote. CI et fusion non vérifiées.", "",
                          "| Change | Vague | Tâches | État |", "|---|---:|---:|---|", *rows, ""])
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=target.parent, delete=False, mode="w",
-                                     encoding="utf-8", newline="\n") as tmp:
-        tmp.write(content)
-    try:
-        os.replace(tmp.name, target)
-    finally:
-        Path(tmp.name).unlink(missing_ok=True)
+    write_atomically(target, content)
 
 
 def load_manifest(root, selection):

@@ -13,12 +13,12 @@ HERE = Path(__file__).parent.resolve()
 
 class Campaign(unittest.TestCase):
     def setUp(self):
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        home = patch.object(Path, "home", return_value=Path(tmp.name))
+        workspace = tempfile.TemporaryDirectory()
+        self.addCleanup(workspace.cleanup)
+        home = patch.object(Path, "home", return_value=Path(workspace.name))
         home.start()
         self.addCleanup(home.stop)
-        self.root = Path(tmp.name) / "app"
+        self.root = Path(workspace.name) / "app"
         self.plan = json.loads((HERE / "examples/campaign.json").read_text())
         self.plan["approved"] = True
         self.group = self.plan["sprints"][0]["changes"]

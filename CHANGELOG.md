@@ -9,6 +9,10 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Modifié — FURY, lisibilité
+
+`render` délègue le contrôle du marqueur et l'écriture atomique à `has_marker` et `write_atomically`. Deux variables reçoivent un nom qui dit leur contenu. Le comportement et les tests sont inchangés.
+
 ### Ajouté — FURY 0.1.0 expérimental
 
 Planification locale par vagues, préparation groupée, revue en lecture seule et tableau de suivi régénéré depuis SQLite. Aucun accès GitHub ou Docker dans le moteur.
