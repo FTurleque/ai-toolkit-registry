@@ -1,0 +1,12 @@
+kind: plugin
+name: fury
+displayName: FURY
+description: Planification locale de sprints OpenSpec, gestion des dépendances et suivi versionnable.
+version: 0.1.0
+status: experimental
+category: development
+tags: [openspec, planning, automation]
+compatibility: [claude-code]
+requires: ["python>=3.10"]
+authors: [Fabrice Turleque]
+license: MIT

@@ -10,6 +10,11 @@
       "name": "code-supervisor",
       "description": "Supervision automatique du code produit par un agent : securite, bugs introduits, duplication, complexite, nommage, conventions. Renvoie l'agent corriger sur un probleme bloquant.",
       "source": "./plugins/code-supervisor"
+    },
+    {
+      "name": "fury",
+      "description": "Planification locale de sprints OpenSpec et suivi versionnable.",
+      "source": "./plugins/fury"
     }
   ]
 }

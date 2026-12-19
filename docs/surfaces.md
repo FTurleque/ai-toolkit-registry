@@ -77,6 +77,7 @@ artefact déclare cette surface quand il ne suppose rien de l'environnement d'ex
 | `docker-cleanup` | skill | ✅ | ⬜ | ❌ | ❌ |
 | `pr-autopilot` | skill | ✅ | ⬜ | ❌ | ❌ |
 | `code-supervisor` | plugin | ✅ | ❌ | ❌ | ❌ |
+| `fury` | plugin | ✅ | ❌ | ❌ | ❌ |
 | `rtk` | hook | ✅ | ❌ | ❌ | ❌ |
 | `skill-usage-log` | hook | ✅ | ❌ | ❌ | ❌ |
 | `user-global-rules` | instructions | ✅ | ⬜ | ❌ | ❌ |

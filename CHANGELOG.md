@@ -9,6 +9,10 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Ajouté — FURY 0.1.0 expérimental
+
+Planification locale par vagues, préparation groupée, revue en lecture seule et tableau de suivi régénéré depuis SQLite. Aucun accès GitHub ou Docker dans le moteur.
+
 ### Ajouté — étude FURY
 
 [Étude d’architecture v0.1](docs/architecture/etudes/fury/) et [exemple de suivi de sprint](docs/architecture/etudes/fury/SUIVI-exemple.md).
