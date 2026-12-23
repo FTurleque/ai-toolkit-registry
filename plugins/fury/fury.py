@@ -5,9 +5,11 @@ import json
 import os
 import re
 import sqlite3
+import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import NamedTuple
 
 
 SPRINTS = Path("docs", "project", "sprints")
@@ -85,7 +87,7 @@ def sprint_group(sprint, changes, sid):
         changes[name.lower()] = name
         group[name] = spec
         for field in ("after", "locks"):
-            check(isinstance(spec[field], list), f"{name} {field} doit être une liste")
+            check(isinstance(spec.get(field), list), f"{name} {field} doit être une liste")
             for item in spec[field]:
                 identifier(item)
     check(group, f"Sprint vide {sid}")
@@ -163,10 +165,16 @@ def held_back(specs, done, suspended):
         held |= more
 
 
-def open_sprints(schedule, specs, closed, limit, started, held):
-    """Sprints en cours, dans l'ordre du plan, sans collision avec un sprint antérieur non clos.
+class Progress(NamedTuple):
+    """Avancement : changes intégrés, sprints livrés, sprints ouverts sur disque, changes suspendus."""
+    done: set
+    delivered: set
+    begun: set = frozenset()
+    suspended: tuple = ()
 
-    Un sprint commencé garde sa place. Un sprint dont tout le reste est retenu n'en occupe pas."""
+
+def free_sprints(schedule, specs, closed):
+    """Sprints non clos, sans collision avec un sprint antérieur lui aussi non clos."""
     waiting, free = [], []
     for sid, batches in schedule:
         if sid in closed:
@@ -175,26 +183,36 @@ def open_sprints(schedule, specs, closed, limit, started, held):
         if not any(collide(names, earlier, specs) for earlier in waiting):
             free.append(sid)
         waiting.append(names)
+    return free
+
+
+def allot(free, limit, started, held):
+    """Un sprint commencé garde sa place. Un sprint dont tout le reste est retenu n'en occupe pas."""
     kept = [sid for sid in free if sid in started or sid in held]
     room = max(0, limit - sum(sid not in held for sid in kept))
     fresh = [sid for sid in free if sid not in kept][:room]
     return [sid for sid in free if sid in kept or sid in fresh]
 
 
-def next_step(schedule, specs, done, delivered, plan, begun=(), suspended=()):
-    """Sprints ouverts, changes débloqués, puis sprints soldés qui attendent leur livraison."""
-    remaining = {sid: [name for name in names_of(batches) if name not in done]
-                 for sid, batches in schedule}
-    retained = held_back(specs, done, suspended)
-    held = {sid for sid, names in remaining.items() if names and retained.issuperset(names)}
-    started = set(begun) | {sid for sid, batches in schedule if done & set(names_of(batches))}
+def scope(plan, remaining, delivered):
+    """Sprints clos et nombre de sprints ouverts, selon la portée approuvée."""
     if delivery_mode(plan) == "merge":
-        closed, limit = delivered, bounded(plan, "parallel_sprints", 1)
-    else:
-        closed, limit = {sid for sid, names in remaining.items() if not names}, 1
-    opened = open_sprints(schedule, specs, closed, limit, started, held)
-    unblocked = [name for sid in opened for name in remaining[sid]
-                 if done.issuperset(specs[name]["after"])]
+        return delivered, bounded(plan, "parallel_sprints", 1)
+    return {sid for sid, names in remaining.items() if not names}, 1
+
+
+def next_step(schedule, specs, plan, progress):
+    """Sprints ouverts, changes débloqués, puis sprints soldés qui attendent leur livraison."""
+    done = progress.done
+    everything = {sid: names_of(batches) for sid, batches in schedule}
+    remaining = {sid: [name for name in names if name not in done] for sid, names in everything.items()}
+    retained = held_back(specs, done, progress.suspended)
+    held = {sid for sid, names in remaining.items() if names and retained.issuperset(names)}
+    started = progress.begun | {sid for sid, names in everything.items() if not done.isdisjoint(names)}
+    closed, limit = scope(plan, remaining, progress.delivered)
+    opened = allot(free_sprints(schedule, specs, closed), limit, started, held)
+    pending = names_of(remaining[sid] for sid in opened)
+    unblocked = [name for name in pending if done.issuperset(specs[name]["after"])]
     return opened, unblocked, [sid for sid in opened if not remaining[sid]]
 
 
@@ -274,18 +292,19 @@ def load_state(db, plan):
     return done, delivered
 
 
-def record(db, action, target, state, counts):
+def record(db, request, progress, step, counts):
     """Inscrire l'intégration d'un change ou la livraison d'un sprint."""
-    done, delivered, unblocked, closing = state
+    action, target = request
+    _, unblocked, closing = step
     if action == "accept":
         check(target in unblocked, "Change déjà intégré ou non débloqué")
         check(counts[target][1] == 0, "Tâches encore ouvertes")
         db.execute("INSERT INTO integrated VALUES (?)", (target,))
-        done.add(target)
+        progress.done.add(target)
     elif action == "deliver":
         check(target in closing, "Sprint non soldé, déjà livré ou hors portée")
         db.execute("INSERT INTO delivered VALUES (?)", (target,))
-        delivered.add(target)
+        progress.delivered.add(target)
 
 
 def run(root, plan, action, target=None, suspended=()):
@@ -295,7 +314,7 @@ def run(root, plan, action, target=None, suspended=()):
     bounded(plan, "parallel_sprints", 1)
     folders = sprint_folders(root, plan)
     if action == "plan":
-        opened = next_step(schedule, specs, set(), set(), plan)[0]
+        opened = next_step(schedule, specs, plan, Progress(set(), set()))[0]
         return {"waves": schedule, "tasks_total_open": count_tasks(schedule, folders),
                 "delivery": mode, "first_sprints": opened}
     check(specs.keys() >= set(suspended), "Change suspendu inconnu")
@@ -310,10 +329,9 @@ def run(root, plan, action, target=None, suspended=()):
         counts = count_tasks(current, folders)
         check(all(counts[n][1] == 0 for n in done if n in counts),
               "Tâche rouverte ou worktree de sprint absent, révision requise")
-        _, unblocked, closing = next_step(schedule, specs, done, delivered, plan, begun, suspended)
-        record(db, action, target, (done, delivered, unblocked, closing), counts)
-        opened, unblocked, closing = next_step(
-            schedule, specs, done, delivered, plan, begun, suspended)
+        progress = Progress(done, delivered, begun, tuple(suspended))
+        record(db, (action, target), progress, next_step(schedule, specs, plan, progress), counts)
+        opened, unblocked, closing = next_step(schedule, specs, plan, progress)
         active = compatible({n: specs[n] for n in unblocked if n not in suspended}, plan["parallel"])
         for sid, batches in current:
             rows = sprint_rows(batches, done, active, counts)
@@ -370,7 +388,8 @@ def read_catalog(root):
     for path in catalog(root):
         try:
             manifest = read_manifest(path)
-        except (OSError, ValueError):
+        except (OSError, ValueError) as error:
+            print(f"Manifeste ignoré {path.name} : {error}", file=sys.stderr)
             continue
         if isinstance(manifest, dict):
             found.append(manifest)

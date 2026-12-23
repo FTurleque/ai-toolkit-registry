@@ -59,6 +59,11 @@ class Campaign(unittest.TestCase):
         self.group[1]["locks"] = ["data"]
         self.assertEqual(self.go()["ready"], ["storage"])
 
+    def test_missing_field(self):
+        del self.group[0]["locks"]
+        with self.assertRaises(ValueError):
+            self.go("plan")
+
     def test_cycle(self):
         self.group[0]["after"] = ["api"]
         with self.assertRaises(ValueError):
@@ -245,7 +250,9 @@ class Campaign(unittest.TestCase):
         self.follow_up()
         for name, content in (("broken", "{"), ("list", "[]")):
             (self.root / f"docs/project/sprints/campaigns/{name}.json").write_text(content)
-        self.assertEqual(self.go()["ready"], ["storage", "logging"])
+        with patch("sys.stderr") as errors:
+            self.assertEqual(self.go()["ready"], ["storage", "logging"])
+        self.assertIn("broken.json", "".join(call.args[0] for call in errors.write.call_args_list))
 
     def test_follow_up_needs_the_original_approval(self):
         for origin in ({"follow_ups": False}, {"approved": False}, {"delivery": "local"},
