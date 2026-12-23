@@ -13,7 +13,7 @@
     },
     {
       "name": "fury",
-      "description": "Planification locale de sprints OpenSpec et suivi versionnable.",
+      "description": "Préparation groupée, réalisation et livraison autonome de sprints OpenSpec.",
       "source": "./plugins/fury"
     }
   ]

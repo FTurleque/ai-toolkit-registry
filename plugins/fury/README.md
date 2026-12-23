@@ -1,50 +1,67 @@
-# FURY · prototype local 0.1.0
+# FURY · 0.2.0 expérimental
 
-Préparer plusieurs sprints OpenSpec ensemble et suivre les intégrations déclarées par le pilote.
+Préparer plusieurs sprints OpenSpec en une séance, puis les laisser se dérouler jusqu’à la fusion.
 Voir [l’étude](../../docs/architecture/etudes/fury/) et [le plan de démonstration](examples/campaign.json).
 
-## Essai
+## Utilisation
 
-Python 3.10+ avec bibliothèque standard. Depuis le registre, lancer les tests dans un dossier temporaire géré par le test.
+```sh
+claude plugin install fury@ai-toolkit-registry
+```
+
+1. `/fury:prepare` avec les sprints ou les changes voulus. Claude examine le dépôt et pose toutes les questions en un bloc. La dernière demande l’accord sur le plan.
+2. Après l’accord, la même session réalise la campagne sans autre question.
+3. `/fury:pilot` sert seulement à reprendre une campagne interrompue, par exemple après la fermeture de la session.
+
+Pour chaque sprint, le pilote confie chaque change à un agent `fury:developer` dans son worktree, trois en parallèle au plus. Il relit et intègre les commits, archive les changes, ouvre une pull request, corrige la CI, fusionne quand elle est verte et supprime les branches et worktrees de FURY. Le sprint suivant part de la branche par défaut à jour.
+
+## Portée de l’accord
+
+| `delivery` | Couvert par l’accord sur le plan |
+|---|---|
+| `merge` | Développement, commits, push, une pull request par sprint, fusion sur CI verte, archivage, ménage |
+| `local` ou absent | Développement et commits locaux |
+
+Tag, release, publication, suppression Docker et contournement d’un contrôle restent toujours hors de l’accord.
+Une tâche qui en dépend est signalée à la préparation. Un blocage imprévu suspend le change concerné, laisse avancer les autres et figure dans le compte rendu final.
+
+Une pull request supplémentaire par sprint n’est ouverte que pour des preuves disponibles après la fusion, ou pour livrer un change d’abord suspendu.
+
+## Prérequis
+
+- Python 3.10 ou plus, avec sa bibliothèque standard.
+- OpenSpec, Git et GitHub CLI authentifiée.
+- Le skill [pr-autopilot](../../skills/development/pr-autopilot/), recommandé pour la livraison.
+- Une CI sur les pull requests. Le pilote fusionne lui-même quand elle est verte et ne modifie aucun réglage du dépôt.
+
+## Moteur
+
+Le moteur `fury.py` calcule les vagues et tient le journal. Il n’appelle ni Git, ni GitHub, ni Docker, ni le réseau.
+Le manifeste se trouve dans `docs/project/sprints/campaigns/<nom>.json`, sans lien symbolique. Il est versionné avec le suivi, dans la pull request du sprint.
+
+| Action | Effet |
+|---|---|
+| `plan <manifeste>` | Contrôle le plan et affiche les vagues. Lecture seule. `tasks_total_open` donne le total puis le nombre de tâches ouvertes |
+| `resume <manifeste> [--suspend <change>]` | Relit le journal et indique les changes prêts (`ready`) ou le sprint à livrer (`to_deliver`). `--suspend`, répétable, écarte un change bloqué pour cet appel |
+| `accept <manifeste> <change>` | Enregistre l’intégration d’un change du sprint courant, dépendances intégrées et tâches toutes cochées |
+| `deliver <manifeste> <sprint>` | Enregistre la fusion d’un sprint soldé et ouvre le suivant. Seulement avec `delivery` à `merge` |
+
+- Chaque change dispose de proposal.md et d’un tasks.md contenant des tâches Markdown cochables. Un change archivé est retrouvé dans `openspec/changes/archive/<date>-<change>/`. Un nom déjà archivé ne peut pas resservir.
+- `after` liste les changes à terminer avant celui-ci. Un même nom dans `locks` sérialise les travaux. Le moteur ne détecte pas les collisions non déclarées.
+- Un plan suivi est figé. Une révision, y compris de `delivery`, demande un nouvel identifiant de campagne.
+- Le journal SQLite se trouve sous `~/.fury`, par dépôt et par campagne. Les worktrees d’un dépôt partagent le même journal. Il ne suit pas un déplacement du dépôt.
+- Le tableau `docs/project/sprints/<sprint>/SUIVI.md` est régénéré à chaque transition. Réserver ce fichier au générateur. Un tableau sans marqueur de la campagne est protégé.
+
+## Tests
 
 ```sh
 python plugins/fury/test_fury.py
 ```
 
-Dans Claude Code, une fois la version du registre contenant FURY installée, utiliser
-`claude plugin install fury@ai-toolkit-registry`, puis invoquer explicitement
-`/fury:prepare` et `/fury:pilot`. Le reviewer est réservé à la lecture. Les commandes Claude restent à qualifier sur le poste cible.
+## Limites
 
-### Exemple PowerShell
-
-Depuis la racine de l’application, définir FURY_ROOT comme chemin vers le dossier plugins/fury du registre.
-Placer le manifeste dans `campaign.json` à la racine ou dans `docs/sprints/campaigns/<nom>.json`. Utiliser son chemin relatif sans lien symbolique.
-Adapter le plan aux changes réellement présents. Conserver les réponses dans decisions, sans secrets.
-Ne passer approved à true qu’après validation de l’ensemble. La première commande est en lecture seule.
-
-```powershell
-$engine = Join-Path $env:FURY_ROOT 'fury.py'
-python $engine plan campaign.json
-python $engine resume campaign.json
-python $engine accept campaign.json storage
-```
-
-Chaque change actif doit disposer de proposal.md et tasks.md contenant des tâches Markdown cochables.
-Avec le plan fourni, storage et logging peuvent avancer ensemble. api attend les deux validations.
-Un même nom dans locks sérialise les travaux. Après chaque vague, les sprints suivants sont
-planifiés dans l’ordre du manifeste. Les verrous sont déclaratifs. Le moteur ne détecte pas les collisions implicites.
-Les identifiants sont uniques par campagne. Utiliser un nouvel identifiant de campagne pour un plan révisé.
-
-## Persistance et limites
-
-- plan examine les dossiers en parallèle. Le champ tasks_total_open donne le total puis le nombre de tâches ouvertes.
-- resume initialise ou relit le journal SQLite sous ~/.fury, séparé par chemin applicatif et campagne.
-- accept enregistre une déclaration locale du pilote pour un change prêt dont les tâches sont cochées.
-  Le moteur ne prouve ni l’identité du pilote ni la réussite des tests. Le pilote doit vérifier les deux.
-- Le tableau docs/sprints/IDENTIFIANT/SUIVI.md est régénéré sur disque. Un tableau sans marqueur FURY correspondant est protégé.
-  Réserver ces fichiers au générateur et les inclure dans les commits du sprint. Après une interruption, relancer resume.
-  Garder les dossiers OpenSpec actifs jusqu’à la fin du suivi. Le journal est local et ne suit pas un déplacement du dépôt.
-- La version actuelle ne lance aucune implémentation autonome, commande Docker, opération Git ou requête GitHub.
-  Les vagues représentent des dépendances locales. Aucun feu vert de livraison ne peut en être déduit.
-  Le test à deux processus utilise des tâches fictives, sans isolation de sécurité. Le mode autonome reste bloqué
-  jusqu’à qualification des identités, des permissions, de la récupération Docker et des contrôles de publication.
+- `accept` et `deliver` enregistrent les déclarations du pilote. Le moteur ne prouve ni la réussite des tests, ni la fusion.
+- Les agents partagent le compte, les identifiants Git et les outils de la session. L’interdiction de pousser faite à `fury:developer` est une consigne, pas une barrière technique.
+- Le mode de permissions de Claude Code s’applique toujours et peut demander un accord ou refuser une commande que le plan couvre.
+- La session doit rester ouverte pour enchaîner les sprints. Après une fermeture, `/fury:pilot` reprend au point enregistré.
+- Le déroulement complet reste à qualifier sur un dépôt réel. Les tests couvrent le moteur seul.

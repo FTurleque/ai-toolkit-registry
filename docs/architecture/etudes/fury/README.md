@@ -142,9 +142,9 @@ Un hook interdisant git push reste un contrôle complémentaire. Si le mode nati
 
 | Donnée | Emplacement proposé | Propriétaire |
 |---|---|---|
-| Plan de campagne et décisions expurgées | docs/sprints/campaigns/C-01.yaml | Pilote |
-| Plan du sprint | docs/sprints/SPR-018/plan.yaml | Pilote |
-| Tableau officiel | docs/sprints/SPR-018/SUIVI.md | Générateur du pilote |
+| Plan de campagne et décisions expurgées | docs/project/sprints/campaigns/C-01.yaml | Pilote |
+| Plan du sprint | docs/project/sprints/SPR-018/plan.yaml | Pilote |
+| Tableau officiel | docs/project/sprints/SPR-018/SUIVI.md | Générateur du pilote |
 | Spécifications et tâches | openspec/changes puis openspec/specs | OpenSpec |
 | Journal, verrous, tentatives et ressources | SQLite dans le profil utilisateur, hors Git | Moteur |
 | Résultats CI postérieurs au commit | GitHub, résumé de PR, historique local | Pilote |

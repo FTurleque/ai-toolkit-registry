@@ -77,7 +77,7 @@ tiennent à jour par GitHub Actions : [docs/git-submodule-sync.md](docs/git-subm
 ## Études en cours
 
 [FURY — orchestration de sprints OpenSpec](docs/architecture/etudes/fury/) étudie la préparation groupée des décisions,
-le travail parallèle et la publication d’une seule PR par sprint. Le [prototype FURY](plugins/fury/) permet la planification et le suivi local.
+le travail parallèle et la publication d’une seule PR par sprint. Le [prototype FURY](plugins/fury/) prépare la campagne en une séance, puis développe, livre et archive chaque sprint.
 
 ## Arborescence
 
