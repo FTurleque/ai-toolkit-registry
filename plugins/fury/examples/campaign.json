@@ -3,6 +3,8 @@
   "approved": false,
   "delivery": "merge",
   "parallel": 2,
+  "parallel_sprints": 3,
+  "follow_ups": true,
   "sprints": [
     {
       "id": "SPR-01",
