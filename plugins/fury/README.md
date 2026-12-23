@@ -1,4 +1,4 @@
-# FURY · 0.2.0 expérimental
+# FURY · 0.3.0 expérimental
 
 Préparer plusieurs sprints OpenSpec en une séance, puis les laisser se dérouler jusqu’à la fusion.
 Voir [l’étude](../../docs/architecture/etudes/fury/) et [le plan de démonstration](examples/campaign.json).
@@ -13,13 +13,13 @@ claude plugin install fury@ai-toolkit-registry
 2. Après l’accord, la même session réalise la campagne sans autre question.
 3. `/fury:pilot` sert seulement à reprendre une campagne interrompue, par exemple après la fermeture de la session.
 
-Pour chaque sprint, le pilote confie chaque change à un agent `fury:developer` dans son worktree, trois en parallèle au plus. Il relit et intègre les commits, archive les changes, ouvre une pull request, corrige la CI, fusionne quand elle est verte et supprime les branches et worktrees de FURY. Le sprint suivant part de la branche par défaut à jour.
+Pour chaque sprint, le pilote confie chaque change à un agent `fury:developer` dans son worktree, trois en parallèle au plus. Il relit et intègre les commits, archive les changes, ouvre une pull request, y active l’auto-correction et la fusion automatique, corrige la CI et supprime les branches et worktrees de FURY. Le sprint suivant part de la branche par défaut à jour.
 
 ## Portée de l’accord
 
 | `delivery` | Couvert par l’accord sur le plan |
 |---|---|
-| `merge` | Développement, commits, push, une pull request par sprint, fusion sur CI verte, archivage, ménage |
+| `merge` | Développement, commits, push, une pull request par sprint, auto-correction, fusion automatique sur CI verte, archivage, ménage |
 | `local` ou absent | Développement et commits locaux |
 
 Tag, release, publication, suppression Docker et contournement d’un contrôle restent toujours hors de l’accord.
@@ -32,7 +32,7 @@ Une pull request supplémentaire par sprint n’est ouverte que pour des preuves
 - Python 3.10 ou plus, avec sa bibliothèque standard.
 - OpenSpec, Git et GitHub CLI authentifiée.
 - Le skill [pr-autopilot](../../skills/development/pr-autopilot/), recommandé pour la livraison.
-- Une CI sur les pull requests. Le pilote fusionne lui-même quand elle est verte et ne modifie aucun réglage du dépôt.
+- Une CI sur les pull requests. La fusion automatique demande `allow_auto_merge` et des contrôles obligatoires sur la branche par défaut. Sinon, le pilote fusionne lui-même quand la CI est verte.
 
 ## Moteur
 
@@ -61,6 +61,7 @@ python plugins/fury/test_fury.py
 ## Limites
 
 - `accept` et `deliver` enregistrent les déclarations du pilote. Le moteur ne prouve ni la réussite des tests, ni la fusion.
+- L’auto-correction appartient à l’application de bureau. Dans un terminal, le pilote attend la CI lui-même.
 - Les agents partagent le compte, les identifiants Git et les outils de la session. L’interdiction de pousser faite à `fury:developer` est une consigne, pas une barrière technique.
 - Le mode de permissions de Claude Code s’applique toujours et peut demander un accord ou refuser une commande que le plan couvre.
 - La session doit rester ouverte pour enchaîner les sprints. Après une fermeture, `/fury:pilot` reprend au point enregistré.

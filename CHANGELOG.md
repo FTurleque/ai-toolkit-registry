@@ -9,6 +9,10 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Modifié — FURY 0.3.0, auto-correction et fusion automatique
+
+Le pilote active l'auto-correction et la fusion automatique dès l'ouverture de la pull request. La fusion automatique suppose des contrôles obligatoires et `allow_auto_merge` ; sinon, le pilote fusionne quand la CI est verte. `/fury:prepare` relève les règles de permission et les réglages qui arrêteraient la campagne.
+
 ### Modifié — FURY 0.2.0, livraison autonome
 
 L'accord donné dans `/fury:prepare` lance la campagne et couvre le développement, les commits, le push, une pull request par sprint, la fusion sur CI verte, l'archivage et le ménage. L'agent `fury:developer` réalise un change dans son worktree. `/fury:pilot` reprend une campagne interrompue.
