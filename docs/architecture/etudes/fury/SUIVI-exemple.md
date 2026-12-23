@@ -60,4 +60,4 @@ Volume externe de référence conservé. Espace libre hôte non mesuré. Les ré
 | 03 | Deux adaptateurs intégrés |
 | 04 | Blocage B-01 détecté, état sauvegardé et ressources temporaires libérées |
 
-Ce fichier est destiné à docs/sprints/SPR-042/SUIVI.md dans le dépôt applicatif. Les jalons intermédiaires sont locaux. Les résultats postérieurs au dernier commit publié se consultent sur la PR puis sont réconciliés au prochain jalon autorisé.
+Ce fichier est destiné à docs/project/sprints/SPR-042/SUIVI.md dans le dépôt applicatif. Les jalons intermédiaires sont locaux. Les résultats postérieurs au dernier commit publié se consultent sur la PR puis sont réconciliés au prochain jalon autorisé.

@@ -1,7 +1,7 @@
 {
   "name": "fury",
-  "version": "0.1.0",
-  "description": "Planification locale de sprints OpenSpec, gestion des dépendances et suivi versionnable.",
+  "version": "0.2.0",
+  "description": "Prépare des sprints OpenSpec en une séance, puis les développe, les livre par pull request et les archive sans autre question.",
   "author": {"name": "Fabrice Turleque"},
   "license": "MIT"
 }

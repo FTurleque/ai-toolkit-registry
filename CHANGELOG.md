@@ -9,6 +9,16 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Modifié — FURY 0.2.0, livraison autonome
+
+L'accord donné dans `/fury:prepare` lance la campagne et couvre le développement, les commits, le push, une pull request par sprint, la fusion sur CI verte, l'archivage et le ménage. L'agent `fury:developer` réalise un change dans son worktree. `/fury:pilot` reprend une campagne interrompue.
+
+Le champ `delivery` du manifeste porte cette autorisation. Un manifeste sans ce champ reste limité au travail local : une campagne approuvée avec la 0.1.0 se livre après une nouvelle préparation, sous un nouvel identifiant.
+
+Le manifeste et les tableaux de suivi sont versionnés dans `docs/project/sprints/`. Ni `campaign.json` à la racine ni `docs/sprints/` ne sont lus.
+
+Le moteur gagne l'action `deliver`, retrouve les changes archivés et partage son journal entre les worktrees d'un dépôt. Un suivi commencé dans un worktree avec la 0.1.0 repart d'un journal vide.
+
 ### Modifié — FURY, lisibilité
 
 `render` délègue le contrôle du marqueur et l'écriture atomique à `has_marker` et `write_atomically`. Deux variables reçoivent un nom qui dit leur contenu. Le comportement et les tests sont inchangés.
