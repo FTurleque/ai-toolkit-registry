@@ -11,6 +11,7 @@ from pathlib import Path
 
 
 SPRINTS = Path("docs", "project", "sprints")
+MAX_PARALLEL = 3
 
 
 def check(ok, message):
@@ -94,12 +95,17 @@ def sprint_group(sprint, changes, sid):
     return group
 
 
-def prepare(root, plan):
-    limit = plan["parallel"]
-    check(type(limit) is int and 1 <= limit <= 3, "Parallélisme attendu de 1 à 3")
+def bounded(plan, field, default=None):
+    value = plan.get(field, default)
+    check(type(value) is int and 1 <= value <= MAX_PARALLEL, f"{field} attendu de 1 à {MAX_PARALLEL}")
+    return value
+
+
+def read_schedule(plan):
+    """Sprints dans l'ordre du plan, chacun avec ses vagues."""
+    limit = bounded(plan, "parallel")
     identifier(plan["campaign"])
-    seen, changes, specs = set(), {}, {}
-    errors, result = [], []
+    seen, changes, specs, result = set(), {}, {}, []
     for sprint in plan["sprints"]:
         sid = identifier(sprint["id"])
         check(sid.lower() != "campaigns" and sid.lower() not in seen, "Sprint réservé ou en double")
@@ -108,16 +114,26 @@ def prepare(root, plan):
         specs.update(group)
         result.append((sid, list(waves(group, limit))))
     check(result, "Campagne vide")
-    with ThreadPoolExecutor(max_workers=limit) as pool:
-        jobs = {n: pool.submit(inspect_change, root, n) for n in changes.values()}
-        counts = {}
+    return result, specs
+
+
+def names_of(batches):
+    return [name for batch in batches for name in batch]
+
+
+def count_tasks(schedule, folders):
+    """Tâches de chaque change, lues dans le dossier où son sprint se déroule."""
+    errors, counts = [], {}
+    with ThreadPoolExecutor(max_workers=MAX_PARALLEL) as pool:
+        jobs = {name: pool.submit(inspect_change, folders[sid], name)
+                for sid, batches in schedule for name in names_of(batches)}
         for name, job in jobs.items():
             try:
                 counts[name] = job.result()
             except (OSError, ValueError) as error:
                 errors.append(f"{name} — {error}")
     check(not errors, "\n".join(errors))
-    return result, specs, counts
+    return counts
 
 
 def delivery_mode(plan):
@@ -127,15 +143,59 @@ def delivery_mode(plan):
     return mode
 
 
-def next_step(schedule, specs, done, delivered, mode):
-    """Changes débloqués du sprint courant, puis sprint soldé qui attend sa livraison."""
+def collide(left, right, specs):
+    """Deux sprints qui partagent un verrou ou une dépendance ne se déroulent pas ensemble."""
+    for one, other in ((left, right), (right, left)):
+        for name in one:
+            if set(specs[name]["after"]) & set(other):
+                return True
+    locks = [{lock for name in names for lock in specs[name]["locks"]} for names in (left, right)]
+    return bool(locks[0] & locks[1])
+
+
+def held_back(specs, done, suspended):
+    """Changes suspendus et tous ceux qui en dépendent, même de loin."""
+    held = set(suspended) - done
+    while True:
+        more = {name for name in specs.keys() - done - held if held & set(specs[name]["after"])}
+        if not more:
+            return held
+        held |= more
+
+
+def open_sprints(schedule, specs, closed, limit, started, held):
+    """Sprints en cours, dans l'ordre du plan, sans collision avec un sprint antérieur non clos.
+
+    Un sprint commencé garde sa place. Un sprint dont tout le reste est retenu n'en occupe pas."""
+    waiting, free = [], []
     for sid, batches in schedule:
-        remaining = [name for batch in batches for name in batch if name not in done]
-        if remaining:
-            return [name for name in remaining if done.issuperset(specs[name]["after"])], None
-        if mode == "merge" and sid not in delivered:
-            return [], sid
-    return [], None
+        if sid in closed:
+            continue
+        names = names_of(batches)
+        if not any(collide(names, earlier, specs) for earlier in waiting):
+            free.append(sid)
+        waiting.append(names)
+    kept = [sid for sid in free if sid in started or sid in held]
+    room = max(0, limit - sum(sid not in held for sid in kept))
+    fresh = [sid for sid in free if sid not in kept][:room]
+    return [sid for sid in free if sid in kept or sid in fresh]
+
+
+def next_step(schedule, specs, done, delivered, plan, begun=(), suspended=()):
+    """Sprints ouverts, changes débloqués, puis sprints soldés qui attendent leur livraison."""
+    remaining = {sid: [name for name in names_of(batches) if name not in done]
+                 for sid, batches in schedule}
+    retained = held_back(specs, done, suspended)
+    held = {sid for sid, names in remaining.items() if names and retained.issuperset(names)}
+    started = set(begun) | {sid for sid, batches in schedule if done & set(names_of(batches))}
+    if delivery_mode(plan) == "merge":
+        closed, limit = delivered, bounded(plan, "parallel_sprints", 1)
+    else:
+        closed, limit = {sid for sid, names in remaining.items() if not names}, 1
+    opened = open_sprints(schedule, specs, closed, limit, started, held)
+    unblocked = [name for sid in opened for name in remaining[sid]
+                 if done.issuperset(specs[name]["after"])]
+    return opened, unblocked, [sid for sid in opened if not remaining[sid]]
 
 
 def sprint_rows(batches, done, active, counts):
@@ -164,6 +224,35 @@ def repository(root):
     return (gitdir / common.read_text(encoding="utf-8").strip()).resolve().parent
 
 
+def sprint_folders(root, plan):
+    """Worktree de chaque sprint s'il existe, sinon le dossier de campagne."""
+    folders = {}
+    merge = delivery_mode(plan) == "merge"
+    home = repository(root) / ".claude" / "worktrees"
+    for index, sprint in enumerate(plan["sprints"], 1):
+        folder = home / f"fury-{plan['campaign']}-s{index}"
+        own = merge and folder.is_dir()
+        if own:
+            check(folder.resolve() == home.resolve() / folder.name, f"Worktree redirigé {folder}")
+        folders[sprint["id"]] = folder.resolve() if own else root
+    return folders
+
+
+def check_follow_up(root, plan):
+    """Une campagne de suites tient son accord de la campagne d'origine, pour un seul tour."""
+    origin = plan.get("follow_up_of")
+    if origin is None:
+        return
+    check(plan["campaign"] == f"{identifier(origin)}-suites", "Campagne de suites mal nommée")
+    check(len(plan["sprints"]) == 1, "Un seul sprint de suites")
+    found = [parent for parent in read_catalog(root) if parent.get("campaign") == origin]
+    check(len(found) == 1, f"Campagne d'origine attendue une fois {origin}")
+    parent = found[0]
+    check(parent.get("approved") is True and parent.get("follow_ups") is True
+          and "follow_up_of" not in parent, "Suites non couvertes par l'accord d'origine")
+    check(delivery_mode(plan) == delivery_mode(parent), "Portée différente de l'accord d'origine")
+
+
 def open_journal(root, campaign):
     key = hashlib.sha256(str(repository(root)).encode()).hexdigest()
     directory = Path.home() / ".fury" / key
@@ -185,36 +274,53 @@ def load_state(db, plan):
     return done, delivered
 
 
+def record(db, action, target, state, counts):
+    """Inscrire l'intégration d'un change ou la livraison d'un sprint."""
+    done, delivered, unblocked, closing = state
+    if action == "accept":
+        check(target in unblocked, "Change déjà intégré ou non débloqué")
+        check(counts[target][1] == 0, "Tâches encore ouvertes")
+        db.execute("INSERT INTO integrated VALUES (?)", (target,))
+        done.add(target)
+    elif action == "deliver":
+        check(target in closing, "Sprint non soldé, déjà livré ou hors portée")
+        db.execute("INSERT INTO delivered VALUES (?)", (target,))
+        delivered.add(target)
+
+
 def run(root, plan, action, target=None, suspended=()):
     root = root.resolve()
-    schedule, specs, counts = prepare(root, plan)
+    schedule, specs = read_schedule(plan)
     mode = delivery_mode(plan)
+    bounded(plan, "parallel_sprints", 1)
+    folders = sprint_folders(root, plan)
     if action == "plan":
-        return {"waves": schedule, "tasks_total_open": counts, "delivery": mode}
+        opened = next_step(schedule, specs, set(), set(), plan)[0]
+        return {"waves": schedule, "tasks_total_open": count_tasks(schedule, folders),
+                "delivery": mode, "first_sprints": opened}
     check(specs.keys() >= set(suspended), "Change suspendu inconnu")
     check(plan["approved"] is True, "Plan non approuvé")
+    check_follow_up(root, plan)
+    begun = {sid for sid, folder in folders.items() if folder != root}
     db = open_journal(root, plan["campaign"])
     try:
         db.execute("BEGIN IMMEDIATE")
         done, delivered = load_state(db, plan)
-        check(all(counts[n][1] == 0 for n in done), "Tâche rouverte, révision requise")
-        unblocked, closing = next_step(schedule, specs, done, delivered, mode)
-        if action == "accept":
-            check(target in unblocked, "Change déjà intégré ou non débloqué")
-            check(counts[target][1] == 0, "Tâches encore ouvertes")
-            db.execute("INSERT INTO integrated VALUES (?)", (target,))
-            done.add(target)
-        elif action == "deliver":
-            check(closing is not None and target == closing, "Sprint non soldé, déjà livré ou hors portée")
-            db.execute("INSERT INTO delivered VALUES (?)", (target,))
-            delivered.add(target)
-        unblocked, closing = next_step(schedule, specs, done, delivered, mode)
+        current = [(sid, batches) for sid, batches in schedule if sid not in delivered]
+        counts = count_tasks(current, folders)
+        check(all(counts[n][1] == 0 for n in done if n in counts),
+              "Tâche rouverte ou worktree de sprint absent, révision requise")
+        _, unblocked, closing = next_step(schedule, specs, done, delivered, plan, begun, suspended)
+        record(db, action, target, (done, delivered, unblocked, closing), counts)
+        opened, unblocked, closing = next_step(
+            schedule, specs, done, delivered, plan, begun, suspended)
         active = compatible({n: specs[n] for n in unblocked if n not in suspended}, plan["parallel"])
-        for sid, batches in schedule:
+        for sid, batches in current:
             rows = sprint_rows(batches, done, active, counts)
-            render(root, sid, rows, plan["campaign"])
+            render(folders[sid], sid, rows, plan["campaign"])
         db.commit()
         return {"delivery": mode, "ready": active, "to_deliver": closing,
+                "sprints": {sid: str(folders[sid]) for sid in opened},
                 "integrated": sorted(done), "delivered": sorted(delivered)}
     finally:
         db.close()
@@ -246,18 +352,38 @@ def render(root, sprint, rows, campaign):
     write_atomically(target, content)
 
 
+def catalog(root):
+    """Manifestes du catalogue local, liens symboliques refusés."""
+    directory = root / SPRINTS / "campaigns"
+    return sorted(directory.glob("*.json")) if directory.resolve() == directory else []
+
+
+def read_manifest(path):
+    check(not path.is_symlink() and path.resolve() == path and path.is_file(),
+          "Manifeste absent ou redirigé")
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def read_catalog(root):
+    """Manifestes lisibles. Un fichier étranger ou abîmé n'arrête pas les autres campagnes."""
+    found = []
+    for path in catalog(root):
+        try:
+            manifest = read_manifest(path)
+        except (OSError, ValueError):
+            continue
+        if isinstance(manifest, dict):
+            found.append(manifest)
+    return found
+
+
 def load_manifest(root, selection):
     """Sélectionner un fichier du catalogue local sans ouvrir le chemin fourni."""
     root = root.resolve(strict=True)
     label = selection.replace('\\', "/").removeprefix("./")
-    directory = root / SPRINTS / "campaigns"
-    candidates = directory.glob("*.json") if directory.resolve() == directory else []
-    for candidate in candidates:
-        if candidate.relative_to(root).as_posix() != label:
-            continue
-        check(not candidate.is_symlink() and candidate.resolve() == candidate
-              and candidate.is_file(), "Manifeste absent ou redirigé")
-        return json.loads(candidate.read_text(encoding="utf-8-sig"))
+    for candidate in catalog(root):
+        if candidate.relative_to(root).as_posix() == label:
+            return read_manifest(candidate)
     raise ValueError("Manifeste attendu dans docs/project/sprints/campaigns/<nom>.json")
 
 

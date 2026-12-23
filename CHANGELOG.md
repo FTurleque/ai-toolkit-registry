@@ -9,6 +9,14 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Modifié — FURY 0.4.0, lots de sprints et suites
+
+`/fury:prepare tous` prend tous les sprints non terminés du dernier audit. Les sprints sans verrou ni dépendance commune se déroulent en même temps, chacun avec son worktree et sa pull request (`parallel_sprints`, 1 par défaut). Un sprint suspendu ne bloque que ceux qui en dépendent.
+
+Les défauts et la documentation inexacte découverts en route sont traités dans un unique sprint de suites, sous l'accord d'origine (`follow_ups`). La fin de campagne met aussi à jour le dossier principal et y retire les copies identiques à la version fusionnée.
+
+Le résultat du moteur change : `to_deliver` est une liste et `sprints` donne le dossier de chaque sprint ouvert. Une campagne commencée avec la 0.3.0 se reprend sans modification.
+
 ### Modifié — FURY 0.3.0, auto-correction et fusion automatique
 
 Le pilote active l'auto-correction et la fusion automatique dès l'ouverture de la pull request. La fusion automatique suppose des contrôles obligatoires et `allow_auto_merge` ; sinon, le pilote fusionne quand la CI est verte. `/fury:prepare` relève les règles de permission et les réglages qui arrêteraient la campagne.
