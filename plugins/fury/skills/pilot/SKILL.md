@@ -56,9 +56,18 @@ python "${CLAUDE_PLUGIN_ROOT}/fury.py" accept <manifeste> <change>
 ## 3. Livrer le sprint
 
 1. **Archiver** chaque change intégré du sprint avec openspec-archive-change, spécifications synchronisées, sinon `openspec archive <change> --yes`. Valider les spécifications, puis committer.
-2. **Ouvrir une seule pull request** pour le sprint. Suivre pr-autopilot pour la préparation, l’ouverture, la correction de la CI et le ménage. Ne pas suivre son étape de demande de réglages, ni terminer le tour sur une phrase de relance : les deux points suivants les remplacent.
-3. **Attendre la CI.** Une CI verte ou une fusion ne réveille pas la session. Quand les contrôles sont apparus, lancer en arrière-plan une seule commande, `gh pr checks <n> --watch --fail-fast`, et reprendre à sa fin. L’accord sur le plan couvre cette attente. En échec : corriger la cause, pousser et attendre de nouveau, trois fois au plus pour un même échec.
-4. **Fusionner** dès que tous les contrôles sont verts sur le dernier commit : `gh pr merge <n> --match-head-commit <sha>`, avec la méthode habituelle du dépôt. Si la branche est en retard et que le dépôt l’exige à jour, y fusionner la branche par défaut et reprendre au point 3. Si une revue humaine est obligatoire, s’arrêter et le signaler. Vérifier l’état `MERGED` avant de continuer.
+2. **Ouvrir une seule pull request** pour le sprint, jamais en brouillon. Suivre pr-autopilot pour la préparation, l’ouverture, la correction de la CI et le ménage. Ne pas suivre son étape de demande de réglages, ni terminer le tour sur une phrase de relance : les points suivants les remplacent.
+3. **Activer l’auto-correction et la fusion automatique** dès l’ouverture, avant toute attente :
+   - *auto-correction*, dans l’application de bureau : rattacher la pull request (`get_status`, sinon `bind_pr`), puis `set_monitor` avec `auto_fix` et `address_comments` à vrai. Ailleurs, le point 4 en tient lieu ;
+   - *fusion automatique* : vérifier d’abord que la branche par défaut exige des contrôles (`gh api repos/<propriétaire>/<dépôt>/rules/branches/<branche>` ou la protection de branche), car sans exigence GitHub fusionnerait aussitôt. Puis `set_auto_merge`, sinon `gh pr merge <n> --auto`, avec la méthode habituelle du dépôt. Vérifier dans l’état de la pull request que les deux sont actifs.
+
+   Si le dépôt ne permet pas la fusion automatique ou n’exige aucun contrôle, fusionner au point 4. Si les permissions de Claude Code la refusent, ne pas fusionner par un autre moyen : le signaler avec la règle à autoriser.
+4. **Attendre la fusion.** Une CI verte ou une fusion ne réveille pas la session. Quand les contrôles sont apparus, lancer en arrière-plan une seule commande, `gh pr checks <n> --watch --fail-fast`, et reprendre à sa fin. L’accord sur le plan couvre cette attente.
+   - *Échec* : corriger la cause, pousser et attendre de nouveau, trois fois au plus pour un même échec.
+   - *Vert, fusion automatique active* : GitHub fusionne. Vérifier l’état `MERGED`.
+   - *Vert, sans fusion automatique possible* : `gh pr merge <n> --match-head-commit <sha>` sur le dernier commit vérifié.
+   - *Branche en retard et exigée à jour* : y fusionner la branche par défaut, pousser et attendre de nouveau.
+   - *Revue humaine obligatoire* : s’arrêter et le signaler.
 5. **Après la fusion**, lancer `git fetch`. S’il reste un sprint, créer sa branche dans le worktree de campagne depuis `origin/<branche par défaut>`. Enregistrer ensuite la livraison, puis reprendre à l’étape indiquée par le résultat :
 
 ```sh
@@ -67,7 +76,7 @@ python "${CLAUDE_PLUGIN_ROOT}/fury.py" deliver <manifeste> <sprint>
 
 Cas particuliers :
 
-- **Preuve donnée par la CI de la pull request.** Ouvrir la pull request sans attendre l’archivage et ne pas fusionner. Une fois la preuve obtenue, cocher la tâche avec le lien et appeler `accept`. Réaliser sur la même branche les changes ainsi débloqués, archiver, pousser, puis reprendre au point 3.
+- **Preuve donnée par la CI de la pull request.** Ouvrir la pull request sans attendre l’archivage, avec l’auto-correction mais sans la fusion automatique. Une fois la preuve obtenue, cocher la tâche avec le lien et appeler `accept`. Réaliser sur la même branche les changes ainsi débloqués, archiver, pousser, puis activer la fusion automatique et reprendre au point 4.
 - **Preuve donnée par la fusion.** Fusionner, puis porter les cases, `accept` et l’archivage dans une pull request de clôture, menée de la même façon. Appeler `deliver` après elle.
 - **Change suspendu.** S’il y a des changes intégrés, les archiver et les livrer, et nommer le change retenu dans la pull request. Ne pas appeler `deliver` : le sprint reste ouvert, et les sprints suivants attendent. Passer à l’étape 4 avec le verdict « Pas terminé ».
 - **Pull request fermée sans fusion.** S’arrêter et le signaler. Ne pas en ouvrir une autre.

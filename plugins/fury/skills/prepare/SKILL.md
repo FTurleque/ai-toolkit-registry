@@ -24,7 +24,8 @@ Pour chaque tâche, vérifier qu’un agent peut la terminer seul. Relever :
 - les outils à télécharger ou à installer, par exemple un navigateur de test ;
 - les tâches que seule la CI de la pull request peut prouver, et celles que seule la fusion peut prouver. Placer dans un sprint suivant les changes qui dépendent d’une preuve après fusion ;
 - les règles du dépôt qui contredisent le déroulement : manifeste ou suivi ignoré par Git, accord exigé avant commit, revue humaine obligatoire ;
-- l’accès à GitHub (`gh auth status`) et les réglages du dépôt : méthode de fusion habituelle, contrôles obligatoires, revue exigée. FURY n’a besoin d’aucun changement de réglage : en proposer un est facultatif, et seule une réponse enregistrée dans `decisions` l’autorise.
+- l’accès à GitHub (`gh auth status`) et les réglages du dépôt : méthode de fusion habituelle, contrôles obligatoires, revue exigée, fusion automatique permise (`allow_auto_merge`). Si elle est désactivée et que des contrôles sont exigés, proposer de l’activer. Seule une réponse enregistrée dans `decisions` autorise un changement de réglage ;
+- les règles `ask` et `deny` de `.claude/settings.json` et `.claude/settings.local.json` qui viseraient `git push`, `gh pr create`, `gh pr merge` ou `openspec archive` : elles arrêteraient la campagne. Les citer à l’utilisateur, qui les modifie lui-même.
 
 ## 3. Écrire le manifeste
 
@@ -38,7 +39,7 @@ Présenter en français courant les sprints, les exclusions, les vagues et les p
 
 La dernière question demande l’accord sur le plan. Elle nomme chaque action couverte et la branche visée :
 
-> Approuves-tu ce plan ? L’accord couvre, sans autre demande : développer les changes, committer, pousser, ouvrir une pull request par sprint, corriger la CI, fusionner dans `<branche>` quand la CI est verte, archiver les changes, puis supprimer les branches et worktrees créés par FURY. Ni tag, ni release, ni suppression Docker.
+> Approuves-tu ce plan ? L’accord couvre, sans autre demande : développer les changes, committer, pousser, ouvrir une pull request par sprint, y activer l’auto-correction (Auto-fix) et la fusion automatique (auto-merge) dans `<branche>` une fois la CI verte, corriger la CI, archiver les changes, puis supprimer les branches et worktrees créés par FURY. Ni tag, ni release, ni suppression Docker.
 
 Si un arbitrage reste ouvert ou si l’accord est refusé, laisser `approved` à false et s’arrêter là.
 

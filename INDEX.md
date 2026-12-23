@@ -44,7 +44,7 @@ Catalogue de tous les artefacts du depot, par type.
 | Artefact | Description | Version | Statut | Surfaces |
 |----------|-------------|---------|--------|----------|
 | [`code-supervisor`](plugins/code-supervisor) | Supervision automatique du code produit par un agent, avec renvoi en correction sur probleme bloquant. | 1.5.10 | experimental | Code |
-| [`fury`](plugins/fury) | Prépare des sprints OpenSpec en une séance, puis les développe, les livre par pull request et les archive sans autre question. | 0.2.0 | experimental | Code |
+| [`fury`](plugins/fury) | Prépare des sprints OpenSpec en une séance, puis les développe, les livre par pull request et les archive sans autre question. | 0.3.0 | experimental | Code |
 
 ## Hooks
 
