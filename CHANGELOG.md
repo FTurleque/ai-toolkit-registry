@@ -9,6 +9,10 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Corrigé — FURY 0.4.1, commandes reconnues par les règles de permission
+
+FURY lance ses commandes Git depuis le worktree au lieu d'utiliser `git -C`, que les règles `git push *` ne reconnaissent ni pour autoriser ni pour interdire. La fusion automatique porte toujours sur un commit précis (`--match-head-commit`), un worktree se supprime sans `rm -rf` et les agents évitent le code en ligne de commande, que certains hooks soumettent à confirmation.
+
 ### Modifié — FURY 0.4.0, lots de sprints et suites
 
 `/fury:prepare tous` prend tous les sprints non terminés du dernier audit. Les sprints sans verrou ni dépendance commune se déroulent en même temps, chacun avec son worktree et sa pull request (`parallel_sprints`, 1 par défaut). Un sprint suspendu ne bloque que ceux qui en dépendent.

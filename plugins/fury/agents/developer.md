@@ -19,8 +19,8 @@ Le plan est approuvé : commencer sans demander d’accord.
 Écrire uniquement dans le worktree attribué. Ne pas pousser, ouvrir de pull request, fusionner,
 archiver, changer de branche ni appeler pr-autopilot : le pilote livre le sprint. Ne poser aucune
 question. Ne pas reformuler une action pour échapper à la confirmation qu’un hook demande : la
-rapporter au pilote sans la lancer. Préférer les commandes et scripts du projet au code passé en
-ligne de commande. Si une décision manque, s’arrêter sur ce point et la rapporter avec une recommandation.
+rapporter au pilote sans la lancer. Utiliser les commandes et scripts du projet, pas de code en ligne
+de commande (`node -e`, `python -c`). Se placer dans le worktree avec `cd`, sans `git -C`. Si une décision manque, s’arrêter sur ce point et la rapporter avec une recommandation.
 
 Rendre au pilote le commit, les tâches terminées et ouvertes, les contrôles exécutés avec leur
 résultat, les fichiers communs touchés, les blocages et les défauts constatés hors du change, avec

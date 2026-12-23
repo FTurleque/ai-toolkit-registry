@@ -6,7 +6,16 @@ disable-model-invocation: true
 
 # Piloter une campagne
 
-Agir dans la session principale, qui reste dans le dossier principal du dépôt : Windows ne supprime pas un worktree où une session travaille. Utiliser des chemins absolus et `git -C`, et lancer dans un sous-shell, `(cd <worktree> && …)`, une commande qui dépend du dossier courant.
+Agir dans la session principale, qui reste dans le dossier principal du dépôt : Windows ne supprime pas un worktree où une session travaille. Lancer dans un sous-shell toute commande qui vise un worktree : `(cd <worktree> && git push -u origin <branche>)`.
+
+Écrire les commandes sous la forme que les règles et les hooks du dépôt reconnaissent, pour que leurs autorisations et leurs interdictions s’appliquent :
+
+- pas de `git -C <dossier>` : une règle `git push *` ne reconnaît pas cette forme, ni pour autoriser ni pour interdire ;
+- `git push` et `gh pr create` dans deux commandes séparées : un hook peut lire `--base main` comme un push vers `main` ;
+- `git worktree remove <worktree>` pour supprimer un worktree, sans `rm -rf` ni `--force`. Retirer d’abord les jonctions et liens symboliques qui mènent hors du worktree, par exemple un `node_modules` partagé : sous Windows, Git supprime ce qu’ils contiennent. Si Git refuse à cause de fichiers modifiés ou non suivis, les examiner et ne rien forcer ;
+- les scripts et commandes du projet plutôt que du code en ligne de commande (`node -e`, `python -c`).
+
+Une commande refusée par une règle, un hook ou le mode auto n’est pas à réécrire pour passer : suspendre le change concerné et le signaler. Un message « no verdict » n’est pas un refus : relancer la même commande une fois, seule dans son message.
 
 | Dossier, sous `<dépôt principal>/.claude/worktrees/` | Contenu |
 |---|---|
@@ -76,7 +85,7 @@ python "${CLAUDE_PLUGIN_ROOT}/fury.py" accept <manifeste> <change>
 2. **Ouvrir une seule pull request** pour le sprint, jamais en brouillon. Suivre pr-autopilot pour la préparation, l’ouverture, la correction de la CI et le ménage. Ne pas suivre son étape de demande de réglages, ni terminer le tour sur une phrase de relance : les points suivants les remplacent.
 3. **Activer l’auto-correction et la fusion automatique** dès l’ouverture, avant toute attente :
    - *auto-correction*, dans l’application de bureau : rattacher la pull request (`get_status`, sinon `bind_pr`), puis `set_monitor` avec `auto_fix` et `address_comments` à vrai. Ailleurs, le point 4 en tient lieu ;
-   - *fusion automatique* : vérifier d’abord que la branche par défaut exige des contrôles (`gh api repos/<propriétaire>/<dépôt>/rules/branches/<branche>` ou la protection de branche), car sans exigence GitHub fusionnerait aussitôt. Puis `set_auto_merge`, sinon `gh pr merge <n> --auto <méthode>`, où `<méthode>` est celle du dépôt : `--merge`, `--squash` ou `--rebase`. Vérifier dans l’état de la pull request que les deux sont actifs.
+   - *fusion automatique* : vérifier d’abord que la branche par défaut exige des contrôles (`gh api repos/<propriétaire>/<dépôt>/rules/branches/<branche>` ou la protection de branche), car sans exigence GitHub fusionnerait aussitôt. Puis `set_auto_merge`, sinon `gh pr merge <n> --auto <méthode> --match-head-commit <sha>` sur le dernier commit poussé, où `<méthode>` est celle du dépôt : `--merge`, `--squash` ou `--rebase`. Vérifier dans l’état de la pull request que les deux sont actifs.
 
    Si le dépôt ne permet pas la fusion automatique ou n’exige aucun contrôle, fusionner au point 4. Si les permissions de Claude Code la refusent, ne pas fusionner par un autre moyen : le signaler avec la règle à autoriser.
 4. **Attendre la fusion.** Une CI verte ou une fusion ne réveille pas la session. Quand les contrôles sont apparus, lancer en arrière-plan une seule commande, `gh pr checks <n> --watch --fail-fast`, et reprendre à sa fin. L’accord sur le plan couvre cette attente.
