@@ -1,9 +1,11 @@
 import json
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
@@ -138,10 +140,12 @@ class Campaign(unittest.TestCase):
         ready = run(self.root, self.plan, "resume", suspended=["storage"])["ready"]
         self.assertEqual(ready, ["logging"])
         self.finish("logging")
-        state = run(self.root, self.plan, "resume", suspended=["storage"])
+        # Écarté une fois, le change le reste sans que le drapeau soit répété.
+        state = self.go()
         self.assertEqual((state["ready"], state["to_deliver"]), (["api"], []))
         self.finish("api")
-        self.assertEqual(self.go()["ready"], ["storage"])
+        state = self.go()
+        self.assertEqual((state["ready"], state["to_deliver"], state["left_out"]), ([], ["SPR-01"], ["storage"]))
         with self.assertRaises(ValueError):
             run(self.root, self.plan, "resume", suspended=["unknown"])
 
@@ -239,41 +243,37 @@ class Campaign(unittest.TestCase):
                 state = run(self.root, self.plan, "resume", suspended=["a"])
                 self.assertEqual(state["ready"], ["d"])
 
-    def follow_up(self, **origin):
-        """Campagne de suites, avec la campagne d'origine au catalogue."""
-        parent = json.loads(json.dumps(self.plan)) | {"follow_ups": True} | origin
-        self.catalog().joinpath("demo.json").write_text(json.dumps(parent))
-        self.plan |= {"campaign": "DEMO-01-suites", "follow_up_of": "DEMO-01"}
-        self.plan["sprints"][0]["id"] = "SPR-SUITES"
-
-    def test_follow_up_inherits_approval(self):
-        self.follow_up()
-        for name, content in (("broken", "{"), ("list", "[]")):
-            (self.root / f"docs/project/sprints/campaigns/{name}.json").write_text(content)
-        with patch("sys.stderr") as errors:
-            self.assertEqual(self.go()["ready"], ["storage", "logging"])
-        self.assertIn("broken.json", "".join(call.args[0] for call in errors.write.call_args_list))
-
-    def test_follow_up_needs_the_original_approval(self):
-        for origin in ({"follow_ups": False}, {"approved": False}, {"delivery": "local"},
-                       {"follow_up_of": "DEMO-00"}, {"campaign": "OTHER"}):
-            with self.subTest(origin=origin):
-                shutil.rmtree(self.root / "docs", ignore_errors=True)
-                self.plan["campaign"] = "DEMO-01"
-                self.plan.pop("follow_up_of", None)
-                self.follow_up(**origin)
-                with self.assertRaises(ValueError):
-                    self.go()
-
-    def test_follow_up_is_a_single_sprint(self):
-        self.follow_up()
+    def test_sprint_is_delivered_once_without_its_suspended_change(self):
         self.two_sprints()
+        self.finish("storage")
         with self.assertRaises(ValueError):
-            self.go()
-        self.plan["sprints"].pop()
-        self.plan["campaign"] = "DEMO-01-suites-2"
-        with self.assertRaises(ValueError):
-            self.go()
+            self.go("deliver", "SPR-01")
+        state = run(self.root, self.plan, "resume", suspended=["logging"])
+        self.assertEqual((state["ready"], state["to_deliver"]), ([], ["SPR-01"]))
+        table = self.table.read_bytes()
+        self.assertIn("| logging | 1 | 0/1 | Écarté |", table.decode())
+        self.go("deliver", "SPR-01")
+        self.assertEqual(table, self.table.read_bytes())
+        # Le sprint qui dépend du change écarté se clôt sans rien livrer.
+        state = self.go()
+        self.assertEqual((state["ready"], state["to_deliver"], state["left_out"]),
+                         ([], ["SPR-02"], ["api", "logging"]))
+        state = self.go("deliver", "SPR-02")
+        self.assertEqual((state["to_deliver"], state["delivered"]), ([], ["SPR-01", "SPR-02"]))
+
+    def test_journal_without_left_out_table_resumes(self):
+        self.finish("storage")
+        journal = next((Path.home() / ".fury").rglob("DEMO-01.db"))
+        with closing(sqlite3.connect(journal)) as db, db:
+            db.execute("DROP TABLE left_out")
+        self.assertEqual(self.go()["integrated"], ["storage"])
+
+    def test_local_plan_keeps_a_suspended_sprint_open(self):
+        self.plan["delivery"] = "local"
+        self.two_sprints()
+        self.finish("storage")
+        state = run(self.root, self.plan, "resume", suspended=["logging"])
+        self.assertEqual((state["to_deliver"], state["left_out"]), ([], ["api", "logging"]))
 
     def test_name_already_archived(self):
         (self.folder("archive") / "2026-01-01-storage").mkdir(parents=True)

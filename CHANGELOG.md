@@ -9,6 +9,16 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Modifié — FURY 0.5.0, une pull request par sprint et préalables à la préparation
+
+Un sprint donne un push et une seule pull request, et une seule pull request de la campagne est ouverte à la fois : les sprints indépendants se développent toujours en même temps, en commits locaux, mais chacun passe la CI une fois, sur la branche par défaut à jour. Les corrections hors plan (défauts constatés, documentation devenue inexacte) partent dans la pull request du sprint ; les campagnes de suites (`follow_up_of`) et les pull requests de clôture disparaissent.
+
+La préparation confronte chaque change aux ADR acceptés et rédige les ADR nécessaires. Leur acceptation, les entrées à ajouter dans `.env` et les commandes réservées à l'utilisateur font partie du bloc de questions, et sont soldées avant le départ.
+
+Le pilote active l'auto-correction et la fusion automatique sur chaque pull request de sa session, met à jour la branche par défaut locale après chaque fusion, supprime aussi les branches distantes et archive à la fin les sessions liées terminées, jamais la sienne.
+
+Moteur : `--suspend` écarte un change pour toute la campagne, avec ceux qui en dépendent (`left_out`, état « Écarté » dans le tableau), et son sprint se livre sans lui. Une campagne commencée avec la 0.4 se reprend sans modification.
+
 ### Corrigé — FURY 0.4.1, commandes reconnues par les règles de permission
 
 FURY lance ses commandes Git depuis le worktree au lieu d'utiliser `git -C`, que les règles `git push *` ne reconnaissent ni pour autoriser ni pour interdire. La fusion automatique porte toujours sur un commit précis (`--match-head-commit`), un worktree se supprime sans `rm -rf` et les agents évitent le code en ligne de commande, que certains hooks soumettent à confirmation.
