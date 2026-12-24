@@ -1,6 +1,6 @@
 {
   "name": "fury",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Prépare des sprints OpenSpec en une séance, puis les développe, les livre par pull request et les archive sans autre question.",
   "author": {"name": "Fabrice Turleque"},
   "license": "MIT"
