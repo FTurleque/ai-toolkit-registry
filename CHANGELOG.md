@@ -9,6 +9,14 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Modifié — FURY 0.6.0, une seule pull request par campagne
+
+Une campagne tient sur une branche locale, reçoit un commit par change, archivage OpenSpec compris, puis finit par un push et une pull request, quel que soit le nombre de sprints. La CI tourne une fois, plus une fois par série de corrections. Les changes de sprints différents se développent en même temps dès que leurs dépendances et leurs verrous le permettent.
+
+La préparation mesure les hypothèses chiffrées des changes, relève les consignes périmées et les confirmations que les hooks demanderont. Le pilote ne pose plus de question en cours de campagne, dit ce qui tourne avant chaque attente, cherche les secrets apparents avant chaque commit et réserve la suite complète de contrôles aux fins de sprint et à la livraison.
+
+Moteur : `deliver <manifeste>` porte sur la campagne entière, `resume` rend le nom de worktree de chaque change prêt, un change déjà proposé garde sa place et ses verrous, et un tableau inchangé n'est pas réécrit. `parallel_sprints` et le champ `sprints` de `resume` disparaissent. Un change intégré puis annulé se retire avec `--suspend`. Un manifeste de la 0.5 est refusé : ses changes restants se reprennent dans une nouvelle campagne.
+
 ### Modifié — FURY 0.5.0, une pull request par sprint et préalables à la préparation
 
 Un sprint donne un push et une seule pull request, et une seule pull request de la campagne est ouverte à la fois : les sprints indépendants se développent toujours en même temps, en commits locaux, mais chacun passe la CI une fois, sur la branche par défaut à jour. Les corrections hors plan (défauts constatés, documentation devenue inexacte) partent dans la pull request du sprint ; les campagnes de suites (`follow_up_of`) et les pull requests de clôture disparaissent.
