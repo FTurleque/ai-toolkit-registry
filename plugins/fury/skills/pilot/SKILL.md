@@ -42,7 +42,7 @@ Ne jamais interpoler dans une commande un argument non vérifié. Le résultat d
 | `delivered` à true | La pull request est fusionnée : terminer (étape 4) |
 | `ready` vide et `delivery` à `local` | Tout est intégré ou écarté : terminer (étape 4) |
 
-À chaque réveil, et après un résumé de la conversation, relire ce skill et relancer `resume` avant toute action. Si le worktree de campagne contient des modifications non commitées au-delà des tableaux de suivi, l’intégration d’un change a été interrompue : la terminer d’abord (étape 2).
+À chaque réveil, et après un résumé de la conversation, relire ce skill et relancer `resume` avant toute action. Si le worktree de campagne contient des modifications non commitées au-delà des tableaux de suivi, un travail a été interrompu : le terminer d’abord. Si aucun change n’a encore été intégré ni confié à un agent, c’est la préparation : committer le manifeste et les changes préparés, puis finir les ADR (« ADR » plus bas). Sinon, c’est l’intégration d’un change (étape 2).
 
 ## Aucune question
 
@@ -66,12 +66,14 @@ Ne proposer ni session ni carte de tâche : après une attente, l’application 
 
 Dans un manifeste existant, ne rien modifier : le moteur refuse un plan qui a changé.
 
+**ADR.** `authorized_files` liste les seuls ADR que l’accord permet de modifier, avec l’effet décrit dans `decisions`. Avant de confier le premier change, vérifier sur la branche de campagne que chaque ADR accepté par l’utilisateur y est appliqué : la préparation a pu s’interrompre juste après l’accord. Appliquer d’abord ceux qui manquent, un commit par ADR, en citant la réponse inscrite dans `decisions`. Un ADR absent de la liste ne se modifie pas : suspendre le change qui le demande. Si le manifeste n’a pas ce champ, il vient de FURY 0.6.0 : suivre `decisions` pour savoir quels ADR modifier, et ne suspendre aucun change pour cette seule absence.
+
 Rester hors de l’accord dans tous les cas : tag, release, publication, suppression Docker, réglage du dépôt absent de `decisions`, contournement d’un contrôle.
 
 ## 1. Réaliser les changes prêts
 
 1. **Un worktree par change.** Créer `.claude/worktrees/<nom donné par worktrees>` avec la branche `fury/<campagne>-<change>`, depuis la tête de la branche de campagne : le change y trouve ceux dont il dépend. Si le worktree ou la branche existe déjà, la session précédente s’est arrêtée pendant ce change : les garder tels quels et confier la suite à un nouvel agent, en lui disant de repartir du travail présent. Si `decisions` l’autorise, copier sans l’ouvrir le fichier d’environnement du dossier principal à la même place dans le worktree.
-2. **Un agent par change.** Lancer un agent `fury:developer` par change prêt : le moteur ne propose jamais plus de `parallel` changes, tous sprints confondus. Lui donner le chemin absolu de son worktree, la branche, l’identifiant du change, les décisions utiles, les ADR applicables, les contrôles ciblés attendus et les actions que les hooks du dépôt soumettent à confirmation.
+2. **Un agent par change.** Lancer un agent `fury:developer` par change prêt : le moteur ne propose jamais plus de `parallel` changes, tous sprints confondus. Lui donner le chemin absolu de son worktree, la branche, l’identifiant du change, les décisions utiles, les ADR applicables, ceux de `authorized_files` que ce change doit modifier, les contrôles ciblés attendus et les actions que les hooks du dépôt soumettent à confirmation.
 3. **Attendre les résultats** sans refaire le travail des agents, et sans lancer sur un worktree un contrôle pendant qu’un agent y écrit. Intégrer chaque change dès qu’il est rendu, sans attendre les autres.
 
 ## 2. Intégrer chaque change, en un commit

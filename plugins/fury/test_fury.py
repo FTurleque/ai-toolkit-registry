@@ -264,6 +264,29 @@ class Campaign(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.go("plan")
 
+    def test_authorized_files_are_shown(self):
+        self.assertEqual(self.go("plan")["authorized_files"], self.plan["authorized_files"])
+        del self.plan["authorized_files"]
+        self.assertEqual(self.go("plan")["authorized_files"], [])
+        self.assertEqual(self.go()["ready"], ["storage", "logging"])
+
+    def test_authorized_files_accept_current_and_archived_decisions(self):
+        self.plan["authorized_files"] = ["docs/architecture/adr/ARCH-0017-mcp-stdio-read-only.md",
+                                         "docs/project/history/adr/0001-language-and-indexer-agnostic-core.md",
+                                         "docs/project/history/adr/README.md"]
+        self.assertEqual(self.go("plan")["authorized_files"], self.plan["authorized_files"])
+
+    def test_authorized_files_are_exact_decision_paths(self):
+        for name in ("docs/adr/*.md", "docs/../LICENSE.md", "/docs/adr/a.md", "C:/docs/adr/a.md", "docs\\adr\\a.md",
+                     "./docs/adr/a.md", "docs//a.md", "docs/adr/", ".claude/rules/a.md", ".claude/settings.json",
+                     "a.md", "docs/adr/a.md\n", "", None, 3, ["docs/adr/a.md"]):
+            self.plan["authorized_files"] = [name]
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                self.go("plan")
+        self.plan["authorized_files"] = "docs/adr/a.md"
+        with self.assertRaises(ValueError):
+            self.go()
+
     def test_archived_change(self):
         self.finish("storage")
         archive = self.folder("archive")

@@ -4,6 +4,7 @@
   "delivery": "merge",
   "parallel": 3,
   "follow_ups": true,
+  "authorized_files": ["docs/architecture/adr/DATA-001-storage.md"],
   "sprints": [
     {
       "id": "SPR-01",

@@ -25,6 +25,8 @@ Lire le registre des ADR du dépôt et confronter chaque change, tâche par tâc
 - *Conforme* : citer les ADR applicables dans `decisions`.
 - *Contraire à une décision acceptée, ou choix durable inédit* : adapter le change pour qu’il respecte la décision. Sinon, rédiger tout de suite avec adr-author la proposition d’ADR, ou celle qui remplace la décision, au statut « Proposé », dans le worktree de campagne. Son acceptation est une question de l’étape 5.
 
+Relever le chemin exact, depuis la racine du dépôt, de chaque ADR que l’accord fera modifier, avant ou pendant la campagne : ADR à accepter, ADR remplacé, ADR qu’une tâche complète. Pour un ADR déplacé ou archivé, relever l’ancien chemin et le nouveau. Ajouter les index `.md` placés dans les dossiers d’ADR, s’ils changent aussi. Lire dans les règles du dépôt où vont les ADR remplacés.
+
 Ne jamais accepter soi-même un ADR. Un change dont l’ADR n’est pas accepté sort du plan.
 
 ## 3. Chercher ce qui arrêterait le pilote
@@ -46,11 +48,13 @@ Pour chaque tâche, vérifier qu’un agent peut la terminer seul. Relever :
 - la durée de la suite complète sur le poste, et l’outil de recherche de secrets du projet. Les valeurs fictives des tests doivent passer cet outil : une branche poussée ne se réécrit pas ;
 - les pull requests ouvertes des autres sessions qui touchent les mêmes fichiers, et les sessions qui modifient le dossier principal sans commit ;
 - les règles `ask` et `deny` de `.claude/settings.json` et `.claude/settings.local.json` qui viseraient `git push`, `gh pr create`, `gh pr merge`, `openspec archive` ou une commande dont les tâches ont besoin, par exemple `curl` : elles arrêteraient la campagne. Les citer à l’utilisateur, qui les modifie lui-même ;
-- les hooks du dépôt qui demandent une confirmation. Sans personne devant l’écran, une seule demande fige la campagne pendant des heures. Le code en ligne de commande (`node -e`, `python -c`) est un cas fréquent. Lire aussi les hooks qui gardent les fichiers : ADR, manifeste de campagne, historique, `openspec archive`. Citer les confirmations qui arriveront juste après l’accord, avec leur nombre, et celles que les tâches déclencheraient en cours de campagne. Pour ces dernières, donner la modification exacte du hook ou du réglage, que l’utilisateur fait lui-même, ou écarter ces tâches.
+- les hooks du dépôt qui demandent une confirmation. Sans personne devant l’écran, une seule demande fige la campagne pendant des heures. Le code en ligne de commande (`node -e`, `python -c`) est un cas fréquent. Lire aussi les hooks qui gardent les fichiers : ADR, manifeste de campagne, historique, `openspec archive`. Vérifier si le hook qui garde les ADR lit `authorized_files` : l’accord supprime alors ses demandes pour les ADR listés, sinon il en fera une par modification. Citer les confirmations qui arriveront juste après l’accord, avec leur nombre, et celles que les tâches déclencheraient en cours de campagne. Pour ces dernières, donner la modification exacte du hook ou du réglage, que l’utilisateur fait lui-même, ou écarter ces tâches.
 
 ## 4. Écrire le manifeste
 
 Reprendre `examples/campaign.json` du plugin et écrire `docs/project/sprints/campaigns/<campagne>.json` dans le worktree de campagne. Ce fichier est toujours versionné, avec les tableaux de suivi : vérifier avec `git check-ignore` qu’aucune règle ne l’exclut. Un seul manifeste par campagne, `approved` à false, `delivery` à `merge`, `parallel` à 3, `follow_ups` à true. Mettre `delivery` à `local`, et `follow_ups` à false, seulement si l’utilisateur demande de ne rien pousser. Choisir des identifiants de sprint sans dossier existant dans `docs/project/sprints/`.
+
+Remplir `authorized_files` avec les chemins relevés à l’étape 2, et eux seuls : des ADR et les index de leurs dossiers, sans motif ni dossier. Laisser la liste vide si aucun ADR ne change. Un hook de dépôt peut s’appuyer sur elle pour ne plus demander de confirmation : ne jamais y inscrire un fichier que l’utilisateur n’a pas vu.
 
 La campagne donne une seule pull request, quel que soit le nombre de sprints. Chaque change y arrive en un commit. Les changes se développent en même temps, trois au plus, tous sprints confondus, dès que leurs dépendances sont intégrées et qu’aucun verrou ne les sépare ; l’ordre du plan donne la priorité. Le parallélisme dépend donc de l’exactitude du manifeste :
 
@@ -64,7 +68,7 @@ Depuis la racine du worktree, exécuter `python "${CLAUDE_PLUGIN_ROOT}/fury.py" 
 
 ## 5. Poser toutes les questions
 
-Présenter en français courant les sprints, les changes qui se développeront en même temps, le coût de CI attendu, les exclusions, les vagues et les points relevés. Dire que la branche par défaut ne bouge pas avant la fin et que tout part dans une seule pull request, avec sa taille prévisible. Montrer le texte de chaque ADR proposé. Poser ensuite toutes les questions dans un même bloc interactif, chacune avec une recommandation et sa conséquence. Au-delà de la limite de l’outil, enchaîner les appels sans travail entre eux.
+Présenter en français courant les sprints, les changes qui se développeront en même temps, le coût de CI attendu, les exclusions, les vagues et les points relevés. Dire que la branche par défaut ne bouge pas avant la fin et que tout part dans une seule pull request, avec sa taille prévisible. Montrer le texte de chaque ADR proposé et la liste `authorized_files` que rend `plan`. Poser ensuite toutes les questions dans un même bloc interactif, chacune avec une recommandation et sa conséquence. Au-delà de la limite de l’outil, enchaîner les appels sans travail entre eux.
 
 Le bloc contient, quand il y a lieu :
 
@@ -74,9 +78,11 @@ Le bloc contient, quand il y a lieu :
 
 La dernière question demande l’accord sur le plan. Elle nomme chaque action couverte et la branche visée :
 
-> Approuves-tu ce plan ? L’accord couvre, sans autre demande : développer les changes sur la branche locale `<branche de campagne>`, un commit par change, y corriger les défauts constatés et la documentation devenue fausse, archiver les changes, puis, une fois tout terminé et vérifié, pousser cette branche, ouvrir une seule pull request, y activer l’auto-correction (Auto-fix) et la fusion automatique (auto-merge, méthode `<méthode>`) dans `<branche par défaut>` une fois la CI verte, corriger la CI, mettre à jour `<branche par défaut>` en local, supprimer les branches locales et distantes et les worktrees créés par FURY, archiver les sessions liées terminées, et retirer du dossier principal les copies identiques à la version fusionnée. Ni tag, ni release, ni suppression Docker.
+> Approuves-tu ce plan ? L’accord couvre, sans autre demande : modifier les ADR `<liste de authorized_files>` comme décidé ci-dessus, développer les changes sur la branche locale `<branche de campagne>`, un commit par change, y corriger les défauts constatés et la documentation devenue fausse, archiver les changes, puis, une fois tout terminé et vérifié, pousser cette branche, ouvrir une seule pull request, y activer l’auto-correction (Auto-fix) et la fusion automatique (auto-merge, méthode `<méthode>`) dans `<branche par défaut>` une fois la CI verte, corriger la CI, mettre à jour `<branche par défaut>` en local, supprimer les branches locales et distantes et les worktrees créés par FURY, archiver les sessions liées terminées, et retirer du dossier principal les copies identiques à la version fusionnée. Ni tag, ni release, ni suppression Docker.
 
-Si l’utilisateur écarte les corrections hors plan, mettre `follow_ups` à false.
+Sans ADR à modifier, retirer cette partie de la phrase.
+
+Si l’utilisateur écarte les corrections hors plan, mettre `follow_ups` à false. S’il refuse un ADR, retirer du plan les changes qui en dépendent et de `authorized_files` ses chemins.
 
 Si un arbitrage reste ouvert ou si l’accord est refusé, laisser `approved` à false et s’arrêter là.
 
@@ -84,10 +90,11 @@ Si un arbitrage reste ouvert ou si l’accord est refusé, laisser `approved` à
 
 L’utilisateur est encore devant l’écran : tout ce qui demande son intervention se fait maintenant.
 
-1. Enregistrer les réponses non sensibles et la portée de l’accord dans `decisions`.
-2. Appliquer chaque ADR accepté selon les règles du dépôt : statut, index, décision remplacée, en citant la réponse de l’utilisateur. Les confirmations que les hooks demandent pour ces fichiers arrivent à ce moment.
-3. Vérifier l’effet de chaque préalable qu’un contrôle permet de vérifier. Sortir du plan un change dont le préalable n’est pas fait, avec ceux qui en dépendent.
-4. Passer `approved` à true, puis relancer `plan`. Committer sur la branche de campagne, en local : d’abord le manifeste et les changes préparés, puis chaque ADR appliqué à part, avec les fichiers qui l’accompagnent. Ces commits partent dans la pull request de la campagne.
-5. Annoncer la fin des confirmations : à partir de là, l’utilisateur peut s’éloigner.
+1. Vérifier l’effet de chaque préalable qu’un contrôle permet de vérifier. Sortir du plan un change dont le préalable n’est pas fait, avec ceux qui en dépendent.
+2. Écrire l’accord dans le manifeste, en une seule modification faite avec l’outil d’édition, jamais par le shell : les réponses non sensibles et la portée de l’accord dans `decisions`, avec l’effet attendu sur chaque ADR, `authorized_files` définitif, et `approved` à true. Un hook du dépôt peut demander confirmation à ce moment. Si l’utilisateur la refuse, s’arrêter là, sans toucher aux ADR.
+3. Relancer `plan`, puis committer sur la branche de campagne, en local, le manifeste et les changes préparés.
+4. Appliquer chaque ADR accepté selon les règles du dépôt : statut, index, décision remplacée, en citant la réponse de l’utilisateur. Committer chaque ADR à part, avec les fichiers qui l’accompagnent. Ne modifier aucun ADR absent de `authorized_files`. Si un ADR ne peut pas être appliqué, restaurer ses fichiers, sortir du plan les changes qui en dépendent, retirer ses chemins de `authorized_files`, relancer `plan` et committer le manifeste. Un hook peut redemander confirmation. Le manifeste ne change plus dès que le pilote a lancé `resume`.
+5. Vérifier que `git status` est vide dans le worktree de campagne. Tous ces commits partent dans la pull request de la campagne.
+6. Annoncer la fin des confirmations : à partir de là, l’utilisateur peut s’éloigner.
 
 Lire ensuite `${CLAUDE_PLUGIN_ROOT}/skills/pilot/SKILL.md` et l’exécuter dans la même session, sur ce manifeste. Dans ses commandes, la racine du plugin est `${CLAUDE_PLUGIN_ROOT}`. Ne pas demander s’il faut commencer, ni renvoyer l’utilisateur vers `/fury:pilot` : son accord est le départ.
