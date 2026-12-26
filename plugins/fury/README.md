@@ -1,4 +1,4 @@
-# FURY · 0.6.0 expérimental
+# FURY · 0.6.1 expérimental
 
 Préparer plusieurs sprints OpenSpec en une séance, puis les laisser se dérouler jusqu’à la fusion.
 Voir [l’étude](../../docs/architecture/etudes/fury/) et [le plan de démonstration](examples/campaign.json).
@@ -15,7 +15,7 @@ claude plugin install fury@ai-toolkit-registry
 
 Le travail tient sur une branche locale, dans l’ordre suivant :
 
-1. La préparation crée la branche de campagne et y committe le plan et les ADR acceptés.
+1. La préparation crée la branche de campagne, y committe le plan approuvé, puis les ADR acceptés.
 2. Le pilote confie chaque change à un agent `fury:developer` dans son worktree, trois au plus en même temps, tous sprints confondus. Il relit, contrôle et archive chaque change, qui arrive sur la branche de campagne en **un commit**. Il y corrige aussi les défauts constatés et la documentation devenue inexacte.
 3. Quand tout est intégré, archivé et vérifié sur le poste, le pilote pousse une fois et ouvre **une seule pull request**, avec l’auto-correction et la fusion automatique.
 4. Après la fusion, il met à jour la branche par défaut locale, supprime les branches et worktrees de FURY et archive les sessions liées terminées. Ce qui demande un choix figure dans le compte rendu.
@@ -57,9 +57,20 @@ Le manifeste se trouve dans `docs/project/sprints/campaigns/<nom>.json`, sans li
 - Le moteur se lance dans le worktree de campagne `.claude/worktrees/fury-<campagne>`. Il y lit les tâches et y écrit les tableaux.
 - Un manifeste de FURY 0.5, reconnaissable à `parallel_sprints`, est refusé. `/fury:prepare` reprend ses changes restants dans une nouvelle campagne.
 - `follow_ups` à true autorise le pilote à corriger hors plan dans la pull request de la campagne. Le moteur ne lit pas ce champ.
+- `authorized_files`, facultatif, liste les ADR, et les index de leurs dossiers, que l’accord permet de modifier : des fichiers `.md`, par leur chemin exact depuis la racine du dépôt, sans motif. `plan` contrôle leur forme et les affiche. Le moteur n’ouvre rien lui-même.
 - Un plan suivi est figé. Une révision, y compris de `delivery`, demande un nouvel identifiant de campagne.
 - Le journal SQLite se trouve sous `~/.fury`, par dépôt et par campagne. Les worktrees d’un dépôt partagent le même journal. Il ne suit pas un déplacement du dépôt.
 - Le tableau `docs/project/sprints/<sprint>/SUIVI.md` est régénéré à chaque transition. Réserver ce fichier au générateur. Un tableau sans marqueur de la campagne est protégé.
+
+## Garde-fous du dépôt
+
+Un hook qui demande confirmation avant la modification d’un ADR peut lire l’accord dans le manifeste, pour ne pas redemander en cours de campagne. Il lui faut toutes ces conditions :
+
+- le fichier est dans un worktree de la campagne, `fury-<campagne>` ou `fury-<campagne>-c<rang>` ;
+- le manifeste de ce worktree porte le même `campaign` et `approved` à true ;
+- `authorized_files` contient le chemin exact du fichier, et ce fichier est dans un dossier d’ADR. Le moteur ne contrôle que la forme du chemin : c’est au hook de connaître ces dossiers.
+
+Les hooks doivent aussi demander confirmation quand un manifeste reçoit `approved` à true, et afficher les ADR qu’il ouvre, que l’écriture passe par l’outil d’édition ou par le shell. Cette confirmation est la seule preuve que l’accord vient de l’utilisateur. FURY écrit donc l’accord avant d’appliquer les ADR.
 
 ## Tests
 
@@ -72,6 +83,7 @@ python plugins/fury/test_fury.py
 - `accept` et `deliver` enregistrent les déclarations du pilote. Le moteur ne prouve ni la réussite des tests, ni la fusion.
 - L’auto-correction appartient à l’application de bureau. Dans un terminal, le pilote attend la CI lui-même.
 - Les agents partagent le compte, les identifiants Git et les outils de la session. L’interdiction de pousser faite à `fury:developer` est une consigne, pas une barrière technique.
+- `authorized_files` ne supprime une confirmation que dans un dépôt dont les hooks le lisent. Si ces hooks ne surveillent pas l’écriture du manifeste par le shell, rien ne prouve que l’accord vient de l’utilisateur : la consigne de passer par l’outil d’édition n’est pas une barrière technique.
 - Le mode de permissions et les hooks du dépôt s’appliquent toujours. Une demande de confirmation sans personne devant l’écran arrête le travail concerné jusqu’à la réponse. FURY écrit ses commandes sous la forme que ces règles reconnaissent, `(cd <worktree> && git push …)` et non `git -C <worktree> push …`.
 - L’application de bureau ne démarre une session que sur un message de l’utilisateur. FURY travaille donc avec les agents d’une seule session.
 - La session doit rester ouverte jusqu’à la fusion. Après une fermeture, `/fury:pilot` reprend au point enregistré.

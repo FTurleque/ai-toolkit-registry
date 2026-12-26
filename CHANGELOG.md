@@ -9,6 +9,12 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Modifié — FURY 0.6.1, accord écrit avant l'application des ADR
+
+La préparation écrit l'accord dans le manifeste, avec la liste `authorized_files` des ADR qu'il permet de modifier, puis applique ces ADR. Un hook de dépôt peut lire cette liste et ne demander qu'une confirmation, celle de l'accord. Le README décrit les conditions que ce hook doit vérifier. À la reprise d'une campagne, le pilote applique d'abord les ADR acceptés qui manquent sur la branche.
+
+Moteur : `plan` contrôle et affiche `authorized_files`, champ facultatif. Une campagne commencée avec la 0.6.0 se reprend sans modification.
+
 ### Modifié — FURY 0.6.0, une seule pull request par campagne
 
 Une campagne tient sur une branche locale, reçoit un commit par change, archivage OpenSpec compris, puis finit par un push et une pull request, quel que soit le nombre de sprints. La CI tourne une fois, plus une fois par série de corrections. Les changes de sprints différents se développent en même temps dès que leurs dépendances et leurs verrous le permettent.

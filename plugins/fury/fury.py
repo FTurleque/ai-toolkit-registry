@@ -137,6 +137,16 @@ def delivery_mode(plan):
     return mode
 
 
+def authorized_files(plan):
+    """ADR que l'accord ouvre à la modification, par leur chemin exact : les hooks des dépôts le comparent tel quel."""
+    files = plan.get("authorized_files", [])
+    check(isinstance(files, list), "authorized_files doit être une liste")
+    for name in files:
+        check(isinstance(name, str) and re.fullmatch(r"(?:\w[\w. -]*/)+\w[\w. -]*\.md", name),
+              f"authorized_files attend le chemin exact d'un ADR, depuis la racine du dépôt {name!r}")
+    return files
+
+
 def held_back(specs, done, suspended):
     """Changes suspendus et tous ceux qui en dépendent, même de loin."""
     held = set(suspended) - done
@@ -151,13 +161,13 @@ class Progress(NamedTuple):
     """Journal : changes intégrés, sprints livrés, changes écartés, changes confiés à un agent."""
     done: set
     delivered: set
-    left: set
+    suspended: set
     started: set
 
 
 def assign(specs, limit, progress):
     """Changes à réaliser maintenant. Un change déjà confié garde sa place et ses verrous."""
-    held = held_back(specs, progress.done, progress.left)
+    held = held_back(specs, progress.done, progress.suspended)
     free = [name for name, spec in specs.items()
             if name not in progress.done | held and progress.done.issuperset(spec["after"])]
     first = sorted(free, key=lambda name: name not in progress.started)
@@ -174,8 +184,8 @@ def change_worktrees(plan, specs, names):
 def sprint_rows(names, wave_of, states, counts):
     rows = []
     for name in names:
-        total, left = counts[name]
-        rows.append(f"| {name} | {wave_of[name]} | {total-left}/{total} | {states.get(name, 'En attente')} |")
+        total, open_tasks = counts[name]
+        rows.append(f"| {name} | {wave_of[name]} | {total-open_tasks}/{total} | {states.get(name, 'En attente')} |")
     return rows
 
 
@@ -222,7 +232,7 @@ def suspend(db, specs, names, progress):
     db.executemany("DELETE FROM integrated WHERE name = ?", [(name,) for name in names])
     progress.done.difference_update(names)
     db.executemany("INSERT OR IGNORE INTO left_out VALUES (?)", [(name,) for name in names])
-    progress.left.update(names)
+    progress.suspended.update(names)
 
 
 def accept(db, target, ready, counts, progress):
@@ -246,7 +256,7 @@ def describe(plan, sprints, specs, progress):
     return {"delivery": mode, "ready": ready, "worktrees": change_worktrees(plan, specs, ready),
             "to_deliver": mode == "merge" and not ready and not closed, "delivered": closed,
             "integrated": sorted(progress.done),
-            "left_out": sorted(held_back(specs, progress.done, progress.left))}
+            "left_out": sorted(held_back(specs, progress.done, progress.suspended))}
 
 
 def write_tables(root, plan, schedule, state, counts):
@@ -278,10 +288,10 @@ def track(db, root, plan, progress, target):
 def run(root, plan, action, target=None, suspended=()):
     root = root.resolve()
     sprints, specs, batches = read_schedule(plan)
-    mode = delivery_mode(plan)
+    mode, files = delivery_mode(plan), authorized_files(plan)
     if action == "plan":
         return {"sprints": sprints, "waves": batches, "tasks_total_open": count_tasks(root, specs),
-                "delivery": mode}
+                "delivery": mode, "authorized_files": files}
     check(specs.keys() >= set(suspended), "Change suspendu inconnu")
     check((action == "accept") == (target is not None), "Change attendu pour accept seulement")
     check(plan["approved"] is True, "Plan non approuvé")

@@ -10,7 +10,8 @@ Le plan est approuvé : commencer sans demander d’accord.
 1. Lire les consignes du dépôt, puis proposal.md, design.md, les spécifications et tasks.md du change.
 2. Réaliser les tâches dans l’ordre avec openspec-apply-change si disponible. Écrire le test avant
    le correctif quand un comportement change. Suivre les ADR et les conventions du projet. Si le
-   change contredit un ADR accepté, s’arrêter sur ce point et le rapporter : ne pas trancher.
+   change contredit un ADR accepté, s’arrêter sur ce point et le rapporter : ne pas trancher. Ne modifier
+   que les ADR nommés par le pilote.
 3. Lancer les contrôles ciblés : tests des modules touchés, analyse statique et règles d’architecture
    des fichiers modifiés. Ne pas lancer la suite complète, sauf demande du pilote : il la lance sur
    le résultat intégré. Corriger les causes, sans affaiblir un test ni ajouter de suppression
