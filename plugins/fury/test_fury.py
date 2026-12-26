@@ -109,29 +109,43 @@ class Campaign(unittest.TestCase):
     def two_sprints(self):
         self.plan["sprints"].append({"id": "SPR-02", "changes": [self.group.pop()]})
 
-    def test_next_sprint_waits_for_delivery(self):
+    def test_next_sprint_starts_without_delivery(self):
         self.two_sprints()
-        for sprint in ("SPR-01", None):
-            with self.assertRaises(ValueError):
-                self.go("deliver", sprint)
+        with self.assertRaises(ValueError):
+            self.go("deliver")
         self.finish("storage", "logging")
         state = self.go()
-        self.assertEqual((state["ready"], state["to_deliver"]), ([], ["SPR-01"]))
-        table = self.table.read_bytes()
-        state = self.go("deliver", "SPR-01")
-        self.assertEqual((state["ready"], state["to_deliver"]), (["api"], []))
-        self.assertEqual(table, self.table.read_bytes())
+        self.assertEqual((state["ready"], state["to_deliver"]), (["api"], False))
         with self.assertRaises(ValueError):
-            self.go("deliver", "SPR-01")
+            self.go("deliver")
 
-    def test_silent_plan_stays_local(self):
-        del self.plan["delivery"]
+    def test_campaign_is_delivered_once(self):
         self.two_sprints()
-        self.finish("storage", "logging")
+        self.finish("storage", "logging", "api")
         state = self.go()
-        self.assertEqual((state["delivery"], state["ready"], state["to_deliver"]), ("local", ["api"], []))
+        self.assertEqual((state["ready"], state["to_deliver"], state["delivered"]), ([], True, False))
+        table = self.table.read_bytes()
+        # Après la fusion, le worktree et ses changes peuvent avoir disparu.
+        shutil.rmtree(self.root / "openspec")
+        state = self.go("deliver")
+        self.assertEqual((state["to_deliver"], state["delivered"]), (False, True))
+        self.assertEqual(table, self.table.read_bytes())
+        self.assertTrue(self.go()["delivered"])
         with self.assertRaises(ValueError):
-            self.go("deliver", "SPR-01")
+            self.go("deliver")
+
+    def test_local_plan_is_never_delivered(self):
+        for delivery in ("local", None):
+            with self.subTest(delivery=delivery):
+                self.plan |= {"delivery": delivery, "campaign": f"DEMO-{delivery}"}
+                if delivery is None:
+                    del self.plan["delivery"]
+                shutil.rmtree(self.root / "docs", ignore_errors=True)
+                self.finish("storage", "logging", "api")
+                state = self.go()
+                self.assertEqual((state["delivery"], state["ready"], state["to_deliver"]), ("local", [], False))
+                with self.assertRaises(ValueError):
+                    self.go("deliver")
 
     def test_suspended_change_frees_the_others(self):
         self.plan["parallel"] = 1
@@ -141,139 +155,99 @@ class Campaign(unittest.TestCase):
         self.assertEqual(ready, ["logging"])
         self.finish("logging")
         # Écarté une fois, le change le reste sans que le drapeau soit répété.
-        state = self.go()
-        self.assertEqual((state["ready"], state["to_deliver"]), (["api"], []))
+        self.assertEqual(self.go()["ready"], ["api"])
+        with self.assertRaises(ValueError):
+            self.finish("storage")
+        (self.folder("storage") / "tasks.md").write_text("- [ ] task")
         self.finish("api")
         state = self.go()
-        self.assertEqual((state["ready"], state["to_deliver"], state["left_out"]), ([], ["SPR-01"], ["storage"]))
+        self.assertEqual((state["ready"], state["to_deliver"], state["left_out"]), ([], True, ["storage"]))
         with self.assertRaises(ValueError):
             run(self.root, self.plan, "resume", suspended=["unknown"])
 
-    def three_sprints(self):
-        """storage puis api, avec logging indépendant des deux."""
-        storage, logging, api = self.group
-        api["after"] = ["storage"]
-        self.plan["parallel_sprints"] = 3
-        self.plan["sprints"] = [{"id": f"SPR-0{index}", "changes": [item]}
-                                for index, item in enumerate((storage, api, logging), 1)]
+    def test_campaign_is_delivered_without_what_depends_on_a_suspended_change(self):
+        self.two_sprints()
+        self.finish("storage")
+        state = run(self.root, self.plan, "resume", suspended=["logging"])
+        self.assertEqual((state["ready"], state["to_deliver"], state["left_out"]), ([], True, ["api", "logging"]))
+        self.assertIn("| logging | 1 | 0/1 | Écarté |", self.table.read_text(encoding="utf-8"))
+        self.assertTrue(self.go("deliver")["delivered"])
 
     def test_independent_sprints_run_together(self):
-        self.three_sprints()
+        storage, logging, api = self.group
+        api["after"] = ["storage"]
+        self.plan["sprints"] = [{"id": f"SPR-0{index}", "changes": [item]}
+                                for index, item in enumerate((storage, api, logging), 1)]
+        self.assertEqual(self.go("plan")["waves"], [["storage", "logging"], ["api"]])
         state = self.go()
-        self.assertEqual((state["ready"], list(state["sprints"])), (["storage", "logging"], ["SPR-01", "SPR-03"]))
-        self.assertEqual(self.go("plan")["first_sprints"], ["SPR-01", "SPR-03"])
-        self.finish("logging")
-        self.assertEqual(self.go()["to_deliver"], ["SPR-03"])
-        self.assertEqual(self.go("deliver", "SPR-03")["ready"], ["storage"])
+        self.assertEqual(state["ready"], ["storage", "logging"])
+        self.assertEqual(state["worktrees"], {"storage": "fury-DEMO-01-c1", "logging": "fury-DEMO-01-c3"})
+
+    def test_started_change_keeps_its_place(self):
+        # storage libère api, placé avant logging et de même verrou : logging, déjà confié, passe d'abord.
+        storage, logging, api = self.group
+        api |= {"after": ["storage"], "locks": ["logs"]}
+        self.plan["sprints"][0]["changes"] = [storage, api, logging]
+        self.assertEqual(self.go()["ready"], ["storage", "logging"])
         self.finish("storage")
-        self.assertEqual(self.go()["ready"], [])
-        self.assertEqual(self.go("deliver", "SPR-01")["ready"], ["api"])
+        self.assertEqual(self.go()["ready"], ["logging"])
+        (self.folder("api") / "tasks.md").write_text("- [x] task")
+        with self.assertRaises(ValueError):
+            self.go("accept", "api")
+        self.finish("logging")
+        self.assertEqual(self.go()["ready"], ["api"])
 
-    def test_shared_lock_keeps_sprints_in_order(self):
-        self.three_sprints()
-        self.plan["sprints"][2]["changes"][0]["locks"] = ["api"]
-        self.assertEqual(list(self.go()["sprints"]), ["SPR-01"])
-
-    def test_silent_plan_keeps_one_sprint(self):
-        self.three_sprints()
-        del self.plan["parallel_sprints"]
-        self.assertEqual(self.go()["ready"], ["storage"])
-
-    def test_local_delivery_keeps_one_sprint(self):
-        self.three_sprints()
-        self.plan["delivery"] = "local"
-        self.assertEqual(self.go()["ready"], ["storage"])
-
-    def test_parallel_sprints_bounds(self):
-        for value in (0, 4, True, "2"):
-            self.plan["parallel_sprints"] = value
+    def test_parallel_bounds(self):
+        for value in (0, 4, True, "2", None):
+            self.plan["parallel"] = value
             with self.subTest(value=value), self.assertRaises(ValueError):
                 self.go("plan")
 
-    def test_each_sprint_uses_its_worktree(self):
-        self.three_sprints()
-        home = self.root / ".claude/worktrees"
-        trees = [home / f"fury-DEMO-01-s{index}" for index in (1, 3)]
-        for tree, name in zip(trees, ("storage", "logging")):
-            shutil.copytree(self.folder(name), tree / "openspec/changes" / name)
-        self.assertEqual(self.go()["sprints"], {"SPR-01": str(trees[0]), "SPR-03": str(trees[1])})
-        (trees[1] / "openspec/changes/logging/tasks.md").write_text("- [x] task")
-        self.assertEqual(self.go("accept", "logging")["to_deliver"], ["SPR-03"])
-        self.assertTrue((trees[1] / "docs/project/sprints/SPR-03/SUIVI.md").exists())
-        self.assertFalse((self.root / "docs/project/sprints/SPR-03").exists())
-        shutil.rmtree(trees[1])
+    def test_target_belongs_to_accept(self):
+        for action, name in (("accept", None), ("resume", "storage"), ("deliver", "SPR-01")):
+            with self.subTest(action=action), self.assertRaises(ValueError):
+                self.go(action, name)
+
+    def journal(self):
+        return closing(sqlite3.connect(next((Path.home() / ".fury").rglob("DEMO-01.db"))))
+
+    def test_previous_campaign_format_is_refused(self):
+        self.plan["parallel_sprints"] = 3
         with self.assertRaises(ValueError):
-            self.go()
+            self.go("plan")
 
-    def test_delivered_sprint_is_left_alone(self):
-        self.three_sprints()
-        self.finish("logging")
-        self.go("deliver", "SPR-03")
-        shutil.rmtree(self.folder("logging"))
-        self.assertEqual(self.go()["delivered"], ["SPR-03"])
-
-    def four_sprints(self):
-        """a retient b et c, d ne dépend de rien."""
-        specs = {"a": [], "b": ["a"], "c": ["a"], "d": []}
-        for name in specs:
-            self.folder(name).mkdir(parents=True)
-            (self.folder(name) / "proposal.md").write_text("Example")
-            (self.folder(name) / "tasks.md").write_text("- [ ] task")
-        self.plan["parallel_sprints"] = 2
-        self.plan["sprints"] = [{"id": f"SPR-{name}", "changes": [{"id": name, "after": after, "locks": []}]}
-                                for name, after in specs.items()]
-
-    def test_started_sprint_keeps_its_place(self):
-        self.four_sprints()
-        tree = self.root / ".claude/worktrees/fury-DEMO-01-s4"
-        shutil.copytree(self.folder("d"), tree / "openspec/changes/d")
-        self.finish("a")
-        self.assertEqual(list(self.go("deliver", "SPR-a")["sprints"]), ["SPR-b", "SPR-d"])
-        (tree / "openspec/changes/d/tasks.md").write_text("- [x] task")
-        self.assertEqual(self.go("accept", "d")["to_deliver"], ["SPR-d"])
-        self.assertEqual(self.go("deliver", "SPR-d")["ready"], ["b", "c"])
-
-    def test_suspended_sprint_leaves_its_place(self):
-        self.four_sprints()
-        self.plan["parallel_sprints"] = 1
-        for delivery in ("merge", "local"):
-            with self.subTest(delivery=delivery):
-                self.plan |= {"delivery": delivery, "campaign": f"DEMO-{delivery}"}
-                shutil.rmtree(self.root / "docs", ignore_errors=True)
-                state = run(self.root, self.plan, "resume", suspended=["a"])
-                self.assertEqual(state["ready"], ["d"])
-
-    def test_sprint_is_delivered_once_without_its_suspended_change(self):
-        self.two_sprints()
-        self.finish("storage")
-        with self.assertRaises(ValueError):
-            self.go("deliver", "SPR-01")
+    def test_cancelled_change_leaves_the_campaign(self):
+        self.finish("storage", "logging")
+        (self.folder("logging") / "tasks.md").write_text("- [ ] task")
         state = run(self.root, self.plan, "resume", suspended=["logging"])
-        self.assertEqual((state["ready"], state["to_deliver"]), ([], ["SPR-01"]))
-        table = self.table.read_bytes()
-        self.assertIn("| logging | 1 | 0/1 | Écarté |", table.decode())
-        self.go("deliver", "SPR-01")
-        self.assertEqual(table, self.table.read_bytes())
-        # Le sprint qui dépend du change écarté se clôt sans rien livrer.
-        state = self.go()
-        self.assertEqual((state["ready"], state["to_deliver"], state["left_out"]),
-                         ([], ["SPR-02"], ["api", "logging"]))
-        state = self.go("deliver", "SPR-02")
-        self.assertEqual((state["to_deliver"], state["delivered"]), ([], ["SPR-01", "SPR-02"]))
+        self.assertEqual((state["integrated"], state["left_out"], state["to_deliver"]),
+                         (["storage"], ["api", "logging"], True))
+        self.assertIn("| logging | 1 | 0/1 | Écarté |", self.table.read_text(encoding="utf-8"))
+        self.assertTrue(self.go("deliver")["delivered"])
+
+    def test_needed_change_is_not_cancelled(self):
+        self.finish("storage", "logging", "api")
+        with self.assertRaises(ValueError):
+            run(self.root, self.plan, "resume", suspended=["logging"])
+        self.assertEqual(self.go()["integrated"], ["api", "logging", "storage"])
 
     def test_journal_without_left_out_table_resumes(self):
         self.finish("storage")
-        journal = next((Path.home() / ".fury").rglob("DEMO-01.db"))
-        with closing(sqlite3.connect(journal)) as db, db:
+        with self.journal() as db, db:
             db.execute("DROP TABLE left_out")
         self.assertEqual(self.go()["integrated"], ["storage"])
 
-    def test_local_plan_keeps_a_suspended_sprint_open(self):
-        self.plan["delivery"] = "local"
-        self.two_sprints()
+    def test_unchanged_table_is_not_rewritten(self):
+        self.go()
+        with patch("fury.write_atomically") as write:
+            self.go()
+        write.assert_not_called()
+
+    def test_reopened_task(self):
         self.finish("storage")
-        state = run(self.root, self.plan, "resume", suspended=["logging"])
-        self.assertEqual((state["to_deliver"], state["left_out"]), ([], ["api", "logging"]))
+        (self.folder("storage") / "tasks.md").write_text("- [ ] task")
+        with self.assertRaises(ValueError):
+            self.go()
 
     def test_name_already_archived(self):
         (self.folder("archive") / "2026-01-01-storage").mkdir(parents=True)

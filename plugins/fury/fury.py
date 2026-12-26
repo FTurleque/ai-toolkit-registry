@@ -7,6 +7,7 @@ import re
 import sqlite3
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from pathlib import Path
 from typing import NamedTuple
 
@@ -96,38 +97,30 @@ def sprint_group(sprint, changes, sid):
     return group
 
 
-def bounded(plan, field, default=None):
-    value = plan.get(field, default)
-    check(type(value) is int and 1 <= value <= MAX_PARALLEL, f"{field} attendu de 1 à {MAX_PARALLEL}")
-    return value
-
-
 def read_schedule(plan):
-    """Sprints dans l'ordre du plan, chacun avec ses vagues."""
-    limit = bounded(plan, "parallel")
+    """Changes de chaque sprint, leurs fiches dans l'ordre du plan, puis les vagues de la campagne."""
+    limit = plan.get("parallel")
+    check(type(limit) is int and 1 <= limit <= MAX_PARALLEL, f"parallel attendu de 1 à {MAX_PARALLEL}")
+    check("parallel_sprints" not in plan,
+          "Campagne FURY 0.5 : reprendre ses changes restants dans une nouvelle campagne")
     identifier(plan["campaign"])
-    seen, changes, specs, result = set(), {}, {}, []
+    seen, changes, specs, sprints = set(), {}, {}, {}
     for sprint in plan["sprints"]:
         sid = identifier(sprint["id"])
         check(sid.lower() != "campaigns" and sid.lower() not in seen, "Sprint réservé ou en double")
         seen.add(sid.lower())
         group = sprint_group(sprint, changes, sid)
         specs.update(group)
-        result.append((sid, list(waves(group, limit))))
-    check(result, "Campagne vide")
-    return result, specs
+        sprints[sid] = list(group)
+    check(sprints, "Campagne vide")
+    return sprints, specs, list(waves(specs, limit))
 
 
-def names_of(batches):
-    return [name for batch in batches for name in batch]
-
-
-def count_tasks(schedule, folders):
-    """Tâches de chaque change, lues dans le dossier où son sprint se déroule."""
+def count_tasks(root, names):
+    """Tâches de chaque change, total et ouvertes."""
     errors, counts = [], {}
     with ThreadPoolExecutor(max_workers=MAX_PARALLEL) as pool:
-        jobs = {name: pool.submit(inspect_change, folders[sid], name)
-                for sid, batches in schedule for name in names_of(batches)}
+        jobs = {name: pool.submit(inspect_change, root, name) for name in names}
         for name, job in jobs.items():
             try:
                 counts[name] = job.result()
@@ -144,16 +137,6 @@ def delivery_mode(plan):
     return mode
 
 
-def collide(left, right, specs):
-    """Deux sprints qui partagent un verrou ou une dépendance ne se déroulent pas ensemble."""
-    for one, other in ((left, right), (right, left)):
-        for name in one:
-            if set(specs[name]["after"]) & set(other):
-                return True
-    locks = [{lock for name in names for lock in specs[name]["locks"]} for names in (left, right)]
-    return bool(locks[0] & locks[1])
-
-
 def held_back(specs, done, suspended):
     """Changes suspendus et tous ceux qui en dépendent, même de loin."""
     held = set(suspended) - done
@@ -165,80 +148,34 @@ def held_back(specs, done, suspended):
 
 
 class Progress(NamedTuple):
-    """Avancement : changes intégrés, sprints livrés, sprints ouverts sur disque, changes écartés."""
+    """Journal : changes intégrés, sprints livrés, changes écartés, changes confiés à un agent."""
     done: set
     delivered: set
-    begun: set = frozenset()
-    suspended: tuple = ()
+    left: set
+    started: set
 
 
-def free_sprints(schedule, specs, closed):
-    """Sprints non clos, sans collision avec un sprint antérieur lui aussi non clos."""
-    waiting, free = [], []
-    for sid, batches in schedule:
-        if sid in closed:
-            continue
-        names = names_of(batches)
-        if not any(collide(names, earlier, specs) for earlier in waiting):
-            free.append(sid)
-        waiting.append(names)
-    return free
+def assign(specs, limit, progress):
+    """Changes à réaliser maintenant. Un change déjà confié garde sa place et ses verrous."""
+    held = held_back(specs, progress.done, progress.left)
+    free = [name for name, spec in specs.items()
+            if name not in progress.done | held and progress.done.issuperset(spec["after"])]
+    first = sorted(free, key=lambda name: name not in progress.started)
+    chosen = compatible({name: specs[name] for name in first}, limit)
+    return [name for name in free if name in chosen]
 
 
-def allot(free, limit, started, held):
-    """Un sprint commencé garde sa place. Un sprint dont tout le reste est retenu n'en occupe pas."""
-    kept = [sid for sid in free if sid in started or sid in held]
-    room = max(0, limit - sum(sid not in held for sid in kept))
-    fresh = [sid for sid in free if sid not in kept][:room]
-    return [sid for sid in free if sid in kept or sid in fresh]
+def change_worktrees(plan, specs, names):
+    """Nom court du worktree de chaque change, d'après son rang dans le plan."""
+    ranks = {name: rank for rank, name in enumerate(specs, 1)}
+    return {name: f"fury-{plan['campaign']}-c{ranks[name]}" for name in names}
 
 
-def scope(plan, remaining, delivered):
-    """Sprints clos et nombre de sprints ouverts, selon la portée approuvée."""
-    if delivery_mode(plan) == "merge":
-        return delivered, bounded(plan, "parallel_sprints", 1)
-    return {sid for sid, names in remaining.items() if not names}, 1
-
-
-def held_sprints(specs, remaining, progress):
-    """Sprints dont tous les changes restants sont écartés ou dépendent d'un change écarté."""
-    retained = held_back(specs, progress.done, progress.suspended)
-    return {sid for sid, names in remaining.items() if names and retained.issuperset(names)}
-
-
-def closing_sprints(plan, opened, remaining, held):
-    """Sprints à livrer : soldés, ou réduits à des changes écartés quand la portée va jusqu'à la fusion."""
-    partial = held if delivery_mode(plan) == "merge" else set()
-    return [sid for sid in opened if not remaining[sid] or sid in partial]
-
-
-def next_step(schedule, specs, plan, progress):
-    """Sprints ouverts, changes débloqués, puis sprints à livrer."""
-    done = progress.done
-    everything = {sid: names_of(batches) for sid, batches in schedule}
-    remaining = {sid: [name for name in names if name not in done] for sid, names in everything.items()}
-    held = held_sprints(specs, remaining, progress)
-    started = progress.begun | {sid for sid, names in everything.items() if not done.isdisjoint(names)}
-    closed, limit = scope(plan, remaining, progress.delivered)
-    opened = allot(free_sprints(schedule, specs, closed), limit, started, held)
-    pending = names_of(remaining[sid] for sid in opened)
-    unblocked = [name for name in pending if done.issuperset(specs[name]["after"])]
-    return opened, unblocked, closing_sprints(plan, opened, remaining, held)
-
-
-def sprint_rows(batches, done, active, retained, counts):
+def sprint_rows(names, wave_of, states, counts):
     rows = []
-    for index, batch in enumerate(batches, 1):
-        for name in batch:
-            state = "En attente"
-            if name in done:
-                state = "Intégré localement"
-            elif name in retained:
-                state = "Écarté"
-            elif name in active:
-                state = "Prêt"
-            total, left = counts[name]
-            rows.append(f"| {name} | {index} | {total-left}/{total} | {state} |")
+    for name in names:
+        total, left = counts[name]
+        rows.append(f"| {name} | {wave_of[name]} | {total-left}/{total} | {states.get(name, 'En attente')} |")
     return rows
 
 
@@ -252,20 +189,6 @@ def repository(root):
     if not common.is_file():
         return root
     return (gitdir / common.read_text(encoding="utf-8").strip()).resolve().parent
-
-
-def sprint_folders(root, plan):
-    """Worktree de chaque sprint s'il existe, sinon le dossier de campagne."""
-    folders = {}
-    merge = delivery_mode(plan) == "merge"
-    home = repository(root) / ".claude" / "worktrees"
-    for index, sprint in enumerate(plan["sprints"], 1):
-        folder = home / f"fury-{plan['campaign']}-s{index}"
-        own = merge and folder.is_dir()
-        if own:
-            check(folder.resolve() == home.resolve() / folder.name, f"Worktree redirigé {folder}")
-        folders[sprint["id"]] = folder.resolve() if own else root
-    return folders
 
 
 def open_journal(root, campaign):
@@ -282,80 +205,94 @@ def load_state(db, plan):
     db.execute("CREATE TABLE IF NOT EXISTS integrated (name TEXT PRIMARY KEY)")
     db.execute("CREATE TABLE IF NOT EXISTS delivered (sprint TEXT PRIMARY KEY)")
     db.execute("CREATE TABLE IF NOT EXISTS left_out (name TEXT PRIMARY KEY)")
+    db.execute("CREATE TABLE IF NOT EXISTS started (name TEXT PRIMARY KEY)")
     db.execute("INSERT OR IGNORE INTO plan VALUES (?)", (digest,))
     check(db.execute("SELECT COUNT(*) FROM plan").fetchone()[0] == 1,
           "Plan modifié, nouvelle révision nécessaire")
-    done = {row[0] for row in db.execute("SELECT name FROM integrated")}
-    delivered = {row[0] for row in db.execute("SELECT sprint FROM delivered")}
-    left = {row[0] for row in db.execute("SELECT name FROM left_out")}
-    return done, delivered, left
+    return Progress({row[0] for row in db.execute("SELECT name FROM integrated")},
+                    {row[0] for row in db.execute("SELECT sprint FROM delivered")},
+                    {row[0] for row in db.execute("SELECT name FROM left_out")},
+                    {row[0] for row in db.execute("SELECT name FROM started")})
 
 
-def record(db, request, progress, step, counts):
-    """Inscrire l'intégration d'un change ou la livraison d'un sprint."""
-    action, target = request
-    _, unblocked, closing = step
-    if action == "accept":
-        check(target in unblocked, "Change déjà intégré ou non débloqué")
-        check(counts[target][1] == 0, "Tâches encore ouvertes")
-        db.execute("INSERT INTO integrated VALUES (?)", (target,))
-        progress.done.add(target)
-    elif action == "deliver":
-        check(target in closing, "Sprint non soldé, déjà livré ou hors portée")
-        db.execute("INSERT INTO delivered VALUES (?)", (target,))
-        progress.delivered.add(target)
-
-
-def set_aside(db, names):
-    """Écarter des changes de la campagne, sans retour."""
+def suspend(db, specs, names, progress):
+    """Écarter des changes, sans retour. Un change intégré puis annulé perd son intégration."""
+    needed = {dep for name in progress.done - names for dep in specs[name]["after"]}
+    check(needed.isdisjoint(names), "Un change intégré dépend du change à écarter")
+    db.executemany("DELETE FROM integrated WHERE name = ?", [(name,) for name in names])
+    progress.done.difference_update(names)
     db.executemany("INSERT OR IGNORE INTO left_out VALUES (?)", [(name,) for name in names])
+    progress.left.update(names)
 
 
-def leave_out(db, batches, progress):
-    """Un sprint se livre une fois : ses changes non intégrés sortent de la campagne."""
-    names = [name for name in names_of(batches) if name not in progress.done]
-    set_aside(db, names)
-    return progress._replace(suspended=tuple({*progress.suspended, *names}))
+def accept(db, target, ready, counts, progress):
+    check(target in ready, "Change déjà intégré, écarté ou non attribué")
+    check(counts[target][1] == 0, "Tâches encore ouvertes")
+    db.execute("INSERT INTO integrated VALUES (?)", (target,))
+    progress.done.add(target)
+
+
+def deliver(db, sprints, state, progress):
+    check(state["to_deliver"], "Campagne non soldée, déjà livrée ou limitée au suivi local")
+    db.executemany("INSERT OR IGNORE INTO delivered VALUES (?)", [(sid,) for sid in sprints])
+    progress.delivered.update(sprints)
+
+
+def describe(plan, sprints, specs, progress):
+    """État rendu au pilote : quoi réaliser, puis s'il faut livrer."""
+    ready = assign(specs, plan["parallel"], progress)
+    closed = progress.delivered.issuperset(sprints)
+    mode = delivery_mode(plan)
+    return {"delivery": mode, "ready": ready, "worktrees": change_worktrees(plan, specs, ready),
+            "to_deliver": mode == "merge" and not ready and not closed, "delivered": closed,
+            "integrated": sorted(progress.done),
+            "left_out": sorted(held_back(specs, progress.done, progress.left))}
+
+
+def write_tables(root, plan, schedule, state, counts):
+    """Tableau de chaque sprint non livré."""
+    sprints, batches = schedule
+    wave_of = {name: index for index, batch in enumerate(batches, 1) for name in batch}
+    states = (dict.fromkeys(state["ready"], "Prêt") | dict.fromkeys(state["left_out"], "Écarté")
+              | dict.fromkeys(state["integrated"], "Intégré localement"))
+    for sid, names in sprints.items():
+        render(root, sid, sprint_rows(names, wave_of, states, counts), plan["campaign"])
+
+
+def track(db, root, plan, progress, target):
+    """Contrôler les tâches, intégrer le change donné s'il y en a un, puis écrire les tableaux."""
+    sprints, specs, batches = read_schedule(plan)
+    current = {sid: names for sid, names in sprints.items() if sid not in progress.delivered}
+    counts = count_tasks(root, [name for names in current.values() for name in names])
+    check(all(counts[name][1] == 0 for name in progress.done if name in counts),
+          "Tâche rouverte dans un change intégré, révision requise")
+    if target is not None:
+        accept(db, target, assign(specs, plan["parallel"], progress), counts, progress)
+    state = describe(plan, sprints, specs, progress)
+    db.execute("DELETE FROM started")
+    db.executemany("INSERT INTO started VALUES (?)", [(name,) for name in state["ready"]])
+    write_tables(root, plan, (current, batches), state, counts)
+    return state
 
 
 def run(root, plan, action, target=None, suspended=()):
     root = root.resolve()
-    schedule, specs = read_schedule(plan)
+    sprints, specs, batches = read_schedule(plan)
     mode = delivery_mode(plan)
-    bounded(plan, "parallel_sprints", 1)
-    folders = sprint_folders(root, plan)
     if action == "plan":
-        opened = next_step(schedule, specs, plan, Progress(set(), set()))[0]
-        return {"waves": schedule, "tasks_total_open": count_tasks(schedule, folders),
-                "delivery": mode, "first_sprints": opened}
+        return {"sprints": sprints, "waves": batches, "tasks_total_open": count_tasks(root, specs),
+                "delivery": mode}
     check(specs.keys() >= set(suspended), "Change suspendu inconnu")
+    check((action == "accept") == (target is not None), "Change attendu pour accept seulement")
     check(plan["approved"] is True, "Plan non approuvé")
-    begun = {sid for sid, folder in folders.items() if folder != root}
-    db = open_journal(root, plan["campaign"])
-    try:
+    with closing(open_journal(root, plan["campaign"])) as db, db:
         db.execute("BEGIN IMMEDIATE")
-        done, delivered, left = load_state(db, plan)
-        set_aside(db, suspended)
-        current = [(sid, batches) for sid, batches in schedule if sid not in delivered]
-        counts = count_tasks(current, folders)
-        check(all(counts[n][1] == 0 for n in done if n in counts),
-              "Tâche rouverte ou worktree de sprint absent, révision requise")
-        progress = Progress(done, delivered, begun, tuple(left.union(suspended)))
-        record(db, (action, target), progress, next_step(schedule, specs, plan, progress), counts)
-        if action == "deliver":
-            progress = leave_out(db, dict(schedule)[target], progress)
-        opened, unblocked, closing = next_step(schedule, specs, plan, progress)
-        retained = held_back(specs, done, progress.suspended)
-        active = compatible({n: specs[n] for n in unblocked if n not in retained}, plan["parallel"])
-        for sid, batches in current:
-            rows = sprint_rows(batches, done, active, retained, counts)
-            render(folders[sid], sid, rows, plan["campaign"])
-        db.commit()
-        return {"delivery": mode, "ready": active, "to_deliver": closing,
-                "sprints": {sid: str(folders[sid]) for sid in opened},
-                "integrated": sorted(done), "delivered": sorted(delivered), "left_out": sorted(retained)}
-    finally:
-        db.close()
+        progress = load_state(db, plan)
+        suspend(db, specs, set(suspended), progress)
+        if action != "deliver":
+            return track(db, root, plan, progress, target)
+        deliver(db, sprints, describe(plan, sprints, specs, progress), progress)
+        return describe(plan, sprints, specs, progress)
 
 
 def has_marker(target, marker):
@@ -381,7 +318,8 @@ def render(root, sprint, rows, campaign):
     content = "\n".join([marker, f"# {sprint} · {campaign}", "",
                          "Suivi local déclaré par le pilote. CI et fusion non vérifiées.", "",
                          "| Change | Vague | Tâches | État |", "|---|---:|---:|---|", *rows, ""])
-    write_atomically(target, content)
+    if not target.exists() or target.read_text(encoding="utf-8") != content:
+        write_atomically(target, content)
 
 
 def catalog(root):
@@ -410,9 +348,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["plan", "resume", "accept", "deliver"])
     parser.add_argument("manifest")
-    parser.add_argument("target", nargs="?", help="change pour accept, sprint pour deliver")
+    parser.add_argument("target", nargs="?", help="change, pour accept")
     parser.add_argument("--suspend", action="append", default=[], metavar="CHANGE",
-                        help="écarter pour de bon un change bloqué, répétable : son sprint se livre sans lui")
+                        help="écarter pour de bon un change bloqué, répétable : la campagne se livre sans lui")
     args = parser.parse_args()
     try:
         manifest = load_manifest(Path.cwd(), args.manifest)

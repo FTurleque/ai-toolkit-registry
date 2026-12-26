@@ -2,8 +2,7 @@
   "campaign": "DEMO-01",
   "approved": false,
   "delivery": "merge",
-  "parallel": 2,
-  "parallel_sprints": 3,
+  "parallel": 3,
   "follow_ups": true,
   "sprints": [
     {
