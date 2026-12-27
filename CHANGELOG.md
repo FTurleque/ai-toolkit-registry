@@ -9,6 +9,12 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Corrigé — FURY 0.7.1, ressources Docker libérées
+
+Chaque agent retire les conteneurs, volumes, réseaux et images d'essai qu'il a créés, même après un échec. Celles dont l'agent choisit le nom portent le préfixe `fury-<dépôt>-<campagne>-` : le pilote le cherche après chaque change et en fin de campagne. L'accord sur le plan couvre ce retrait. La préparation inscrit dans la fiche du dépôt comment arrêter chaque ressource sans rien laisser.
+
+Aucun `prune`. Une ressource déjà présente, ou dont l'origine n'est pas prouvée, est signalée et reste en place. Une campagne approuvée avec une version antérieure garde les limites de son accord.
+
 ### Modifié — FURY 0.7.0, relecture obligatoire et fiche par dépôt
 
 Chaque change est relu par un agent autre que son auteur avant son intégration : le relecteur du projet qui connaît les fichiers touchés, sinon `fury:reviewer`. `fury:reviewer` lit les diffs, vérifie la preuve de chaque scénario et classe ses constats par gravité. `fury:developer` charge les skills du projet, relit son propre diff et rend un rapport au format fixe.

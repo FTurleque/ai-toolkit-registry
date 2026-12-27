@@ -25,6 +25,14 @@ noms obtenus. Au-delà de deux, garder ceux des lignes les plus hautes.
 | `serveur/**` | `relecteur-serveur` |
 | autres | `fury:reviewer` |
 
+## Ressources Docker
+
+| Besoin | Démarrer | Arrêter et tout retirer |
+|---|---|---|
+| Base de test | `scripts/base-test.sh` | `scripts/base-test.sh --stop`, volume compris |
+
+Si la ressource existe déjà, ne pas lancer le script : il peut détruire celle d’une autre session.
+
 ## Skills du projet
 
 | Travail | Skill |

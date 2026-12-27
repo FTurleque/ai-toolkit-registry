@@ -1,4 +1,4 @@
-# FURY · 0.7.0 expérimental
+# FURY · 0.7.1 expérimental
 
 Préparer plusieurs sprints OpenSpec en une séance, puis les laisser se dérouler jusqu’à la fusion.
 Voir [l’étude](../../docs/architecture/etudes/fury/) et [le plan de démonstration](examples/campaign.json).
@@ -18,11 +18,15 @@ Le travail tient sur une branche locale, dans l’ordre suivant :
 1. La préparation crée la branche de campagne, y committe le plan approuvé, puis les ADR acceptés.
 2. Le pilote confie chaque change à un agent `fury:developer` dans son worktree, trois au plus en même temps, tous sprints confondus. Il fait relire chaque change par un second agent, le contrôle et l’archive. Le change arrive sur la branche de campagne en **un commit**. Le pilote y corrige aussi les défauts constatés et la documentation devenue inexacte.
 3. Quand tout est intégré, archivé et vérifié sur le poste, le pilote pousse une fois et ouvre **une seule pull request**, avec l’auto-correction et la fusion automatique.
-4. Après la fusion, il met à jour la branche par défaut locale, supprime les branches et worktrees de FURY et archive les sessions liées terminées. Ce qui demande un choix figure dans le compte rendu.
+4. Après la fusion, il met à jour la branche par défaut locale, supprime les branches, les worktrees et les ressources Docker d’essai de FURY, et archive les sessions liées terminées. Ce qui demande un choix figure dans le compte rendu.
 
 Une réponse aux questions du compte rendu vaut accord : le pilote l’applique et la livre, sans redemander. Avec `delivery` à `local`, il la committe seulement.
 
 La CI tourne donc une fois par campagne, plus une fois par série de corrections qu’elle impose. En contrepartie, la branche par défaut ne bouge pas avant la fin, et la pull request est grosse : la lire commit par commit. Pour des livraisons plus petites, lancer plusieurs campagnes, l’une après l’autre.
+
+## Docker
+
+Chaque agent retire les conteneurs, volumes, réseaux et images d’essai qu’il a créés, même après un échec. Celles dont l’agent choisit le nom portent le préfixe `fury-<dépôt>-<campagne>-`, en minuscules : le pilote le cherche après chaque change et à la fin de la campagne. Une ressource à nom fixe, comme la base de test d’un script du projet, est démarrée et retirée par celui qui s’en sert ; si elle existe déjà, FURY n’y touche pas. FURY ne lance jamais de `prune` et ne touche ni aux ressources des autres projets, ni au cache de build, dont il donne la taille dans le compte rendu.
 
 ## Agents et relecture
 
@@ -37,7 +41,7 @@ La relecture consomme du quota d’agents, pas de minutes de CI.
 
 ## Fiche du dépôt
 
-`docs/project/fury.md`, une page au plus, dit aux agents ce qui est propre au dépôt : contrôles ciblés et relecteurs par zone, skills du projet, commandes qui demandent une confirmation, pièges connus. Voir [le modèle](examples/fury.md).
+`docs/project/fury.md`, une page au plus, dit aux agents ce qui est propre au dépôt : contrôles ciblés et relecteurs par zone, ressources Docker, skills du projet, commandes qui demandent une confirmation, pièges connus. Voir [le modèle](examples/fury.md).
 La préparation la crée ou la corrige sur la branche de campagne, et le pilote y ajoute ce que la campagne a appris. Elle part dans la pull request de la campagne. L’utilisateur peut la modifier à tout moment.
 
 Pour qu’un agent du projet serve de relecteur, il lui suffit d’une description qui dit quels fichiers il relit, et d’outils de lecture : `Read, Grep, Glob, Bash`.
@@ -46,10 +50,10 @@ Pour qu’un agent du projet serve de relecteur, il lui suffit d’une descripti
 
 | `delivery` | Couvert par l’accord sur le plan |
 |---|---|
-| `merge` | Développement, un commit local par change, corrections hors plan si `follow_ups` est à true, archivage, un push et une pull request pour la campagne, corrections de CI, auto-correction, fusion automatique sur CI verte, mise à jour de la branche par défaut locale, ménage local et distant, archivage des sessions liées terminées |
-| `local` ou absent | Développement et commits locaux |
+| `merge` | Développement, un commit local par change, corrections hors plan si `follow_ups` est à true, archivage, un push et une pull request pour la campagne, corrections de CI, auto-correction, fusion automatique sur CI verte, mise à jour de la branche par défaut locale, ménage local et distant, ressources Docker d’essai comprises, archivage des sessions liées terminées |
+| `local` ou absent | Développement, commits locaux et retrait des ressources Docker d’essai |
 
-Tag, release, publication, suppression Docker et contournement d’un contrôle restent toujours hors de l’accord.
+Tag, release, publication, suppression d’une ressource Docker que la campagne n’a pas créée et contournement d’un contrôle restent toujours hors de l’accord.
 Une tâche qui en dépend est signalée à la préparation. Un blocage imprévu suspend le change concerné et laisse avancer les autres. La campagne se livre sans lui : ce change reste actif pour une prochaine campagne et figure dans le compte rendu final.
 
 ## Prérequis
@@ -111,5 +115,6 @@ python plugins/fury/test_fury.py
 - La fusion d’une pull request d’une autre session peut mettre la branche en retard et relancer la CI.
 - Avec une fusion squash, l’historique de la branche par défaut garde un seul commit pour la campagne.
 - FURY ne lit pas `.env` : il nomme les entrées à ajouter et se fie à la réponse de l’utilisateur. Il copie ce fichier dans ses worktrees seulement avec l’accord donné à la préparation.
+- Une ressource Docker créée sans le préfixe, par exemple un volume sans nom laissé par un script du projet, échappe à la recherche finale si l’agent ne la signale pas. Le nettoyage est une consigne, pas une barrière technique.
 - Un change écarté ne revient pas dans la campagne : il se reprend dans une campagne suivante.
 - Les tests couvrent le moteur seul. Le déroulement complet reste à qualifier sur un dépôt réel.
