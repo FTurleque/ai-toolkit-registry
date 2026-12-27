@@ -17,7 +17,7 @@ Avertissements (code 0) :
   - dossier de pages sans README.md, page ni liee ni nommee dans l'index de son dossier ;
   - sous-dossier dans le registre d'ADR (Archgate ne le lit pas) ;
   - page de docs/user/ qui cite un chemin src/, une commande de build ou un SHA ;
-  - feuille de route (docs/project/governance/ROADMAP.md) absente, en double, sans ses neuf parties,
+  - feuille de route (docs/project/governance/ROADMAP.md) absente, en double, sans ses dix parties,
     avec un etat inconnu, une etape sans detail, un SHA ou plus de 300 lignes ;
   - fichier qui sort de la racine par un lien symbolique : il n'est pas lu.
 
@@ -52,7 +52,8 @@ ROADMAP_OVERVIEW = "Vue d'ensemble"
 ROADMAP_ABSENT = "feuille de route absente"
 ROADMAP_DETAILS = "Étapes en détail"
 ROADMAP_SECTIONS = ("En bref", ROADMAP_OVERVIEW, "Prochaines actions", ROADMAP_DETAILS, "Décisions attendues",
-                    "Risques", "Plus tard", "Hors périmètre", "Livré")
+                    "Risques", "Hors périmètre", "Livré", "Améliorations envisagées",
+                    "Idées de fonctionnalités")
 ROADMAP_STATES = ("Livré", "En cours", "À faire", "Bloqué", "À décider", "Abandonné")
 ROADMAP_MAX_LINES = 300
 ROADMAP_NAME = re.compile(r"roadmap.*\.md$|.*[-_.]roadmap\.md$|feuille-de-route.*\.md$", re.I)
@@ -423,11 +424,13 @@ Fait.
 
 ## Risques
 
-## Plus tard
-
 ## Hors périmètre
 
 ## Livré
+
+## Améliorations envisagées
+
+## Idées de fonctionnalités
 """
 
 

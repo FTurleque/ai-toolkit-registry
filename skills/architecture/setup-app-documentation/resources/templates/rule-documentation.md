@@ -82,8 +82,9 @@ construit. Écrire deux pages plutôt qu'une page mixte.
 - Ajouter un audit sous `docs/project/audits/` : `AUDIT_<objet>_<AAAA-MM-JJ>.md`, ou un dossier
   `<AAAA-MM-JJ>/` s'il porte plusieurs fichiers ; l'indexer dans `audits/README.md`.
 - Mettre à jour `docs/project/governance/ROADMAP.md` dans le même changement que le travail qu'elle
-  décrit : neuf parties (En bref, Vue d'ensemble, Prochaines actions, Étapes en détail,
-  Décisions attendues, Risques, Plus tard, Hors périmètre, Livré), un détail par étape, replié quand elle est livrée, états Livré, En cours, À faire, Bloqué, À décider ou Abandonné.
+  décrit : dix parties (En bref, Vue d'ensemble, Prochaines actions, Étapes en détail,
+  Décisions attendues, Risques, Hors périmètre, Livré, Améliorations envisagées, Idées de fonctionnalités),
+  un détail par étape, replié quand elle est livrée, états Livré, En cours, À faire, Bloqué, À décider ou Abandonné.
 - Écrire une ADR selon la règle `arc42-architecture.md` : `docs/architecture/adr/<PRÉFIXE>-<NNN>-<slug>.md`,
   numéro qui suit le plus haut attribué pour ce préfixe, ligne ajoutée à
   `docs/architecture/arc42/09-decisions.md`.

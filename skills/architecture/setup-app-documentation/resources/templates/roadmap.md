@@ -86,14 +86,6 @@ Les étapes livrées sont repliées : un clic sur leur titre les ouvre.
 |---|---|---|
 | {risque, en langage courant} ({code}) | {conséquence pour l'utilisateur} | {parade, ou « rien à ce jour »} |
 
-## Plus tard
-
-Pistes notées dans le projet, sans engagement ni date.
-
-| Piste | Intérêt | Condition de départ |
-|---|---|---|
-| {nom} | {raison} | {ce qui permet de commencer} |
-
 ## Hors périmètre
 
 - {ce que l'application ne fera pas}
@@ -103,3 +95,22 @@ Pistes notées dans le projet, sans engagement ni date.
 | Date | Résultat |
 |---|---|
 | {date} | {ce que l'utilisateur peut faire} |
+
+## Améliorations envisagées
+
+Ce qui marche déjà et pourrait marcher mieux. Rien n'est engagé ni daté.
+
+| Amélioration | Ce qu'elle change | Condition de départ | Origine |
+|---|---|---|---|
+| {nom} | {limite actuelle ou gain} | {ce qui permet de commencer} | {Projet, avec un lien ; ou Proposition} |
+
+## Idées de fonctionnalités
+
+Ce que l'application ne fait pas encore. Une idée retenue devient une étape.
+
+| Idée | Intérêt | Condition de départ | Origine |
+|---|---|---|---|
+| {nom} | {raison} | {ce qui permet de commencer} | {Projet, avec un lien ; ou Proposition} |
+
+**Origine** : « Projet » vient d'un document du dépôt ; « Proposition » est une suggestion de l'assistant, que
+le propriétaire n'a pas encore examinée.

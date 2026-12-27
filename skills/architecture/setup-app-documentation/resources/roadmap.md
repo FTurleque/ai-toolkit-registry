@@ -6,7 +6,7 @@ ce qui marche, ce qui reste, qui doit agir et ce qui bloque, sans ouvrir un autr
 
 Gabarit : `templates/roadmap.md`.
 
-## Les neuf parties
+## Les dix parties
 
 | Partie | Ce qu'on y lit |
 |---|---|
@@ -16,11 +16,12 @@ Gabarit : `templates/roadmap.md`.
 | Étapes en détail | pour chaque étape : pourquoi, ce qui est fait, ce qui reste, quand elle est terminée |
 | Décisions attendues | ce que seul le propriétaire peut débloquer, et ce qui se passe sans réponse |
 | Risques | ce qui peut mal tourner, l'effet possible, ce qui est prévu |
-| Plus tard | les pistes notées, sans engagement, avec leur condition de départ |
 | Hors périmètre | ce que l'application ne fera pas |
 | Livré | les résultats datés, du plus récent au plus ancien |
+| Améliorations envisagées | ce qui marche déjà et pourrait marcher mieux, avec sa condition de départ |
+| Idées de fonctionnalités | ce que l'application ne fait pas encore, avec sa condition de départ |
 
-Les neuf parties sont toujours présentes, dans cet ordre. Une partie sans contenu le dit en une phrase
+Les dix parties sont toujours présentes, dans cet ordre. Une partie sans contenu le dit en une phrase
 (« Aucune décision attendue. »).
 
 ## Le détail d'une étape
@@ -53,8 +54,11 @@ Une étape qui contient plusieurs chantiers donne une sous-partie `####` à chac
 - **Un avancement se compte** : tâches cochées d'un changement OpenSpec, tâches closes d'un backlog. La
   source du compte est écrite. Sans source, la case reste vide : jamais de pourcentage estimé.
 - **Le reste à faire se regroupe** : quelques cases qui disent un résultat, pas la copie du `tasks.md`.
-- **Rien d'inventé** : une piste, un risque ou une exclusion vient d'une source du dépôt. Aucune date
-  promise que le propriétaire n'a pas donnée.
+- **Rien d'inventé** : un risque ou une exclusion vient d'une source du dépôt. Aucune date promise que le
+  propriétaire n'a pas donnée.
+- **Une amélioration ou une idée dit son origine** : « Projet », avec un lien vers le document qui la porte,
+  ou « Proposition » quand l'assistant la suggère. Une proposition ne contredit ni un ADR accepté ni le hors
+  périmètre. Une idée retenue devient une étape et quitte la liste ; une idée refusée passe au hors périmètre.
 - **Pas de SHA, de compteur de tests, de seuil ni de réglage de CI** : `STATUS.md` ou une preuve les porte.
 - **300 lignes au plus.** Au-delà, le plan d'une étape va dans `docs/project/roadmap/`, derrière un lien.
 - **Mise à jour dans la même pull request** que le travail décrit, avec la date en tête.
@@ -62,7 +66,7 @@ Une étape qui contient plusieurs chantiers donne une sous-partie `####` à chac
 ## Écrire la première version
 
 1. Relever les sources : roadmaps et backlogs existants, `openspec/changes/` (actifs et archivés),
-   fiches fonctionnelles et leurs questions ouvertes, registre des risques, périmètre d'arc42 §1,
+   fiches fonctionnelles, leurs exclusions et leurs questions ouvertes, registre des risques, périmètre d'arc42 §1,
    dernier audit et ses sprints, `STATUS.md`, étiquettes de version, ADR proposés.
 2. Regrouper le travail en étapes : dix au plus. Si le projet n'a pas de jalons, le découpage est une
    proposition : le dire à l'utilisateur et le lui faire valider.
