@@ -39,7 +39,10 @@ flowchart LR
 
 ## Étapes en détail
 
-### 1. {nom courant} ({code}) — Livré
+Les étapes livrées sont repliées : un clic sur leur titre les ouvre.
+
+<details>
+<summary><strong>1. {nom courant} ({code}) — Livré</strong></summary>
 
 **Pourquoi** : {le besoin}
 
@@ -47,7 +50,10 @@ flowchart LR
 - {ce que l'utilisateur peut faire}
 
 **Limite connue** : {ce qui n'est pas prouvé ou pas couvert ; sinon, retirer la ligne}
+
 **Détail** : {liens vers les fiches et les preuves}
+
+</details>
 
 ### 2. {nom courant} — En cours
 
@@ -63,7 +69,9 @@ flowchart LR
 - [ ] {résultat à obtenir}
 
 **Terminée quand** : {un résultat que l'on peut constater}
+
 **Dépend de** : {décision n° 1, un accès, une autre étape ; ou « rien »}
+
 **Détail** : {lien vers le changement, lien vers la fiche}
 
 ## Décisions attendues

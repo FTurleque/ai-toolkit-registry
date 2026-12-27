@@ -302,11 +302,11 @@ class Checker:
                 self.rep.warn(ROADMAP, "etat inconnu %r (admis : %s)" % (state, ", ".join(ROADMAP_STATES)))
 
     def check_roadmap_details(self, text):
-        """Une sous-partie de niveau 3 par etape de la vue d'ensemble."""
+        """Un detail par etape : sous-partie de niveau 3, ou bloc repliable pour une etape livree."""
         steps = len(table_rows(section_of(text, ROADMAP_OVERVIEW))[1:])
-        details = sum(line.startswith("### ") for line in section_of(text, ROADMAP_DETAILS).splitlines())
+        details = sum(line.startswith(("### ", "<summary>")) for line in section_of(text, ROADMAP_DETAILS).splitlines())
         if details < steps:
-            self.rep.warn(ROADMAP, "etape sans detail : %d etapes, %d sous-parties" % (steps, details))
+            self.rep.warn(ROADMAP, "etape sans detail : %d etapes, %d details" % (steps, details))
 
     def check_roadmap_content(self, text):
         titles = [title for title, _body in sections_of(text)]
@@ -410,7 +410,12 @@ ROADMAP_OK = """# Feuille de route — App
 
 ## Étapes en détail
 
-### 1. Installer — Livré
+<details>
+<summary><strong>1. Installer — Livré</strong></summary>
+
+Fait.
+
+</details>
 
 ### 2. Partager (M2) — En cours
 
@@ -452,7 +457,7 @@ def break_tree(base):
     write(base, "docs/user/FAQ.md")
     write(base, "docs/architecture/adr/template.md")
     write(base, ROADMAP, ROADMAP_OK.replace("| Livré |", "| Fini |").replace("## Risques", "Tag 109464f8ccde")
-          .replace("### 1. Installer — Livré", ""))
+          .replace("<summary><strong>1. Installer — Livré</strong></summary>", ""))
     write(base, "docs/user/v2-roadmap.md")
     write(base, "docs/architecture/adr/ARCH-002-db.md", "---\nid: ARCH-003\n---\n")
     write(base, ".archgate/adrs/GEN-001-example.md", "---\nid: GEN-001\n---\n")

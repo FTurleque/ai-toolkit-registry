@@ -25,7 +25,13 @@ Les neuf parties sont toujours présentes, dans cet ordre. Une partie sans conte
 
 ## Le détail d'une étape
 
-Une sous-partie `###` par étape de la vue d'ensemble, même livrée.
+Un détail par étape de la vue d'ensemble, même livrée :
+
+- une étape **ouverte** est une sous-partie `###`, toujours visible ;
+- une étape **livrée** est un bloc `<details>`, replié par défaut, dont le `<summary>` porte le titre. Une
+  ligne vide suit `</summary>` et précède `</details>`, sinon le Markdown du bloc n'est pas rendu.
+
+Une étape qui passe à « Livré » se replie dans le même changement.
 
 | Élément | Étape livrée | Étape ouverte |
 |---|---|---|
