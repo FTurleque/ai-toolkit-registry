@@ -17,8 +17,8 @@ Avertissements (code 0) :
   - dossier de pages sans README.md, page ni liee ni nommee dans l'index de son dossier ;
   - sous-dossier dans le registre d'ADR (Archgate ne le lit pas) ;
   - page de docs/user/ qui cite un chemin src/, une commande de build ou un SHA ;
-  - feuille de route (docs/project/governance/ROADMAP.md) absente, en double, sans ses six parties,
-    avec un etat inconnu, un SHA ou plus de 120 lignes ;
+  - feuille de route (docs/project/governance/ROADMAP.md) absente, en double, sans ses neuf parties,
+    avec un etat inconnu, une etape sans detail, un SHA ou plus de 300 lignes ;
   - fichier qui sort de la racine par un lien symbolique : il n'est pas lu.
 
 Bibliotheque standard seulement (Python 3.8+). Lecture seule, confinee sous --root.
@@ -50,9 +50,11 @@ ROADMAP_DIR = ("project", "governance")
 ROADMAP = DOCS_PREFIX + "/".join(ROADMAP_DIR) + "/ROADMAP.md"
 ROADMAP_OVERVIEW = "Vue d'ensemble"
 ROADMAP_ABSENT = "feuille de route absente"
-ROADMAP_SECTIONS = ("En bref", ROADMAP_OVERVIEW, "En cours", "Ensuite", "Décisions attendues", "Livré")
+ROADMAP_DETAILS = "Étapes en détail"
+ROADMAP_SECTIONS = ("En bref", ROADMAP_OVERVIEW, "Prochaines actions", ROADMAP_DETAILS, "Décisions attendues",
+                    "Risques", "Plus tard", "Hors périmètre", "Livré")
 ROADMAP_STATES = ("Livré", "En cours", "À faire", "Bloqué", "À décider", "Abandonné")
-ROADMAP_MAX_LINES = 120
+ROADMAP_MAX_LINES = 300
 ROADMAP_NAME = re.compile(r"roadmap.*\.md$|.*[-_.]roadmap\.md$|feuille-de-route.*\.md$", re.I)
 ROADMAP_PLANS = {"history", "audits", "research", "roadmap"}  # releves dates et plans d'une etape
 SHA = re.compile(r"\b(?=[0-9a-f]*[a-f])(?=[0-9a-f]*\d)[0-9a-f]{7,40}\b")
@@ -299,6 +301,13 @@ class Checker:
             if state not in ROADMAP_STATES:
                 self.rep.warn(ROADMAP, "etat inconnu %r (admis : %s)" % (state, ", ".join(ROADMAP_STATES)))
 
+    def check_roadmap_details(self, text):
+        """Une sous-partie de niveau 3 par etape de la vue d'ensemble."""
+        steps = len(table_rows(section_of(text, ROADMAP_OVERVIEW))[1:])
+        details = sum(line.startswith("### ") for line in section_of(text, ROADMAP_DETAILS).splitlines())
+        if details < steps:
+            self.rep.warn(ROADMAP, "etape sans detail : %d etapes, %d sous-parties" % (steps, details))
+
     def check_roadmap_content(self, text):
         titles = [title for title, _body in sections_of(text)]
         for section in ROADMAP_SECTIONS:
@@ -306,6 +315,8 @@ class Checker:
                 self.rep.warn(ROADMAP, "partie absente : %s" % section)
         if ROADMAP_OVERVIEW in titles:
             self.check_roadmap_states(text)
+        if ROADMAP_DETAILS in titles:
+            self.check_roadmap_details(text)
         if SHA.search(re.sub(r"\]\([^)]*\)", "]", text)):
             self.rep.warn(ROADMAP, "SHA de commit : contenu de STATUS.md ou d'une preuve")
         if len(text.splitlines()) > ROADMAP_MAX_LINES:
@@ -395,11 +406,21 @@ ROADMAP_OK = """# Feuille de route — App
 | Installer | Livré |
 | Partager (M2) | En cours |
 
-## En cours
+## Prochaines actions
 
-## Ensuite
+## Étapes en détail
+
+### 1. Installer — Livré
+
+### 2. Partager (M2) — En cours
 
 ## Décisions attendues
+
+## Risques
+
+## Plus tard
+
+## Hors périmètre
 
 ## Livré
 """
@@ -430,7 +451,8 @@ def break_tree(base):
     write(base, USER_INSTALL, "Voir [build](../developer/ABSENT.md), src/Main.java\n")
     write(base, "docs/user/FAQ.md")
     write(base, "docs/architecture/adr/template.md")
-    write(base, ROADMAP, ROADMAP_OK.replace("| Livré |", "| Fini |").replace("## Ensuite", "Tag 109464f8ccde"))
+    write(base, ROADMAP, ROADMAP_OK.replace("| Livré |", "| Fini |").replace("## Risques", "Tag 109464f8ccde")
+          .replace("### 1. Installer — Livré", ""))
     write(base, "docs/user/v2-roadmap.md")
     write(base, "docs/architecture/adr/ARCH-002-db.md", "---\nid: ARCH-003\n---\n")
     write(base, ".archgate/adrs/GEN-001-example.md", "---\nid: GEN-001\n---\n")
@@ -483,7 +505,7 @@ def self_test():
         expect(("docs/user/FAQ.md", "page absente de l'index docs/user/README.md") in warnings, warnings)
         expect((USER_INSTALL, "page utilisateur qui cite un chemin src/") in warnings, warnings)
         roadmap_warnings = {message.split(" 'Fini'")[0] for where, message in warnings if where == ROADMAP}
-        expect(roadmap_warnings == {"partie absente", "etat inconnu", "SHA de commit"}, roadmap_warnings)
+        expect(roadmap_warnings == {"partie absente", "etat inconnu", "etape sans detail", "SHA de commit"}, roadmap_warnings)
         expect(("docs/user/v2-roadmap.md", "seconde feuille de route") in warnings, warnings)
         os.remove(os.path.join(base, *ROADMAP.split("/")))
         expect(any(w["message"] == ROADMAP_ABSENT for w in run(base).warnings), ROADMAP_ABSENT)

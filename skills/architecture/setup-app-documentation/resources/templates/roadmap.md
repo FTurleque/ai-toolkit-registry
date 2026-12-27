@@ -25,23 +25,70 @@ Mise à jour : {date} · Version publiée : {version, ou « aucune »}
 
 L'avancement compte {la source du compte}.
 
-## En cours
+```mermaid
+flowchart LR
+    decision(["{décision ou accès attendu}"]) --> etape2["Étape 2 : {nom}<br/>En cours"]
+    etape1["Étape 1 : {nom}<br/>Livré"] --> etape2
+```
 
-| Travail | Reste à faire | Attend |
-|---|---|---|
-| [{nom}]({lien vers le changement}) | {résultat restant} | {rien, une décision, un accès} |
+## Prochaines actions
 
-## Ensuite
+| Ordre | Action | Qui | Étape |
+|---|---|---|---|
+| 1 | {action concrète} | {propriétaire ou assistant} | 2 |
 
-| Travail | Pourquoi | Condition |
-|---|---|---|
-| {nom} | {raison} | {ce qui permet de commencer} |
+## Étapes en détail
+
+### 1. {nom courant} ({code}) — Livré
+
+**Pourquoi** : {le besoin}
+
+- {ce que l'utilisateur peut faire}
+- {ce que l'utilisateur peut faire}
+
+**Limite connue** : {ce qui n'est pas prouvé ou pas couvert ; sinon, retirer la ligne}
+**Détail** : {liens vers les fiches et les preuves}
+
+### 2. {nom courant} — En cours
+
+**Pourquoi** : {le besoin}
+
+**Fait**
+
+- {capacité déjà en place}
+
+**Reste**
+
+- [ ] {résultat à obtenir}
+- [ ] {résultat à obtenir}
+
+**Terminée quand** : {un résultat que l'on peut constater}
+**Dépend de** : {décision n° 1, un accès, une autre étape ; ou « rien »}
+**Détail** : {lien vers le changement, lien vers la fiche}
 
 ## Décisions attendues
 
-| N° | Décision ou action | Ce qu'elle débloque |
+| N° | Décision ou action du propriétaire | Ce qu'elle débloque | Sans réponse |
+|---|---|---|---|
+| 1 | {ce qu'il doit trancher} | {étape ou travail} | {ce qui reste en l'état} |
+
+## Risques
+
+| Risque | Effet possible | Ce qui est prévu |
 |---|---|---|
-| 1 | {ce que le propriétaire doit trancher} | {étape ou travail} |
+| {risque, en langage courant} ({code}) | {conséquence pour l'utilisateur} | {parade, ou « rien à ce jour »} |
+
+## Plus tard
+
+Pistes notées dans le projet, sans engagement ni date.
+
+| Piste | Intérêt | Condition de départ |
+|---|---|---|
+| {nom} | {raison} | {ce qui permet de commencer} |
+
+## Hors périmètre
+
+- {ce que l'application ne fera pas}
 
 ## Livré
 
