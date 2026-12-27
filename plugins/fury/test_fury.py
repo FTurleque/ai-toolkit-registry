@@ -9,7 +9,7 @@ from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
-from fury import load_manifest, run
+from fury import Integration, load_manifest, run
 
 HERE = Path(__file__).parent.resolve()
 
@@ -35,8 +35,8 @@ class Campaign(unittest.TestCase):
     def folder(self, name):
         return self.root / "openspec/changes" / name
 
-    def go(self, action="resume", name=None):
-        return run(self.root, self.plan, action, name)
+    def go(self, action="resume", name=None, reviewers=("fury:reviewer",)):
+        return run(self.root, self.plan, action, name and Integration(name, reviewers))
 
     def test_two_workers_and_resume(self):
         # Deux processus factices ne reçoivent chacun que leur dossier de travail.
@@ -207,6 +207,34 @@ class Campaign(unittest.TestCase):
         for action, name in (("accept", None), ("resume", "storage"), ("deliver", "SPR-01")):
             with self.subTest(action=action), self.assertRaises(ValueError):
                 self.go(action, name)
+
+    def test_accept_names_another_agent_as_reviewer(self):
+        (self.folder("storage") / "tasks.md").write_text("- [x] task")
+        self.go()
+        for name in (None, "", "developer", "fury:developer", "a b", "a,b", "x|y", ":a", "agent\n", 3):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                self.go("accept", "storage", ("fury:reviewer", name))
+        with self.assertRaises(ValueError):
+            self.go("accept", "storage", ())
+        state = self.go("accept", "storage", ("relecteur-données", "plugin:review:security"))
+        self.assertEqual(state["reviewers"], {"storage": "relecteur-données, plugin:review:security"})
+        self.assertIn("| État | Relecteur |\n|---|---:|---:|---|---|\n"
+                      "| storage | 1 | 1/1 | Intégré localement | relecteur-données, plugin:review:security |",
+                      self.table.read_text(encoding="utf-8"))
+
+    def test_cancelled_change_loses_its_reviewer(self):
+        self.finish("storage", "logging")
+        run(self.root, self.plan, "resume", suspended=["logging"])
+        self.assertIn("| logging | 1 | 1/1 | Écarté | — |", self.table.read_text(encoding="utf-8"))
+
+    def test_journal_without_reviewers_resumes(self):
+        self.finish("storage")
+        with self.journal() as db, db:
+            db.execute("DROP TABLE reviewed")
+        self.assertEqual(self.go()["integrated"], ["storage"])
+        # Sans relecteur connu, le tableau garde la forme écrite par la version précédente.
+        self.assertIn("| État |\n|---|---:|---:|---|\n| storage | 1 | 1/1 | Intégré localement |\n",
+                      self.table.read_text(encoding="utf-8"))
 
     def journal(self):
         return closing(sqlite3.connect(next((Path.home() / ".fury").rglob("DEMO-01.db"))))

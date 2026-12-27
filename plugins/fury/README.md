@@ -1,4 +1,4 @@
-# FURY · 0.6.1 expérimental
+# FURY · 0.7.0 expérimental
 
 Préparer plusieurs sprints OpenSpec en une séance, puis les laisser se dérouler jusqu’à la fusion.
 Voir [l’étude](../../docs/architecture/etudes/fury/) et [le plan de démonstration](examples/campaign.json).
@@ -16,11 +16,31 @@ claude plugin install fury@ai-toolkit-registry
 Le travail tient sur une branche locale, dans l’ordre suivant :
 
 1. La préparation crée la branche de campagne, y committe le plan approuvé, puis les ADR acceptés.
-2. Le pilote confie chaque change à un agent `fury:developer` dans son worktree, trois au plus en même temps, tous sprints confondus. Il relit, contrôle et archive chaque change, qui arrive sur la branche de campagne en **un commit**. Il y corrige aussi les défauts constatés et la documentation devenue inexacte.
+2. Le pilote confie chaque change à un agent `fury:developer` dans son worktree, trois au plus en même temps, tous sprints confondus. Il fait relire chaque change par un second agent, le contrôle et l’archive. Le change arrive sur la branche de campagne en **un commit**. Le pilote y corrige aussi les défauts constatés et la documentation devenue inexacte.
 3. Quand tout est intégré, archivé et vérifié sur le poste, le pilote pousse une fois et ouvre **une seule pull request**, avec l’auto-correction et la fusion automatique.
 4. Après la fusion, il met à jour la branche par défaut locale, supprime les branches et worktrees de FURY et archive les sessions liées terminées. Ce qui demande un choix figure dans le compte rendu.
 
+Une réponse aux questions du compte rendu vaut accord : le pilote l’applique et la livre, sans redemander. Avec `delivery` à `local`, il la committe seulement.
+
 La CI tourne donc une fois par campagne, plus une fois par série de corrections qu’elle impose. En contrepartie, la branche par défaut ne bouge pas avant la fin, et la pull request est grosse : la lire commit par commit. Pour des livraisons plus petites, lancer plusieurs campagnes, l’une après l’autre.
+
+## Agents et relecture
+
+| Agent | Rôle |
+|---|---|
+| `fury:developer` | Réalise un change dans son worktree, relit son propre diff et rend un rapport au format fixe |
+| Relecteurs du projet, `.claude/agents/` | Relisent le diff du change selon les fichiers touchés. Ils connaissent les règles du dépôt |
+| `fury:reviewer` | Relit en lecture seule quand le projet n’a pas de relecteur pour ces fichiers. Relit aussi le plan d’une grande campagne à la préparation |
+
+Chaque change est relu avant son intégration, documentation comprise. L’auteur corrige les défauts réels, trois allers-retours au plus. Un change qui garde un défaut bloquant ou important est écarté. Le tableau de suivi nomme le relecteur de chaque change.
+La relecture consomme du quota d’agents, pas de minutes de CI.
+
+## Fiche du dépôt
+
+`docs/project/fury.md`, une page au plus, dit aux agents ce qui est propre au dépôt : contrôles ciblés et relecteurs par zone, skills du projet, commandes qui demandent une confirmation, pièges connus. Voir [le modèle](examples/fury.md).
+La préparation la crée ou la corrige sur la branche de campagne, et le pilote y ajoute ce que la campagne a appris. Elle part dans la pull request de la campagne. L’utilisateur peut la modifier à tout moment.
+
+Pour qu’un agent du projet serve de relecteur, il lui suffit d’une description qui dit quels fichiers il relit, et d’outils de lecture : `Read, Grep, Glob, Bash`.
 
 ## Portée de l’accord
 
@@ -47,8 +67,8 @@ Le manifeste se trouve dans `docs/project/sprints/campaigns/<nom>.json`, sans li
 | Action | Effet |
 |---|---|
 | `plan <manifeste>` | Contrôle le plan et affiche les vagues. Lecture seule. `tasks_total_open` donne le total puis le nombre de tâches ouvertes |
-| `resume <manifeste> [--suspend <change>]` | Relit le journal et indique les changes à réaliser (`ready`) et le nom de leur worktree (`worktrees`), s’il faut livrer (`to_deliver`), si c’est fait (`delivered`) et les changes écartés (`left_out`). `--suspend`, répétable, écarte un change bloqué pour toute la campagne, avec ceux qui en dépendent. Un change déjà intégré ne s’écarte qu’après l’annulation de son commit, si aucun change intégré n’en dépend |
-| `accept <manifeste> <change>` | Enregistre l’intégration d’un change donné dans `ready`, tâches toutes cochées |
+| `resume <manifeste> [--suspend <change>]` | Relit le journal et indique les changes à réaliser (`ready`) et le nom de leur worktree (`worktrees`), s’il faut livrer (`to_deliver`), si c’est fait (`delivered`), les changes écartés (`left_out`) et les relecteurs enregistrés (`reviewers`). `--suspend`, répétable, écarte un change bloqué pour toute la campagne, avec ceux qui en dépendent. Un change déjà intégré ne s’écarte qu’après l’annulation de son commit, si aucun change intégré n’en dépend |
+| `accept <manifeste> <change> --reviewer <agent>` | Enregistre l’intégration d’un change donné dans `ready`, tâches toutes cochées, et l’agent qui l’a relu. `--reviewer`, répétable, est obligatoire et refuse `fury:developer` |
 | `deliver <manifeste>` | Enregistre la fusion de la campagne, une fois tous ses changes intégrés ou écartés. Seulement avec `delivery` à `merge` |
 
 - Chaque change dispose de proposal.md et d’un tasks.md contenant des tâches Markdown cochables. Un change archivé est retrouvé dans `openspec/changes/archive/<date>-<change>/`. Un nom déjà archivé ne peut pas resservir.
@@ -80,7 +100,7 @@ python plugins/fury/test_fury.py
 
 ## Limites
 
-- `accept` et `deliver` enregistrent les déclarations du pilote. Le moteur ne prouve ni la réussite des tests, ni la fusion.
+- `accept` et `deliver` enregistrent les déclarations du pilote. Le moteur ne prouve ni la réussite des tests, ni la relecture, ni la fusion.
 - L’auto-correction appartient à l’application de bureau. Dans un terminal, le pilote attend la CI lui-même.
 - Les agents partagent le compte, les identifiants Git et les outils de la session. L’interdiction de pousser faite à `fury:developer` est une consigne, pas une barrière technique.
 - `authorized_files` ne supprime une confirmation que dans un dépôt dont les hooks le lisent. Si ces hooks ne surveillent pas l’écriture du manifeste par le shell, rien ne prouve que l’accord vient de l’utilisateur : la consigne de passer par l’outil d’édition n’est pas une barrière technique.
