@@ -19,7 +19,8 @@ Par où entrer, selon ce que vous voulez faire.
 | installer et utiliser {application} | [user/](user/README.md) |
 | compiler, tester, contribuer | [developer/](developer/README.md) |
 | comprendre l'architecture et les décisions | [architecture/](architecture/README.md) |
-| connaître l'état et les priorités du projet | [project/](project/README.md) |
+| savoir où va le projet et ce qui bloque | [feuille de route](project/governance/ROADMAP.md) |
+| suivre le projet : état, audits, historique | [project/](project/README.md) |
 
 {Ajouter ici, au plus, les trois ou quatre pages qu'un nouveau venu cherche en premier.}
 ```
@@ -85,7 +86,7 @@ réécrire ici.
 
 | Dossier | Contenu |
 |---|---|
-| [governance/](governance/README.md) | feuille de route, état de la documentation, autorité des documents |
+| [governance/](governance/README.md) | [feuille de route](governance/ROADMAP.md), état de la documentation, autorité des documents |
 | [audits/](audits/README.md) | relevés d'audit datés |
 
 ## Correspondance des anciens chemins

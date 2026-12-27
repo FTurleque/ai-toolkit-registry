@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feuilles de route</title>
+<meta name="claude:search" content="Feuilles de route des applications, une par onglet : étapes, avancement, prochaines actions, décisions attendues, risques. Les étapes livrées sont repliées et s'ouvrent d'un clic. Roadmap dépliable, présentée comme une ligne de métro.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--dim:light-dark(#555b63,#a7aeb8);--rule:light-dark(#d9dce1,#2c323b);--panel:light-dark(#f3f5f8,#181d25);--blue:light-dark(#0a5cff,#6b9dff);--red:light-dark(#d01f18,#ff7a73);--green:light-dark(#007d46,#3ccb86);--amber:light-dark(#8a5a00,#ffc53d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+header{padding-top:28px}h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 16px;font-weight:800}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav div{max-width:1080px;margin:auto;padding-inline:max(16px,4vw);display:flex;gap:2px;overflow-x:auto}
+nav a{flex:none;padding:12px 10px;min-height:44px;color:var(--dim);font-weight:600;text-decoration:none;border-bottom:4px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--blue)}
+main{padding-bottom:64px}main[hidden]{display:none}
+.date,.note,.note p{color:var(--dim);font-size:15px}
+h2{font-size:27px;line-height:1.15;margin:44px 0 14px;font-weight:800}h3{font-size:18px;margin:24px 0 8px}h4{font-size:17px;margin:26px 0 6px}
+a{color:var(--blue)}p,li{max-width:70ch}code{overflow-wrap:anywhere;font-size:.9em}
+section[data-n="En bref"] h2{margin-top:20px}section[data-n="En bref"] ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 32px}
+.line{list-style:none;margin:0;padding:0;--c:var(--dim)}
+.line li,.step{--c:var(--dim)}[data-s="Livré"]{--c:var(--green)!important}[data-s="En cours"]{--c:var(--blue)!important}[data-s="Bloqué"]{--c:var(--red)!important}[data-s="À décider"]{--c:var(--amber)!important}
+.line li{position:relative;padding-left:36px;max-width:none}
+.line li::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:6px;background:var(--c)}
+.line li:first-child::before{top:22px}.line li:last-child::before{bottom:calc(100% - 26px)}
+.line li::after{content:"";position:absolute;left:2px;top:14px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid var(--c)}
+.line a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.7fr) 150px;gap:2px 18px;align-items:baseline;padding:11px 0;color:inherit;text-decoration:none}
+.line a:hover b{text-decoration:underline}.line span{color:var(--dim)}.line em{font-style:normal;font-weight:600;color:var(--c)}
+.line u{grid-column:3;height:5px;background:var(--rule);text-decoration:none}.line s{display:block;height:5px;background:var(--c)}
+.scroll{overflow-x:auto}.dia{background:var(--panel);padding:16px}.dia svg{display:block;min-width:620px;height:auto;margin:auto}
+.btns{display:flex;gap:8px;flex-wrap:wrap}button{font:600 15px Figtree,system-ui,sans-serif;min-height:44px;padding:0 16px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:6px;cursor:pointer}
+.step{border-top:1px solid var(--rule)}.step:last-child{border-bottom:1px solid var(--rule)}
+summary{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:9px;height:9px;margin:0 5px;border:solid var(--c);border-width:0 3px 3px 0;transform:rotate(-45deg)}[open]>summary::before{transform:rotate(45deg)}
+summary b{flex:1;font-size:18px}summary i{flex:none;font-style:normal;font-weight:600;color:var(--c)}
+.step>div{padding:0 0 18px 31px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.todo{list-style:none;position:relative}.todo::before{content:"";position:absolute;left:-24px;top:5px;width:14px;height:14px;border:2px solid var(--dim);border-radius:3px}.todo.ok::before{background:var(--green);border-color:var(--green)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule)}th{color:var(--dim);font-size:14px}
+@media(max-width:640px){.line a{grid-template-columns:minmax(0,1fr)}.line u{grid-column:1;margin-top:4px}.step>div{padding-left:0}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--dim)}}
+</style></head><body>
+<header><h1>Feuilles de route</h1></header>
+<nav aria-label="Applications"><div>{{TABS}}</div></nav>
+{{APPS}}
+<script>{
+const mains=[...document.querySelectorAll('main')],tabs=[...document.querySelectorAll('nav a')];
+for(const c of document.querySelectorAll('.stack td')){c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent}
+const show=()=>{const h=location.hash.slice(1),app=mains.find(m=>h===m.id||h.startsWith(m.id+'-'))||mains[0];
+ mains.forEach(m=>m.hidden=m!==app);tabs.forEach(t=>{if(t.hash!=='#'+app.id)return t.removeAttribute('aria-current');t.setAttribute('aria-current','page');t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.clientWidth/2});
+ const el=h.includes('-')&&document.getElementById(h);if(el){el.open=true;el.scrollIntoView()}else scrollTo(0,0)};
+addEventListener('hashchange',show);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)b.closest('section').querySelectorAll('details').forEach(d=>d.open=!!b.dataset.o);
+ const a=e.target.closest('.line a');if(a&&a.hash===location.hash){e.preventDefault();show()}});
+show()}</script></body></html>

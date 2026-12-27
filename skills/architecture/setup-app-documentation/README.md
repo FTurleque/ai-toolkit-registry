@@ -27,10 +27,14 @@ mois plus tard, un second dossier d'ADR apparaît et les pages utilisateur citen
   et les relevés datés ne sont pas relus. Absent : signalé, rien n'est écrit.
 - **Une règle qui dure** : `.claude/rules/documentation.md` dit où ranger chaque nouveau fichier, ce
   qui est interdit, et comment déplacer une page sans casser ses citations.
+- **Une feuille de route lisible, au même endroit partout** : `docs/project/governance/ROADMAP.md`, dix
+  parties, chaque étape détaillée (pourquoi, fait, reste, terminée quand) et six états. Voir [resources/roadmap.md](resources/roadmap.md).
+- **Une page pour toutes les applications** : `resources/roadmap-page/build_page.py` réunit les feuilles de route de
+  plusieurs dépôts dans une page dépliable, avec un onglet par application.
 - **Un contrôle outillé** : `resources/check_docs.py` signale un fichier à la racine de `docs/`, un
   dossier de premier niveau imprévu, un lien relatif cassé, un `.md` non-ADR dans le registre, un `id`
   d'ADR différent du nom de fichier, une ADR restée dans `.archgate/adrs/`, une page absente de son
-  index, une page utilisateur qui cite `src/`, une commande de build ou un SHA.
+  index, une feuille de route absente, en double ou hors format, une page utilisateur qui cite `src/`, une commande de build ou un SHA.
 
 ## Installation
 

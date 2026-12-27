@@ -9,6 +9,18 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Modifié — `setup-app-documentation` 1.1.0, une feuille de route au même format partout
+
+Le skill fixe l'emplacement et le format de la feuille de route : `docs/project/governance/ROADMAP.md`, dix parties, dont les améliorations envisagées et les idées de fonctionnalités à la fin, un détail par étape (pourquoi, fait, reste, terminée quand), replié quand l'étape est livrée, six états. Les règles sont dans `resources/roadmap.md`, le gabarit dans `resources/templates/roadmap.md`.
+
+`resources/roadmap-page/` réunit les feuilles de route de plusieurs applications dans une page HTML : un onglet par application, étapes livrées repliées, schéma des dépendances.
+
+Le registre a sa propre feuille de route : `docs/project/governance/ROADMAP.md`.
+
+L'arborescence cible admet `project/sprints/`, `project/history/`, `developer/specifications/` et un `README.md` d'index dans `docs/architecture/adr/`.
+
+`check_docs.py` avertit d'une feuille de route absente, en double ou hors format. Un `README.md` dans le registre d'ADR n'est plus une erreur.
+
 ### Corrigé — FURY 0.7.1, ressources Docker libérées
 
 Chaque agent retire les conteneurs, volumes, réseaux et images d'essai qu'il a créés, même après un échec. Celles dont l'agent choisit le nom portent le préfixe `fury-<dépôt>-<campagne>-` : le pilote le cherche après chaque change et en fin de campagne. L'accord sur le plan couvre ce retrait. La préparation inscrit dans la fiche du dépôt comment arrêter chaque ressource sans rien laisser.

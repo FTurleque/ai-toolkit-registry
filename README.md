@@ -74,6 +74,10 @@ tiennent à jour par GitHub Actions : [docs/git-submodule-sync.md](docs/git-subm
 
 ---
 
+## Feuille de route
+
+Ce qui est livré, en cours et envisagé : [docs/project/governance/ROADMAP.md](docs/project/governance/ROADMAP.md).
+
 ## Études en cours
 
 [FURY — orchestration de sprints OpenSpec](docs/architecture/etudes/fury/) étudie la préparation groupée des décisions
@@ -98,7 +102,8 @@ ai-toolkit-registry/
 │   ├── install.md              comment consommer chaque type d'artefact
 │   ├── mesure-usage-skills.md  mesurer l'usage réel des skills (hook, OpenTelemetry)
 │   ├── git-submodule-sync.md   partager un dépôt ou un dossier par sous-module
-│   └── contributing.md         processus de contribution détaillé
+│   ├── contributing.md         processus de contribution détaillé
+│   └── project/governance/     feuille de route
 ├── hooks/                      hooks autonomes (<nom>/)
 ├── instructions/               gabarits de contexte projet (<nom>/)
 ├── mcp/                        configurations de serveurs MCP (<nom>/)

@@ -5,7 +5,7 @@ displayName: Mise en place de la documentation d'une application
 description: >-
   Met en place, organise et complète toute la documentation d'une application dans docs/ :
   arborescence par lecteur (user/, developer/, architecture/, project/), aiguillage docs/README.md,
-  index par dossier, migration des pages existantes par git mv avec table de correspondance, et
+  index par dossier, feuille de route au même format partout, migration des pages existantes par git mv avec table de correspondance, et
   installe la règle .claude/rules/documentation.md qui garde ce rangement. Délègue docs/architecture/
   au skill arc42-architecture (ADR au format Archgate dans docs/architecture/adr/). Vérifie si
   Archgate est installé pour le pointer sur ce registre, et si un superviseur de code est installé
@@ -14,7 +14,7 @@ description: >-
   mot « documentation » : « range les docs », « mets de l'ordre dans docs/ », « on a deux dossiers
   d'ADR », « prépare la doc du projet », « où mettre ce fichier », ou un docs/ en vrac. Audite et
   propose un plan d'abord ; n'écrit et ne déplace qu'après validation explicite.
-version: 1.0.0
+version: 1.1.0
 status: experimental
 category: architecture
 tags:
@@ -54,6 +54,9 @@ divergent, et l'historique du projet finit par noyer la documentation active. Le
 |---|---|
 | `resources/layout.md` | toujours : arborescence, table « lecteur → emplacement », dossiers facultatifs, anciens emplacements |
 | `resources/tooling.md` | toujours en phase 1 (détection), puis en phase 2 pour configurer Archgate et le superviseur |
+| `resources/roadmap.md` | dès que la feuille de route est à écrire, à auditer ou à mettre à jour |
+| `resources/roadmap-page/` | sur demande, pour réunir les feuilles de route de plusieurs applications dans une page |
+| `resources/templates/roadmap.md` | phase 2, pour écrire `docs/project/governance/ROADMAP.md` |
 | `resources/templates/indexes.md` | phase 2, pour écrire `docs/README.md` et les index de dossier |
 | `resources/templates/rule-documentation.md` | phase 2, règle à installer dans `<application>/.claude/rules/` |
 | `resources/check_docs.py` | phase 1 (état initial) et phase 3 (vérification) |
@@ -93,6 +96,9 @@ ou toute approbation claire). Une description, un contexte ou le silence ne vale
 Si l'utilisateur ne demande qu'un audit (« audite la doc », « dis-moi ce qui ne va pas »), s'arrêter
 au rapport de phase 1.
 
+Une demande qui ne porte que sur la feuille de route (« écris la roadmap », « la roadmap est
+incompréhensible ») suit `resources/roadmap.md` seul, sans dérouler le rangement de `docs/`.
+
 Une demande ponctuelle (« où ranger ce fichier ? ») dans un dépôt déjà organisé n'est pas une mise en
 place : répondre avec la table « lecteur → emplacement » et la règle installée, sans dérouler les phases.
 
@@ -113,7 +119,9 @@ place : répondre avec la table « lecteur → emplacement » et la règle insta
    de règles) ; superviseur de code (plugin, hook global ou projet, `supervisor.config.json`) ;
    skill `arc42-architecture`.
 5. **État initial** : `check_docs.py --root .` s'il y a déjà un `docs/`.
-6. **Rapport**, au format ci-dessous, puis arrêt.
+6. **Feuille de route** (`resources/roadmap.md`) : où sont l'état et la suite du projet aujourd'hui
+   (roadmaps, backlogs, sprints, audits, changements OpenSpec), et quel outil vérifie ces fichiers.
+7. **Rapport**, au format ci-dessous, puis arrêt.
 
 ### Rapport d'audit
 
@@ -173,16 +181,18 @@ Dans cet ordre :
 5. **Index** : `docs/README.md` (aiguillage seul), puis un `README.md` par dossier qui contient des
    pages (`resources/templates/indexes.md`). Une page citée existe ; une page à écrire est listée
    sans lien.
-6. **Archgate**, s'il est installé : configuration de `resources/tooling.md` (`paths.adrs`, `lint/`,
+6. **Feuille de route** : `docs/project/governance/ROADMAP.md` depuis `resources/templates/roadmap.md`,
+   selon `resources/roadmap.md`, et ses liens depuis le `README.md` racine et `docs/README.md`.
+7. **Archgate**, s'il est installé : configuration de `resources/tooling.md` (`paths.adrs`, `lint/`,
    `.gitignore`, déplacement des ADR de `.archgate/adrs/`, contrôle du nombre d'ADR et de règles).
    Absent : rien sous `.archgate/`.
-7. **Superviseur**, s'il est installé : `.claude/supervisor.config.json` (`log_subdir`,
+8. **Superviseur**, s'il est installé : `.claude/supervisor.config.json` (`log_subdir`,
    `quiet_paths`), fusionné avec l'existant. Absent : rien.
-8. **Règle** `<application>/.claude/rules/documentation.md` depuis
+9. **Règle** `<application>/.claude/rules/documentation.md` depuis
    `resources/templates/rule-documentation.md` : garder les blocs des outils configurés, retirer les
    autres et les dossiers facultatifs non créés. Fichier déjà présent : comparer, proposer une
    fusion, ne pas écraser.
-9. **Référencer** : une ligne dans le `CLAUDE.md` de l'application (ou `.claude/CLAUDE.md`) qui
+10. **Référencer** : une ligne dans le `CLAUDE.md` de l'application (ou `.claude/CLAUDE.md`) qui
    renvoie à `docs/README.md` et à la règle, et un lien vers `docs/README.md` depuis le `README.md`
    racine. Sans `CLAUDE.md`, sa création figure au plan de la phase 1 (un fichier court : ces deux
    renvois) et ne se fait que validée.
@@ -201,7 +211,7 @@ Ne rien commiter sauf demande explicite.
   emplacement » des `References` d'une ADR convertie.
 - Archgate configuré : `archgate adr list` liste les identifiants d'avant la migration **plus** ceux
   des ADR converties, exactement ceux du plan ; `archgate check --output json` n'a pas
-  d'`unparsedAdrs`, et le `total` des règles n'a pas baissé. `total: 0` ne prouve rien : il signifie
+  d'`unparsedAdrs` autre que `README.md`, et le `total` des règles n'a pas baissé. `total: 0` ne prouve rien : il signifie
   qu'aucune règle n'a été exécutée. `check` génère `docs/architecture/rules.d.ts`, ignoré par Git :
   c'est attendu.
 - Superviseur configuré : `.claude/supervisor.config.json` est un JSON valide ; ne pas créer le

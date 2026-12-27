@@ -23,17 +23,20 @@ docs/
     release-notes/     RELEASE_NOTES_<version>.md
   developer/           construire, modifier, étendre l'application
     reference/         contrats machine (OpenAPI, contrats de ports, modèle de domaine, surfaces publiques)
+    specifications/    fiches fonctionnelles, une par capacité
   architecture/        dossier arc42 (skill arc42-architecture)
     arc42/             12 sections
-    adr/               registre unique des ADR, format Archgate, rien d'autre que des ADR
+    adr/               registre unique des ADR, format Archgate ; seul autre `.md` admis : l'index README.md
     diagrams/ quality/ risks/
   project/             piloter et auditer le projet
-    governance/        feuille de route, état de la documentation, autorité des documents
+    governance/        ROADMAP.md (feuille de route), STATUS.md (état détaillé), autorité des documents
     roadmap/           <jalon>_EXECUTION.md
     validation/        VALIDATION_<jalon>.md, qualification de release
+    sprints/           campagnes et tableaux de suivi (écrits par FURY)
     audits/            un relevé par date
     product/           cadrage produit
     research/          études et expériences
+    history/           documents remplacés, ADR archivés
     rapport-supervisor/  dossier local du superviseur de code, non versionné (si superviseur)
 ```
 
@@ -42,8 +45,9 @@ Règles de structure :
 - `docs/README.md` est le **seul** fichier à la racine de `docs/`.
 - `user/`, `developer/`, `architecture/`, `project/` sont les **seuls** dossiers de premier niveau.
   En ajouter un est une décision de structure : la demander.
-- Chaque dossier qui contient des pages a un `README.md` qui les indexe, sauf `architecture/adr/`
-  (Archgate lirait l'index comme un ADR : l'index des décisions est `arc42/09-decisions.md`).
+- Chaque dossier qui contient des pages a un `README.md` qui les indexe, sauf `architecture/adr/`,
+  où il est facultatif : l'index des décisions est `arc42/09-decisions.md`, et Archgate signale un
+  `README.md` du registre dans `unparsedAdrs`.
 
 ## Où ranger un fichier
 
@@ -53,13 +57,17 @@ Règles de structure :
 | savoir ce qui change dans une version | `docs/user/release-notes/` |
 | compiler, tester, qualifier, comprendre un module | `docs/developer/` |
 | lire un contrat machine (OpenAPI, port, modèle, surfaces publiques) | `docs/developer/reference/` |
+| connaître le comportement attendu d'une capacité | `docs/developer/specifications/` |
 | appeler l'API de l'application, guide en prose (le produit **est** une API) | `docs/user/` ; le contrat lui-même reste dans `docs/developer/reference/` |
 | comprendre l'architecture d'ensemble, un scénario qualité, un risque | `docs/architecture/` |
 | retrouver ou écrire une décision structurante | `docs/architecture/adr/` |
-| connaître l'état, les priorités, l'autorité d'un document | `docs/project/governance/` |
+| savoir où va le projet et ce qui bloque | `docs/project/governance/ROADMAP.md`, format dans `roadmap.md` |
+| connaître l'état détaillé, l'autorité d'un document | `docs/project/governance/` |
 | lire le plan d'un jalon | `docs/project/roadmap/` |
 | lire la preuve d'un jalon ou d'une release | `docs/project/validation/` |
+| suivre une campagne de sprints | `docs/project/sprints/` |
 | lire un audit daté | `docs/project/audits/` |
+| retrouver un document remplacé | `docs/project/history/` |
 
 Une page **mixte** (mode d'emploi et fonctionnement interne) se coupe en deux : `user/` dit comment
 s'en servir, `developer/` comment c'est construit.
@@ -78,11 +86,13 @@ Un dossier vide n'aide personne et Git ne le suit pas.
 | `user/release-notes/` | l'application publie des versions |
 | `developer/reference/` et ses sous-dossiers (`openapi/`, `contracts/`, `domain/`) | le dépôt expose un contrat machine |
 | `project/roadmap/`, `project/validation/` | le projet fonctionne par jalons |
+| `developer/specifications/` | le projet tient des fiches fonctionnelles hors d'OpenSpec |
+| `project/sprints/`, `project/history/` | une campagne, un document remplacé existe |
 | `project/audits/`, `project/product/`, `project/research/` | un audit, un cadrage ou une étude existe |
 | `project/rapport-supervisor/` | jamais à la main : le superviseur le crée et l'ignore lui-même |
 
 Les quatre dossiers de premier niveau et `docs/README.md` sont toujours créés, avec leur
-`README.md` d'index.
+`README.md` d'index, ainsi que `project/governance/ROADMAP.md`.
 
 ## Ce qui reste hors de `docs/`
 
@@ -112,6 +122,9 @@ fichiers ; notes de version `RELEASE_NOTES_<version>.md`.
 | `docs/openapi/`, `docs/api/`, `docs/reference/`, `docs/contracts/`, `docs/domain/` | `docs/developer/reference/` |
 | `docs/release/`, `docs/releases/` | `docs/user/release-notes/` |
 | `docs/governance/`, `docs/roadmap/`, `docs/validation/` | `docs/project/<même nom>/` |
+| `docs/ROADMAP.md`, `ROADMAP.md`, `docs/backlog/` | `docs/project/governance/ROADMAP.md` ; le backlog détaillé dans `docs/project/roadmap/` |
+| `docs/specifications/` | `docs/developer/specifications/` |
+| `docs/sprints/` | `docs/project/sprints/` |
 | `docs/audit/`, `docs/audits/` | `docs/project/audits/` |
 | `docs/product/`, `docs/research/` | `docs/project/<même nom>/` |
 | `docs/rapport-supervisor/` | `docs/project/rapport-supervisor/` (réglage du superviseur, pas un déplacement de fichiers) |
