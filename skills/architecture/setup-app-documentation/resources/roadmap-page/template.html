@@ -46,7 +46,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 {{APPS}}
 <script>{
 const mains=[...document.querySelectorAll('main')],tabs=[...document.querySelectorAll('nav a')];
-for(const c of document.querySelectorAll('.stack td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent;
+for(const c of document.querySelectorAll('.stack td')){c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent}
 const show=()=>{const h=location.hash.slice(1),app=mains.find(m=>h===m.id||h.startsWith(m.id+'-'))||mains[0];
  mains.forEach(m=>m.hidden=m!==app);tabs.forEach(t=>{if(t.hash!=='#'+app.id)return t.removeAttribute('aria-current');t.setAttribute('aria-current','page');t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.clientWidth/2});
  const el=h.includes('-')&&document.getElementById(h);if(el){el.open=true;el.scrollIntoView()}else scrollTo(0,0)};

@@ -4,11 +4,13 @@
 Chaque application a un onglet ; ses étapes livrées sont repliées et s'ouvrent d'un clic. La page se
 calcule depuis les fichiers `docs/project/governance/ROADMAP.md`, qui restent la référence.
 
-    python build_page.py --out page/index.html --mermaid mermaid.min.js minos=../minos jarvis=../jarvis@develop
+    python build_page.py --diagrams minos=../minos jarvis=../jarvis@develop
+
+La page est écrite dans `feuilles-de-route.html`, dans le répertoire de travail.
 
 `@branche` désigne la branche distante vers laquelle pointent les liens (`main` par défaut).
-Prérequis : `pip install markdown` ; pour les schémas, Node.js, Playwright et `mermaid.min.js`.
-Sans `--mermaid`, la page est produite sans schéma, et le script le signale.
+Prérequis : `pip install markdown` ; pour les schémas, Node.js et `npm install mermaid playwright`.
+Sans `--diagrams`, la page est produite sans schéma, et le script le signale.
 """
 import argparse
 import html
@@ -23,6 +25,7 @@ import markdown
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FOLDER = "docs/project/governance"
+OUTPUT = "feuilles-de-route.html"
 DELIVERED = "Livré"
 DETAILS = re.compile(r"<details>\n<summary><strong>(.*?)</strong></summary>")
 LINK = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)")
@@ -50,10 +53,11 @@ class Application:
 
     def slug(self):
         remote = self.git("remote", "get-url", "origin").stdout.strip()
-        match = re.search(r"([^/:\s]+/[^/\s]+?)(?:\.git)?/?$", remote)
-        if not match:
+        parts = remote.rstrip("/").replace(":", "/").split("/")
+        if len(parts) < 2:
             raise RoadmapError("%s : dépôt distant illisible" % self.name)
-        return match[1]
+        owner, name = parts[-2:]
+        return "%s/%s" % (owner, name[:-4] if name.endswith(".git") else name)
 
     def has(self, path):
         return self.git("cat-file", "-e", "origin/%s:%s" % (self.branch, path)).returncode == 0
@@ -131,7 +135,7 @@ def overview_html(body, app, diagram):
 def application_html(app, text, diagram):
     """Titre de l'onglet et contenu d'une application."""
     head, *parts = re.split(r"(?m)^## ", text)
-    title = re.search(r"^# .*? — (.+)$", head, re.M)
+    title = head.lstrip().split("\n", 1)[0].partition(" — ")[2]
     if not title or not parts:
         raise RoadmapError("%s : titre « Feuille de route — … » ou parties absents" % app)
     out = ['<p class="date">%s</p>' % html.escape(head.strip().splitlines()[-1])]
@@ -144,10 +148,10 @@ def application_html(app, text, diagram):
         else:
             inner = to_html(body)
         out.append('<section data-n="%s"><h2>%s</h2>%s</section>' % (html.escape(name), html.escape(name), inner))
-    return title[1], '<main id="%s">%s</main>' % (app, "".join(out))
+    return title, '<main id="%s">%s</main>' % (app, "".join(out))
 
 
-def render_diagrams(texts, library):
+def render_diagrams(texts):
     """SVG de la vue d'ensemble de chaque application, par nom d'application."""
     with tempfile.TemporaryDirectory() as folder:
         for app, text in texts.items():
@@ -155,7 +159,7 @@ def render_diagrams(texts, library):
             if match:
                 with open(os.path.join(folder, app + ".mmd"), "w", encoding="utf-8") as target:
                     target.write(match[1])
-        subprocess.run(["node", os.path.join(HERE, "render_diagrams.js"), library, folder], check=True)
+        subprocess.run(["node", os.path.join(HERE, "render_diagrams.mjs"), folder], check=True)
         diagrams = {}
         for file in os.listdir(folder):
             if file.endswith(".svg"):
@@ -180,25 +184,23 @@ def page_html(built):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("apps", nargs="+", metavar="nom=chemin[@branche]", help="application à afficher, dans l'ordre des onglets")
-    parser.add_argument("--out", required=True, help="fichier HTML à écrire")
-    parser.add_argument("--mermaid", help="chemin de mermaid.min.js, pour les schémas")
+    parser.add_argument("--diagrams", action="store_true", help="ajoute les schémas (Node.js, mermaid et playwright)")
     args = parser.parse_args(argv)
     try:
         apps = [Application(spec) for spec in args.apps]
         texts = {app.name: absolute_links(app.roadmap(), app.slug(), app.branch, app.has) for app in apps}
-        if args.mermaid:
-            diagrams = render_diagrams(texts, args.mermaid)
+        if args.diagrams:
+            diagrams = render_diagrams(texts)
         else:
             diagrams = {}
-            print("Schémas absents : --mermaid n'est pas fourni.", file=sys.stderr)
+            print("Schémas absents : --diagrams n'est pas demandé.", file=sys.stderr)
         built = [(name, *application_html(name, text, diagrams.get(name))) for name, text in texts.items()]
     except (RoadmapError, OSError, subprocess.CalledProcessError) as error:
         print("ERREUR  %s" % error, file=sys.stderr)
         return 1
-    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as target:
+    with open(OUTPUT, "w", encoding="utf-8") as target:
         target.write(page_html(built))
-    print("%s : %d application(s)" % (args.out, len(built)))
+    print("%s : %d application(s)" % (OUTPUT, len(built)))
     return 0
 
 

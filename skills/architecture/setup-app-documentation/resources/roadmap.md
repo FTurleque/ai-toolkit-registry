@@ -92,14 +92,16 @@ référence : la page se régénère après chaque changement, elle ne se modifi
 
 ```bash
 pip install markdown
-python build_page.py --out page/index.html --mermaid chemin/mermaid.min.js \
-  minos=../minos jarvis=../jarvis@develop
+npm install mermaid playwright
+python build_page.py --diagrams minos=../minos jarvis=../jarvis@develop
 ```
 
 - `nom=chemin[@branche]` : le nom sert d'ancre, l'ordre est celui des onglets. Les liens mènent au dépôt
   GitHub, sur la branche donnée (`main` par défaut). Un fichier absent de cette branche devient un simple
   texte : faire `git fetch` avant de générer.
-- Les schémas demandent Node.js, Playwright et `mermaid.min.js`. Sans `--mermaid`, la page se fait sans eux.
+- La page est écrite dans `feuilles-de-route.html`, dans le répertoire de travail.
+- Les schémas demandent Node.js, Playwright avec son Chromium et Mermaid, installés dans le répertoire de
+  travail. Sans `--diagrams`, la page se fait sans eux.
 - Une étape sans état ou une vue d'ensemble mal formée arrête la génération, avec le nom de l'application.
 - La page charge la police Figtree depuis Google Fonts, et reste lisible sans réseau.
 - Publier la page dans un artefact privé. Garder le même artefact d'une génération à l'autre.

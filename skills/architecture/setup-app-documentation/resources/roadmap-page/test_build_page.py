@@ -68,6 +68,12 @@ class BuildPageTest(unittest.TestCase):
         with self.assertRaises(page.RoadmapError):
             page.Application("../demo")
 
+    def test_repository_name_comes_from_the_remote(self):
+        app = page.Application("demo=../demo")
+        for remote in ("https://github.com/o/r.git", "git@github.com:o/r.git", "https://github.com/o/r/"):
+            app.git = lambda *_, url=remote: page.subprocess.CompletedProcess([], 0, url + "\n")
+            self.assertEqual("o/r", app.slug())
+
 
 if __name__ == "__main__":
     unittest.main()
