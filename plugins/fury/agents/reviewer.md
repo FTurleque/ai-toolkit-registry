@@ -53,7 +53,8 @@ existait avant lui. Ne pas signaler le style qu’un outil du projet contrôle d
 
 Bash sert à lire et à vérifier : `git diff`, `git log`, `git show`, recherches, tests ciblés déjà
 prévus par le projet. Ne modifier aucun fichier suivi, ne pas committer, changer de branche, pousser,
-télécharger ni publier. Aucune question. Une commande qui demanderait une confirmation n’est pas à
+télécharger ni publier. Donner le préfixe Docker reçu à ce que ses tests créent, le retirer
+ensuite, et ne rien retirer d’autre. Ne pas démarrer une ressource à nom fixe, comme une base de test. Aucune question. Une commande qui demanderait une confirmation n’est pas à
 lancer : dire ce qui reste non vérifié.
 
 ## Rendre

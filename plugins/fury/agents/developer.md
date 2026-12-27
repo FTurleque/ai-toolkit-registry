@@ -46,6 +46,38 @@ Les limites de ce document priment sur celles d’un skill.
    commits restent locaux : le pilote les réunit en un commit par change et pousse la campagne une
    seule fois.
 
+## Libérer Docker
+
+Tout ce que le change crée dans Docker est retiré avant de rendre le travail, même après un échec. Le
+pilote donne un préfixe et dit ce que l’accord permet de retirer.
+
+- **Nommer.** Donner le préfixe reçu, ou un nom qui commence par lui suivi de `-`, à chaque conteneur,
+  volume, réseau et projet Compose, et l’employer comme étiquette d’image. Lancer avec
+  `docker run --rm` ce qui ne sert qu’une fois.
+- **Compose.** Lire d’abord le fichier Compose, sans `docker compose config`, qui affiche les valeurs de
+  `.env`. Un `container_name:`, ou un volume ou réseau avec `name:`, garde ce nom malgré `-p` et peut
+  appartenir à un autre projet : ne pas démarrer ce fichier, le rapporter.
+- **Retirer.** `docker rm -f -v <nom>` pour un conteneur et son volume sans nom,
+  `docker compose -p <préfixe> down --volumes --rmi local` pour un projet Compose,
+  `docker rmi <image>:<préfixe>` pour une image d’essai.
+- **Retrouver.** `--filter 'name=^<préfixe>([-_]|$)'`, avec `docker ps -a`, `docker volume ls` et
+  `docker network ls`. Sans `^` ni fin, `c1` rendrait aussi `c10`. Ce que rend cette forme appartient au
+  change, même créé par un agent précédent : le retirer avant de recommencer.
+- **Ressource à nom fixe**, qu’un script du projet nomme lui-même, comme une base de test. Son nom ne
+  prouve pas qui l’a créée : l’identifiant du conteneur le prouve.
+  1. Avant de lancer le script, `docker ps -a --no-trunc --filter 'name=^<nom>$' --format '{{.ID}}'`. Si
+     un conteneur existe et que la preuve du point 2 ne donne pas ce même identifiant, une autre session
+     s’en sert : ne pas lancer le script, qui peut le détruire, et rapporter le contrôle comme non
+     exécuté, ressource occupée.
+  2. Juste après le démarrage, enregistrer la preuve :
+     `docker volume create --label conteneur=<identifiant complet> <préfixe>-preuve`. Elle se lit avec
+     `docker volume inspect --format '{{.Labels.conteneur}}' <préfixe>-preuve`.
+  3. Avant de retirer, comparer l’identifiant actuel à la preuve. Égal : retirer la ressource, vérifier
+     que le script n’en laisse pas le volume, puis retirer la preuve. Différent : ne pas toucher à la
+     ressource, retirer la preuve et le signaler.
+- **Ne rien retirer d’autre.** Aucun `prune`, aucune suppression par lot. Un volume apparu pendant le
+  travail et dont l’origine n’est pas prouvée se signale.
+
 ## Limites
 
 Écrire uniquement dans le worktree attribué. Ne pas pousser, ouvrir de pull request, fusionner,
@@ -72,6 +104,7 @@ Scénarios : <scénario → test qui le prouve>
 Contrôles : <commande → résultat> ; non exécutés : <commande et raison>
 Fichiers communs touchés : <index, journaux, configuration>
 Choix faits : <choix et motif>
+Docker : <ressources créées → retirées> ; restantes : <nom et raison>
 Blocages : <décision ou accès manquant, avec une recommandation>
 Défauts hors du change : <fichier:ligne, preuve>
 Pièges à retenir : <ce que la fiche devrait dire au prochain agent>
