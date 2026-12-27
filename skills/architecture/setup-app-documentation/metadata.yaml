@@ -27,7 +27,7 @@ compatibility:
   - claude-code
 requires:
   - git
-  - python>=3.8 (facultatif, pour check_docs.py)
+  - python>=3.8 (facultatif, pour check_docs.py et la page des feuilles de route)
 authors:
   - Fabrice Turleque
 license: MIT

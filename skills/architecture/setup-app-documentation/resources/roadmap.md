@@ -82,3 +82,26 @@ Une étape qui contient plusieurs chantiers donne une sous-partie `####` à chac
 
 `STATUS.md` reste facultatif. S'il existe, il porte les preuves et les mesures ; la feuille de route y
 renvoie et ne les recopie pas.
+
+## Une page pour toutes les applications
+
+`roadmap-page/build_page.py` réunit les feuilles de route de plusieurs dépôts dans un seul fichier HTML :
+un onglet par application, l'avancement en ligne de métro, le schéma, et les étapes livrées repliées. Elle
+sert là où le Markdown ne replie pas les blocs `<details>`. Les fichiers `ROADMAP.md` restent la
+référence : la page se régénère après chaque changement, elle ne se modifie pas à la main.
+
+```bash
+pip install markdown
+python build_page.py --out page/index.html --mermaid chemin/mermaid.min.js \
+  minos=../minos jarvis=../jarvis@develop
+```
+
+- `nom=chemin[@branche]` : le nom sert d'ancre, l'ordre est celui des onglets. Les liens mènent au dépôt
+  GitHub, sur la branche donnée (`main` par défaut). Un fichier absent de cette branche devient un simple
+  texte : faire `git fetch` avant de générer.
+- Les schémas demandent Node.js, Playwright et `mermaid.min.js`. Sans `--mermaid`, la page se fait sans eux.
+- Une étape sans état ou une vue d'ensemble mal formée arrête la génération, avec le nom de l'application.
+- La page charge la police Figtree depuis Google Fonts, et reste lisible sans réseau.
+- Publier la page dans un artefact privé. Garder le même artefact d'une génération à l'autre.
+
+Tests : `python -m unittest discover -s roadmap-page`.

@@ -55,6 +55,7 @@ divergent, et l'historique du projet finit par noyer la documentation active. Le
 | `resources/layout.md` | toujours : arborescence, table « lecteur → emplacement », dossiers facultatifs, anciens emplacements |
 | `resources/tooling.md` | toujours en phase 1 (détection), puis en phase 2 pour configurer Archgate et le superviseur |
 | `resources/roadmap.md` | dès que la feuille de route est à écrire, à auditer ou à mettre à jour |
+| `resources/roadmap-page/` | sur demande, pour réunir les feuilles de route de plusieurs applications dans une page |
 | `resources/templates/roadmap.md` | phase 2, pour écrire `docs/project/governance/ROADMAP.md` |
 | `resources/templates/indexes.md` | phase 2, pour écrire `docs/README.md` et les index de dossier |
 | `resources/templates/rule-documentation.md` | phase 2, règle à installer dans `<application>/.claude/rules/` |
