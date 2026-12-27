@@ -24,7 +24,7 @@ Sans le skill, « vérifie les ADR » se résume souvent à lancer une commande 
 cp -r skills/architecture/adr-policy skills/architecture/adr-check ~/.claude/skills/
 ```
 
-Le dossier `adr-policy` est **obligatoire** et doit être installé à côté. Sous Windows, `~` est `%USERPROFILE%`. Voir [docs/install.md](../../../docs/install.md).
+Le dossier `adr-policy` est **obligatoire** et doit être installé à côté. Sous Windows, `~` est `%USERPROFILE%`. Voir [docs/user/install.md](../../../docs/user/install.md).
 
 Prérequis facultatifs : `git` (sélection par diff), CLI `archgate` (règles), l'outil de build du projet (tests), Python 3.8+ (liens et index). Ce qui manque est signalé comme « non exécuté » ; rien n'est installé.
 

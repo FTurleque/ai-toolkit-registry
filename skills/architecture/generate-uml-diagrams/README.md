@@ -49,7 +49,7 @@ python tools/install_skill.py install generate-uml-diagrams
 ```
 
 L'installateur copie le dossier dans `~/.claude/skills/` (sous Windows, `~` est `%USERPROFILE%`).
-Voir [docs/install.md](../../../docs/install.md). Python 3.8+ n'est nécessaire que pour le contrôle
+Voir [docs/user/install.md](../../../docs/user/install.md). Python 3.8+ n'est nécessaire que pour le contrôle
 de syntaxe.
 
 ## Usage

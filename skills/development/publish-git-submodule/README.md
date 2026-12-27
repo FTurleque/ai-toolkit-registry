@@ -18,7 +18,7 @@ souvent en copies qui divergent. Avec ce skill :
 
 L'autre moitié, côté dépôt destinataire, est le skill
 [`install-git-submodule`](../install-git-submodule/README.md). Vue d'ensemble des deux :
-[docs/git-submodule-sync.md](../../../docs/git-submodule-sync.md).
+[docs/user/git-submodule-sync.md](../../../docs/user/git-submodule-sync.md).
 
 ## Installation
 
@@ -37,7 +37,7 @@ python tools/install_skill.py check git-submodule-common publish-git-submodule i
 
 Le dossier `git-submodule-common` est **obligatoire** et s'installe à côté : il porte le module que
 les scripts importent. L'installateur copie chaque dossier entier, sauvegarde une installation
-antérieure modifiée, et `check` dit si la copie globale correspond au dépôt. Voir [docs/install.md](../../../docs/install.md).
+antérieure modifiée, et `check` dit si la copie globale correspond au dépôt. Voir [docs/user/install.md](../../../docs/user/install.md).
 
 Prérequis : `git` avec `git subtree`, Python 3.8+. `gh` est utile pour poser le secret et lire les
 exécutions, pas obligatoire.

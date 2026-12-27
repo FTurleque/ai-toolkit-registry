@@ -27,7 +27,7 @@ python tools/install_skill.py install git-submodule-common publish-git-submodule
 | Claude Code, portée utilisateur | `~/.claude/skills/git-submodule-common/` | oui (Windows 10) : scripts des deux skills lancés depuis `~/.claude/skills/` |
 | Claude Code, portée projet | `<projet>/.claude/skills/git-submodule-common/` | non vérifié |
 
-Voir [docs/git-submodule-sync.md](../../../docs/git-submodule-sync.md) pour l'usage des deux skills.
+Voir [docs/user/git-submodule-sync.md](../../../docs/user/git-submodule-sync.md) pour l'usage des deux skills.
 
 Exemple : [examples/shared-module.md](examples/shared-module.md).
 

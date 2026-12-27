@@ -1,7 +1,7 @@
 # 7. Vue de déploiement
 
 > **Version** : 1.0.0  
-> **LastUpdate** : 2026-12-18  
+> **LastUpdate** : 2026-12-27  
 > **But** : Décrire où le registre est hébergé, où ses contrôles s'exécutent et où ses artefacts sont consommés.
 
 ## 7.1 Environnements
@@ -71,7 +71,7 @@ l'installation d'un plugin par la marketplace contacte GitHub.
 | **Procédure** | Pull request, CI verte, fusion. Les consommateurs récupèrent la nouvelle version en réinstallant |
 | **Interruption de service** | Aucune : il n'y a pas de service |
 | **Rollback** | Revert Git côté dépôt. Côté consommateur, réinstaller la version voulue |
-| **Migration de données réversible ?** | Non applicable : aucune donnée métier. Renommer un artefact publié suit les règles de [docs/conventions.md](../../conventions.md) (`replaces`, changelog, version majeure si l'installation casse) |
+| **Migration de données réversible ?** | Non applicable : aucune donnée métier. Renommer un artefact publié suit les règles de [docs/developer/conventions.md](../../developer/conventions.md) (`replaces`, changelog, version majeure si l'installation casse) |
 
 ### Traçabilité
 

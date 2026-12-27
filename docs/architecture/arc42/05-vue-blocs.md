@@ -1,7 +1,7 @@
 # 5. Vue des blocs de construction
 
 > **Version** : 1.0.0  
-> **LastUpdate** : 2026-12-18  
+> **LastUpdate** : 2026-12-27  
 > **But** : Décrire la structure statique du registre, de ses blocs de premier niveau à son outillage.
 
 ## 5.1 Vue d'ensemble
@@ -14,7 +14,7 @@ ai-toolkit-registry/
 ├── .github/          → gabarits d'issues et de pull request, workflow CI
 ├── agents/           → sous-agents autonomes
 ├── commands/         → commandes slash
-├── docs/             → documentation du dépôt, dont architecture/ (arc42 et ADR)
+├── docs/             → documentation par lecteur : user/, developer/, architecture/ (arc42 et ADR), project/
 ├── hooks/            → hooks autonomes
 ├── instructions/     → gabarits de contexte projet
 ├── mcp/              → configurations de serveurs MCP

@@ -38,7 +38,7 @@ améliorations » déclenche mieux que « Revue de code ».
 | claude.ai | téléverser le dossier dans les skills du compte ou du projet |
 | API / Agent SDK | pointer le chemin du dossier dans la configuration de l'agent |
 
-Voir [docs/install.md](../docs/install.md) pour les commandes exactes.
+Voir [docs/user/install.md](../docs/user/install.md) pour les commandes exactes.
 
 ## Ajouter une skill
 
@@ -47,4 +47,4 @@ Voir [docs/install.md](../docs/install.md) pour les commandes exactes.
    validateur le vérifie.
 3. Rédiger les instructions, ajouter un exemple réel.
 4. `python tools/validate.py && python tools/generate_index.py`
-5. Mettre à jour `CHANGELOG.md` et la matrice de [docs/surfaces.md](../docs/surfaces.md).
+5. Mettre à jour `CHANGELOG.md` et la matrice de [docs/user/surfaces.md](../docs/user/surfaces.md).

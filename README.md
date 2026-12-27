@@ -40,7 +40,7 @@ c'est la façon dont il s'exécute.
 
 Ce registre cible Claude et ses surfaces : Claude Code, l'application de bureau, claude.ai et
 l'API. Chaque artefact déclare les surfaces sur lesquelles il fonctionne dans son champ
-`compatibility`. La matrice et les règles sont dans [docs/surfaces.md](docs/surfaces.md).
+`compatibility`. La matrice et les règles sont dans [docs/user/surfaces.md](docs/user/surfaces.md).
 
 Ce registre est un **toolkit**, pas un cadre de gouvernance. Il ne contient que des artefacts
 transverses, réutilisables par plusieurs projets. La configuration IA propre à une application (son
@@ -67,20 +67,22 @@ python tools/install_skill.py check git-submodule-common publish-git-submodule i
 ```
 
 Les autres types se copient à la main, chacun à son emplacement. La procédure complète, type par
-type et surface par surface, est dans [docs/install.md](docs/install.md).
+type et surface par surface, est dans [docs/user/install.md](docs/user/install.md).
 
 Ces skills-là partagent un dépôt ou un dossier entre plusieurs dépôts par sous-module, et le
-tiennent à jour par GitHub Actions : [docs/git-submodule-sync.md](docs/git-submodule-sync.md).
+tiennent à jour par GitHub Actions : [docs/user/git-submodule-sync.md](docs/user/git-submodule-sync.md).
 
 ---
 
-## Feuille de route
+## Documentation et feuille de route
+
+Toute la documentation : [docs/README.md](docs/README.md).
 
 Ce qui est livré, en cours et envisagé : [docs/project/governance/ROADMAP.md](docs/project/governance/ROADMAP.md).
 
 ## Études en cours
 
-[FURY — orchestration de sprints OpenSpec](docs/architecture/etudes/fury/) étudie la préparation groupée des décisions
+[FURY — orchestration de sprints OpenSpec](docs/project/research/fury/) étudie la préparation groupée des décisions
 et le travail parallèle. Le [prototype FURY](plugins/fury/) prépare la campagne en une séance, la réalise sur une branche locale,
 puis la livre en une seule PR.
 
@@ -96,14 +98,10 @@ ai-toolkit-registry/
 ├── agents/                     sous-agents autonomes (<nom>.md)
 ├── commands/                   commandes slash (<nom>.md)
 ├── docs/
+│   ├── user/                   installer un artefact, surfaces, sous-modules, mesure d'usage
+│   ├── developer/              contribuer, conventions
 │   ├── architecture/           documentation arc42, ADR, scénarios qualité, risques
-│   ├── conventions.md          règles de nommage, de rédaction et d'hygiène
-│   ├── surfaces.md             surfaces Claude et matrice de compatibilité
-│   ├── install.md              comment consommer chaque type d'artefact
-│   ├── mesure-usage-skills.md  mesurer l'usage réel des skills (hook, OpenTelemetry)
-│   ├── git-submodule-sync.md   partager un dépôt ou un dossier par sous-module
-│   ├── contributing.md         processus de contribution détaillé
-│   └── project/governance/     feuille de route
+│   └── project/                feuille de route, études
 ├── hooks/                      hooks autonomes (<nom>/)
 ├── instructions/               gabarits de contexte projet (<nom>/)
 ├── mcp/                        configurations de serveurs MCP (<nom>/)
@@ -166,11 +164,11 @@ python tools/validate.py
 python tools/generate_index.py
 ```
 
-5. Mettre à jour `CHANGELOG.md` et la matrice de `docs/surfaces.md`.
+5. Mettre à jour `CHANGELOG.md` et la matrice de `docs/user/surfaces.md`.
 6. Ouvrir une pull request avec la checklist remplie.
 
-Le détail est dans [docs/contributing.md](docs/contributing.md), les règles dans
-[docs/conventions.md](docs/conventions.md).
+Le détail est dans [docs/developer/contributing.md](docs/developer/contributing.md), les règles dans
+[docs/developer/conventions.md](docs/developer/conventions.md).
 
 ---
 

@@ -47,7 +47,7 @@ Code de sortie 0 si tout va bien, 1 sinon.
 - aucun chemin absolu local dans un fichier texte — **erreur**, pas avertissement ;
 - aucun secret au format reconnaissable : clé AWS, jeton GitHub ou Slack, JWT, clé privée ;
 - `INDEX.md` à jour ;
-- avertissement si un artefact manque dans la matrice de `docs/surfaces.md` ;
+- avertissement si un artefact manque dans la matrice de `docs/user/surfaces.md` ;
 - avertissement sur les fins de ligne CRLF.
 
 ### Ce qu'il ne vérifie pas
@@ -91,7 +91,7 @@ standard seulement.
 ## Ajouter un type d'artefact
 
 Les deux scripts se pilotent par une table. La procédure complète est dans
-[`docs/architecture.md`](../docs/architecture.md), section « Ajouter un type d'artefact au
+[`docs/architecture.md`](../docs/architecture/README.md), section « Ajouter un type d'artefact au
 registre » : énumération `kind` du schéma, dictionnaire `KINDS` du validateur, `KIND_LABEL` et
 `KIND_ORDER` du générateur.
 

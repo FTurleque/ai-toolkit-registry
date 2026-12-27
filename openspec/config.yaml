@@ -7,7 +7,7 @@ context: |
 
   Projet : AI Toolkit Registry, un registre d'artefacts pour Claude (skills, plugins,
   sous-agents, commandes, hooks, instructions, serveurs MCP, styles de sortie).
-  Règles complètes dans docs/ (architecture/, conventions.md, contributing.md).
+  Règles complètes dans docs/ (architecture/, developer/conventions.md, developer/contributing.md).
 
   Conventions du dépôt :
   - Le dossier dit le mécanisme, pas le sujet. Un artefact par type et par dossier de premier

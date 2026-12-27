@@ -1,7 +1,7 @@
 # FURY · 0.7.1 expérimental
 
 Préparer plusieurs sprints OpenSpec en une séance, puis les laisser se dérouler jusqu’à la fusion.
-Voir [l’étude](../../docs/architecture/etudes/fury/) et [le plan de démonstration](examples/campaign.json).
+Voir [l’étude](../../docs/project/research/fury/) et [le plan de démonstration](examples/campaign.json).
 
 ## Utilisation
 

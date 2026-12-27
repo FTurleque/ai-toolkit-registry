@@ -4,5 +4,16 @@
     "plugins/code-supervisor/tests/corpus/*",
     "plugins/code-supervisor/tests/precision/*",
     "plugins/code-supervisor/resources/fixtures/*"
-  ]
+  ],
+  "log_subdir": "docs/project/rapport-supervisor",
+  "llm": {
+    "convention_files": [
+      "CLAUDE.md",
+      ".claude/CLAUDE.md",
+      "CONTRIBUTING.md",
+      "AGENTS.md",
+      ".editorconfig",
+      "docs/developer/conventions.md"
+    ]
+  }
 }

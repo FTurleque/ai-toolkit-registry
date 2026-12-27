@@ -1,7 +1,7 @@
 # Scénarios qualité
 
 > **Version** : 1.0.0  
-> **LastUpdate** : 2026-12-18  
+> **LastUpdate** : 2026-12-27  
 > **But** : Détailler chaque scénario qualité avec ses sept attributs et son propriétaire.
 
 Les seuils reprennent les codes de sortie documentés dans [tools/README.md](../../../tools/README.md).
@@ -73,7 +73,7 @@ Aucune mesure de durée n'est consignée : un seuil de durée serait inventé.
 | **Méthode de vérification** | `python tools/validate.py` |
 | **Propriétaire** | Mainteneur |
 | **État** | Non vérifié pour ce cas précis |
-| **Liens** | [§8.2](../arc42/08-concepts-transverses.md), [docs/conventions.md](../../conventions.md) |
+| **Liens** | [§8.2](../arc42/08-concepts-transverses.md), [docs/developer/conventions.md](../../developer/conventions.md) |
 
 ## QS-05
 
@@ -90,7 +90,7 @@ Aucune mesure de durée n'est consignée : un seuil de durée serait inventé.
 | **Méthode de vérification** | Relecture de PR ; le validateur ne contrôle que l'égalité entre `name` et dossier |
 | **Propriétaire** | Mainteneur |
 | **État** | Non vérifiable automatiquement |
-| **Liens** | [docs/conventions.md](../../conventions.md), section « Identifiants stables » |
+| **Liens** | [docs/developer/conventions.md](../../developer/conventions.md), section « Identifiants stables » |
 
 ## QS-06
 
@@ -100,7 +100,7 @@ Aucune mesure de durée n'est consignée : un seuil de durée serait inventé.
 | **Type** | Défaillance |
 | **Qualité** | Fidélité des promesses |
 | **Stimulus** | Un artefact est coché pour une surface sur laquelle il ne fonctionne pas, par exemple une skill qui appelle un script déclarée `claude-ai` |
-| **Environnement** | Matrice de [docs/surfaces.md](../../surfaces.md) |
+| **Environnement** | Matrice de [docs/user/surfaces.md](../../user/surfaces.md) |
 | **Réponse attendue** | Détection à la relecture de PR |
 | **Mesure** | Aucune : aucun outil ne vérifie qu'une surface a été essayée |
 | **Seuil** | À définir |

@@ -49,7 +49,7 @@ Indiquer le ou les skills créés ou modifiés :
 
 - [ ] Le champ `compatibility` est renseigné
 - [ ] La compatibilité a été testée ou documentée pour chaque outil déclaré
-- [ ] Les surfaces déclarées sont cohérentes avec `docs/surfaces.md`
+- [ ] Les surfaces déclarées sont cohérentes avec `docs/user/surfaces.md`
 
 ### Sécurité
 

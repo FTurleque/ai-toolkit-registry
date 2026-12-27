@@ -4,8 +4,8 @@ Deux skills du registre, à utiliser depuis n'importe quel projet :
 
 | Skill | Où on le lance | Ce qu'il fait |
 |-------|----------------|---------------|
-| [`publish-git-submodule`](../skills/development/publish-git-submodule/README.md) | dans le dépôt **source** | prépare un dépôt entier ou un dossier pour être consommé comme sous-module, et le republie après chaque push |
-| [`install-git-submodule`](../skills/development/install-git-submodule/README.md) | dans le dépôt **destinataire** | installe le sous-module, migre un dossier existant sans perte, et installe sa mise à jour automatique |
+| [`publish-git-submodule`](../../skills/development/publish-git-submodule/README.md) | dans le dépôt **source** | prépare un dépôt entier ou un dossier pour être consommé comme sous-module, et le republie après chaque push |
+| [`install-git-submodule`](../../skills/development/install-git-submodule/README.md) | dans le dépôt **destinataire** | installe le sous-module, migre un dossier existant sans perte, et installe sa mise à jour automatique |
 
 Le premier ne suppose aucun consommateur ; le second ne demande aucun droit d'écriture sur la
 source. Une fois configurés, tout tourne en scripts Python et en GitHub Actions : aucun appel à
@@ -153,8 +153,8 @@ Si la branche destinataire interdit le push direct, rien n'est contourné : `mod
 pull request à fusion automatique, soumise aux contrôles obligatoires. Une revue humaine obligatoire
 rend la mise à jour non automatique — c'est le choix du dépôt.
 
-Détails : [automation.md du producteur](../skills/development/publish-git-submodule/resources/references/automation.md),
-[permissions.md du consommateur](../skills/development/install-git-submodule/resources/references/permissions.md).
+Détails : [automation.md du producteur](../../skills/development/publish-git-submodule/resources/references/automation.md),
+[permissions.md du consommateur](../../skills/development/install-git-submodule/resources/references/permissions.md).
 
 ---
 
@@ -165,7 +165,7 @@ diffère, l'installation s'arrête sans rien modifier, liste chaque fichier et a
 `migrate=preserve` sauvegarde tout dans `.git/submodule-sync-backups/`, installe la source, et
 replace les fichiers propres au projet, non suivis. Rien n'est envoyé vers la source partagée.
 
-Détails : [migration.md](../skills/development/install-git-submodule/resources/references/migration.md).
+Détails : [migration.md](../../skills/development/install-git-submodule/resources/references/migration.md).
 
 ---
 
@@ -179,8 +179,8 @@ Détails : [migration.md](../skills/development/install-git-submodule/resources/
 | Revenir à un ancien commit | `"hold": true` sur le sous-module, puis déplacer la référence à la main |
 | Tout désactiver | supprimer le workflow ; rien d'autre ne casse |
 
-Détails : [côté source](../skills/development/publish-git-submodule/resources/references/troubleshooting.md),
-[côté consommateur](../skills/development/install-git-submodule/resources/references/troubleshooting.md).
+Détails : [côté source](../../skills/development/publish-git-submodule/resources/references/troubleshooting.md),
+[côté consommateur](../../skills/development/install-git-submodule/resources/references/troubleshooting.md).
 
 ---
 

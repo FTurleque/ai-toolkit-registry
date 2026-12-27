@@ -27,7 +27,7 @@ Claude prépare, une personne accepte : le passage à *accepté* et le remplacem
 cp -r skills/architecture/adr-policy skills/architecture/adr-author ~/.claude/skills/
 ```
 
-Le dossier `adr-policy` est **obligatoire** et doit être installé à côté. Sous Windows, `~` est `%USERPROFILE%`. Voir [docs/install.md](../../../docs/install.md).
+Le dossier `adr-policy` est **obligatoire** et doit être installé à côté. Sous Windows, `~` est `%USERPROFILE%`. Voir [docs/user/install.md](../../../docs/user/install.md).
 
 Prérequis facultatifs : `git`, Python 3.8+, CLI `archgate` et `openspec` s'ils sont utilisés par le projet. Le skill ne les installe pas et ne crée pas de registre d'ADR de lui-même.
 

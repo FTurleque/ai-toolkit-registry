@@ -3,7 +3,7 @@ id: GEN-001
 title: Ne cibler que Claude, sur des surfaces déclarées et vérifiées
 domain: general
 rules: false
-files: ["schemas/**", "docs/surfaces.md", "skills/**", "plugins/**", "agents/**", "commands/**", "hooks/**", "instructions/**", "mcp/**", "output-styles/**"]
+files: ["schemas/**", "docs/user/surfaces.md", "skills/**", "plugins/**", "agents/**", "commands/**", "hooks/**", "instructions/**", "mcp/**", "output-styles/**"]
 ---
 
 # Ne cibler que Claude, sur des surfaces déclarées et vérifiées
@@ -12,7 +12,7 @@ files: ["schemas/**", "docs/surfaces.md", "skills/**", "plugins/**", "agents/**"
 
 Un artefact ne fonctionne pas partout : un hook n'existe que là où il y a des hooks, un script ne tourne pas sur claude.ai. Le lecteur du catalogue doit savoir où un artefact fonctionne réellement.
 
-Faits établis, source [docs/surfaces.md](../../surfaces.md) :
+Faits établis, source [docs/user/surfaces.md](../../user/surfaces.md) :
 
 - « Le registre ne cible que Claude. Les autres assistants ne sont pas une dimension de ce dépôt : ce qui est portable au-delà de Claude le reste par nature, mais ce n'est ni déclaré, ni testé, ni documenté ici. »
 - Quatre surfaces : `claude-code`, `claude-desktop`, `claude-ai`, `claude-api`. Toute autre valeur de `compatibility` est une erreur de validation.
@@ -29,9 +29,9 @@ Ces règles sont entrées dans le dépôt avec le commit `3a04400` du 2026-10-02
 - Le registre ne déclare, ne teste et ne documente que des surfaces Claude.
 - `compatibility` MUST ne contenir que les quatre surfaces de l'énumération du schéma.
 - Une surface MUST NOT être déclarée sans avoir été exercée sur un cas d'usage représentatif. Une surface plausible mais non essayée ne se déclare pas.
-- Chaque artefact MUST figurer dans la matrice de `docs/surfaces.md`.
+- Chaque artefact MUST figurer dans la matrice de `docs/user/surfaces.md`.
 
-Périmètre : le champ `compatibility` de tous les artefacts, l'énumération du schéma, `docs/surfaces.md`.
+Périmètre : le champ `compatibility` de tous les artefacts, l'énumération du schéma, `docs/user/surfaces.md`.
 
 ## Do's and Don'ts
 
@@ -63,5 +63,5 @@ Périmètre : le champ `compatibility` de tous les artefacts, l'énumération du
 
 ## References
 
-- [docs/surfaces.md](../../surfaces.md)
-- [docs/conventions.md](../../conventions.md) — sens du statut d'un artefact
+- [docs/user/surfaces.md](../../user/surfaces.md)
+- [docs/developer/conventions.md](../../developer/conventions.md) — sens du statut d'un artefact

@@ -1,7 +1,7 @@
 # FURY | Orchestration de sprints OpenSpec
 Étude d’architecture v0.1 · 19 décembre 2026 · proposition pour Claude Code et ai-toolkit-registry
 
-[Voir un exemple de tableau versionné](SUIVI-exemple.md) · [Architecture du registre](../../README.md)
+[Voir un exemple de tableau versionné](SUIVI-exemple.md) · [Architecture du registre](../../../architecture/README.md)
 
 ## 1. Objectifs et périmètre
 

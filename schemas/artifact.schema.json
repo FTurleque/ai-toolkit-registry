@@ -72,7 +72,7 @@
     },
     "compatibility": {
       "type": "array",
-      "description": "Surfaces Claude sur lesquelles l'artefact fonctionne. Voir docs/surfaces.md.",
+      "description": "Surfaces Claude sur lesquelles l'artefact fonctionne. Voir docs/user/surfaces.md.",
       "items": {
         "type": "string",
         "enum": ["claude-code", "claude-desktop", "claude-ai", "claude-api"]

@@ -10,13 +10,18 @@ Le dossier dit le mécanisme, pas le sujet (`docs/architecture/arc42/04-strategi
 dossier de premier niveau : `skills/`, `plugins/`, `agents/`, `commands/`, `hooks/`,
 `instructions/`, `mcp/`, `output-styles/`. Les composants d'un plugin vivent **dans** le plugin.
 
-## Conventions (`docs/conventions.md`)
+## Conventions (`docs/developer/conventions.md`)
 
 - Dossiers et fichiers en anglais, documentation en français.
 - Noms d'artefacts en kebab-case ; `name` égal au nom du dossier ; `kind` égal au dossier de premier niveau.
 - Les fichiers standards gardent leur nom exact : `SKILL.md`, `metadata.yaml`, `README.md`, `plugin.json`, `hooks.json`.
 - Renommer un artefact publié : renseigner `replaces`, mettre à jour `CHANGELOG.md`, version majeure si l'installation casse.
 - Un nouvel artefact part du gabarit correspondant dans `templates/`.
+
+## Documentation
+
+`docs/` se range par lecteur : `user/`, `developer/`, `architecture/`, `project/`. Où mettre une page, et
+quoi mettre à jour en la déplaçant : `.claude/rules/documentation.md`.
 
 ## Commandes
 
@@ -50,7 +55,7 @@ sans les recopier.
 
 ## Rapports du superviseur
 
-Le superviseur écrit ses rapports dans `docs/rapport-supervisor/` (jamais commité : dossier ignoré,
+Le superviseur écrit ses rapports dans `docs/project/rapport-supervisor/` (jamais commité : dossier ignoré,
 y compris par son propre `.gitignore`). Ce chemin est relatif au répertoire de travail : lancer les
 commandes depuis la racine, avec des chemins complets, sans `cd` vers le dossier d'un artefact.
 Sinon les rapports atterrissent dans le dossier de l'artefact. Rien de généré ne doit atterrir dans `.claude/`, qui ne

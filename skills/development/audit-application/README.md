@@ -27,7 +27,7 @@ Trois profils : *complet* (défaut), *sécurité* (axes 3 et 6 en profondeur), *
 cp -r skills/development/audit-application ~/.claude/skills/
 ```
 
-Sous Windows, `~` est `%USERPROFILE%`. Voir [docs/install.md](../../../docs/install.md) pour le détail par surface.
+Sous Windows, `~` est `%USERPROFILE%`. Voir [docs/user/install.md](../../../docs/user/install.md) pour le détail par surface.
 
 Prérequis facultatif : `git` (fréquence de modification des fichiers, utilisée pour hiérarchiser les modules).
 

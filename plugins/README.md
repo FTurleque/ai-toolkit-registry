@@ -62,4 +62,4 @@ claude plugin install <nom-du-plugin>@ai-toolkit-registry
 3. Déclarer le plugin dans `.claude-plugin/marketplace.json`.
 4. `claude plugin validate ./plugins/<nom> --strict` puis `claude plugin validate .`
 5. `python tools/validate.py && python tools/generate_index.py`
-6. Mettre à jour `CHANGELOG.md` et [docs/surfaces.md](../docs/surfaces.md).
+6. Mettre à jour `CHANGELOG.md` et [docs/user/surfaces.md](../docs/user/surfaces.md).

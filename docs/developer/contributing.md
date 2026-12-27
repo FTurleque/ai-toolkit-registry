@@ -7,7 +7,7 @@ Comment créer et soumettre un artefact dans **AI Toolkit Registry**.
 ## 1. Choisir le type
 
 C'est la seule décision difficile, et elle se prend avant d'écrire une ligne. La règle est dans
-[arc42 section 4](architecture/arc42/04-strategie-solution.md) : *le dossier dit le mécanisme, pas le sujet*.
+[arc42 section 4](../architecture/arc42/04-strategie-solution.md) : *le dossier dit le mécanisme, pas le sujet*.
 
 | Ce que vous voulez | Type | Dossier |
 |--------------------|------|---------|
@@ -45,8 +45,8 @@ Le nom est en kebab-case et décrit ce que l'artefact fait.
 
 ## 3. Renseigner les métadonnées
 
-Le jeu complet est décrit dans le [README racine](../README.md#métadonnées--un-seul-schéma) et
-validé par [`schemas/artifact.schema.json`](../schemas/artifact.schema.json).
+Le jeu complet est décrit dans le [README racine](../../README.md#métadonnées--un-seul-schéma) et
+validé par [`schemas/artifact.schema.json`](../../schemas/artifact.schema.json).
 
 Trois pièges fréquents :
 
@@ -98,7 +98,7 @@ quelle que soit la qualité de sa documentation.
 ## 6. Mettre à jour le dépôt
 
 - `CHANGELOG.md` : une entrée sous `[Non publié]`, section `Ajouté`, `Modifié` ou `Retiré`.
-- `docs/surfaces.md` : une ligne dans la matrice, avec seulement les surfaces que vous avez
+- `docs/user/surfaces.md` : une ligne dans la matrice, avec seulement les surfaces que vous avez
   essayées.
 - `.claude-plugin/marketplace.json` : pour un plugin, l'entrée correspondante.
 - `docs/architecture/arc42/04-strategie-solution.md` : si vous créez une catégorie de skill.

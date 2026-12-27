@@ -18,7 +18,7 @@ Décrire concrètement la différence entre avec et sans. Un exemple vaut mieux 
 cp -r skills/<catégorie>/<nom> ~/.claude/skills/
 ```
 
-Voir [docs/install.md](../../../docs/install.md) pour le détail par surface.
+Voir [docs/user/install.md](../../../docs/user/install.md) pour le détail par surface.
 
 ## Usage
 

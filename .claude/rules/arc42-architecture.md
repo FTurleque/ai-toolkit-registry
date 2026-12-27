@@ -1,7 +1,7 @@
 # Architecture — norme arc42
 
 > **Version** : 1.0.0  
-> **LastUpdate** : 2026-12-18  
+> **LastUpdate** : 2026-12-27  
 > **But** : Imposer que toute décision et toute évolution d'architecture soient tracées en ADR et reflétées dans la documentation arc42 du dépôt, dans le même changement.
 
 La documentation d'architecture suit **arc42**, avec **C4** pour les vues, des **ADR** pour les
@@ -17,7 +17,7 @@ commit ou la même pull request, pas plus tard.
 | Changement | À mettre à jour |
 | --- | --- |
 | Nouveau type d'artefact, nouveau bloc du dépôt, nouvel outil dans `tools/` | `05-vue-blocs.md`, `04-strategie-solution.md` + ADR |
-| Changement de la règle de rangement, du schéma ou des surfaces | `04`, `08`, `docs/surfaces.md` + ADR |
+| Changement de la règle de rangement, du schéma ou des surfaces | `04`, `08`, `docs/user/surfaces.md` + ADR |
 | Nouvelle intégration externe (marketplace, CI, outil tiers) | `03-contexte-perimetre.md`, `05`, `07-vue-deploiement.md` |
 | Changement du workflow CI | `08-concepts-transverses.md` (§8.13), `07` |
 | Nouvelle exigence qualité | `01`, `10-exigences-qualite.md`, `quality/scenarios.md` |
