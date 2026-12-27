@@ -27,6 +27,21 @@ def identifier(name):
     return name
 
 
+class Integration(NamedTuple):
+    """Change rendu par le pilote, avec les agents qui l'ont relu."""
+    change: str
+    reviewers: tuple
+
+
+def check_reviewers(names):
+    """Nom complet de chaque agent, avec celui de son plugin s'il en a un."""
+    check(names, "Relecteur attendu pour accept")
+    for name in names:
+        check(isinstance(name, str) and re.fullmatch(r"[\w-]{1,80}(:[\w-]{1,80}){0,3}", name),
+              f"Relecteur invalide {name!r}")
+        check(name not in ("developer", "fury:developer"), "Le relecteur doit être un autre agent que l'auteur")
+
+
 def inside(root, path):
     check(path.resolve().is_relative_to(root), f"Chemin extérieur {path}")
     return path
@@ -158,11 +173,12 @@ def held_back(specs, done, suspended):
 
 
 class Progress(NamedTuple):
-    """Journal : changes intégrés, sprints livrés, changes écartés, changes confiés à un agent."""
+    """Journal : changes intégrés, sprints livrés, changes écartés, changes confiés à un agent, relecteurs."""
     done: set
     delivered: set
     suspended: set
     started: set
+    reviewers: dict
 
 
 def assign(specs, limit, progress):
@@ -181,12 +197,16 @@ def change_worktrees(plan, specs, names):
     return {name: f"fury-{plan['campaign']}-c{ranks[name]}" for name in names}
 
 
-def sprint_rows(names, wave_of, states, counts):
-    rows = []
+def sprint_rows(names, wave_of, states, counts, reviewers):
+    """Lignes du tableau. La colonne des relecteurs n'apparaît que si le journal en connaît un."""
+    rows = ["| Change | Vague | Tâches | État |", "|---|---:|---:|---|"]
     for name in names:
         total, open_tasks = counts[name]
         rows.append(f"| {name} | {wave_of[name]} | {total-open_tasks}/{total} | {states.get(name, 'En attente')} |")
-    return rows
+    if not reviewers:
+        return rows
+    column = [" Relecteur |", "---|", *(f" {reviewers.get(name, '—')} |" for name in names)]
+    return [row + cell for row, cell in zip(rows, column)]
 
 
 def repository(root):
@@ -216,13 +236,15 @@ def load_state(db, plan):
     db.execute("CREATE TABLE IF NOT EXISTS delivered (sprint TEXT PRIMARY KEY)")
     db.execute("CREATE TABLE IF NOT EXISTS left_out (name TEXT PRIMARY KEY)")
     db.execute("CREATE TABLE IF NOT EXISTS started (name TEXT PRIMARY KEY)")
+    db.execute("CREATE TABLE IF NOT EXISTS reviewed (name TEXT PRIMARY KEY, reviewer TEXT NOT NULL)")
     db.execute("INSERT OR IGNORE INTO plan VALUES (?)", (digest,))
     check(db.execute("SELECT COUNT(*) FROM plan").fetchone()[0] == 1,
           "Plan modifié, nouvelle révision nécessaire")
     return Progress({row[0] for row in db.execute("SELECT name FROM integrated")},
                     {row[0] for row in db.execute("SELECT sprint FROM delivered")},
                     {row[0] for row in db.execute("SELECT name FROM left_out")},
-                    {row[0] for row in db.execute("SELECT name FROM started")})
+                    {row[0] for row in db.execute("SELECT name FROM started")},
+                    dict(db.execute("SELECT name, reviewer FROM reviewed")))
 
 
 def suspend(db, specs, names, progress):
@@ -230,16 +252,22 @@ def suspend(db, specs, names, progress):
     needed = {dep for name in progress.done - names for dep in specs[name]["after"]}
     check(needed.isdisjoint(names), "Un change intégré dépend du change à écarter")
     db.executemany("DELETE FROM integrated WHERE name = ?", [(name,) for name in names])
+    db.executemany("DELETE FROM reviewed WHERE name = ?", [(name,) for name in names])
     progress.done.difference_update(names)
+    for name in names:
+        progress.reviewers.pop(name, None)
     db.executemany("INSERT OR IGNORE INTO left_out VALUES (?)", [(name,) for name in names])
     progress.suspended.update(names)
 
 
-def accept(db, target, ready, counts, progress):
+def accept(db, integration, ready, counts, progress):
+    target, reviewers = integration.change, ", ".join(integration.reviewers)
     check(target in ready, "Change déjà intégré, écarté ou non attribué")
     check(counts[target][1] == 0, "Tâches encore ouvertes")
     db.execute("INSERT INTO integrated VALUES (?)", (target,))
+    db.execute("INSERT OR REPLACE INTO reviewed VALUES (?, ?)", (target, reviewers))
     progress.done.add(target)
+    progress.reviewers[target] = reviewers
 
 
 def deliver(db, sprints, state, progress):
@@ -256,7 +284,8 @@ def describe(plan, sprints, specs, progress):
     return {"delivery": mode, "ready": ready, "worktrees": change_worktrees(plan, specs, ready),
             "to_deliver": mode == "merge" and not ready and not closed, "delivered": closed,
             "integrated": sorted(progress.done),
-            "left_out": sorted(held_back(specs, progress.done, progress.suspended))}
+            "left_out": sorted(held_back(specs, progress.done, progress.suspended)),
+            "reviewers": progress.reviewers}
 
 
 def write_tables(root, plan, schedule, state, counts):
@@ -266,18 +295,18 @@ def write_tables(root, plan, schedule, state, counts):
     states = (dict.fromkeys(state["ready"], "Prêt") | dict.fromkeys(state["left_out"], "Écarté")
               | dict.fromkeys(state["integrated"], "Intégré localement"))
     for sid, names in sprints.items():
-        render(root, sid, sprint_rows(names, wave_of, states, counts), plan["campaign"])
+        render(root, sid, sprint_rows(names, wave_of, states, counts, state["reviewers"]), plan["campaign"])
 
 
-def track(db, root, plan, progress, target):
+def track(db, root, plan, progress, integration):
     """Contrôler les tâches, intégrer le change donné s'il y en a un, puis écrire les tableaux."""
     sprints, specs, batches = read_schedule(plan)
     current = {sid: names for sid, names in sprints.items() if sid not in progress.delivered}
     counts = count_tasks(root, [name for names in current.values() for name in names])
     check(all(counts[name][1] == 0 for name in progress.done if name in counts),
           "Tâche rouverte dans un change intégré, révision requise")
-    if target is not None:
-        accept(db, target, assign(specs, plan["parallel"], progress), counts, progress)
+    if integration is not None:
+        accept(db, integration, assign(specs, plan["parallel"], progress), counts, progress)
     state = describe(plan, sprints, specs, progress)
     db.execute("DELETE FROM started")
     db.executemany("INSERT INTO started VALUES (?)", [(name,) for name in state["ready"]])
@@ -285,7 +314,7 @@ def track(db, root, plan, progress, target):
     return state
 
 
-def run(root, plan, action, target=None, suspended=()):
+def run(root, plan, action, integration=None, suspended=()):
     root = root.resolve()
     sprints, specs, batches = read_schedule(plan)
     mode, files = delivery_mode(plan), authorized_files(plan)
@@ -293,14 +322,16 @@ def run(root, plan, action, target=None, suspended=()):
         return {"sprints": sprints, "waves": batches, "tasks_total_open": count_tasks(root, specs),
                 "delivery": mode, "authorized_files": files}
     check(specs.keys() >= set(suspended), "Change suspendu inconnu")
-    check((action == "accept") == (target is not None), "Change attendu pour accept seulement")
+    check((action == "accept") == (integration is not None), "Change et relecteur attendus pour accept seulement")
+    if integration is not None:
+        check_reviewers(integration.reviewers)
     check(plan["approved"] is True, "Plan non approuvé")
     with closing(open_journal(root, plan["campaign"])) as db, db:
         db.execute("BEGIN IMMEDIATE")
         progress = load_state(db, plan)
         suspend(db, specs, set(suspended), progress)
         if action != "deliver":
-            return track(db, root, plan, progress, target)
+            return track(db, root, plan, progress, integration)
         deliver(db, sprints, describe(plan, sprints, specs, progress), progress)
         return describe(plan, sprints, specs, progress)
 
@@ -327,7 +358,7 @@ def render(root, sprint, rows, campaign):
     check(not target.exists() or has_marker(target, marker), f"Tableau existant protégé {target}")
     content = "\n".join([marker, f"# {sprint} · {campaign}", "",
                          "Suivi local déclaré par le pilote. CI et fusion non vérifiées.", "",
-                         "| Change | Vague | Tâches | État |", "|---|---:|---:|---|", *rows, ""])
+                         *rows, ""])
     if not target.exists() or target.read_text(encoding="utf-8") != content:
         write_atomically(target, content)
 
@@ -361,10 +392,13 @@ if __name__ == "__main__":
     parser.add_argument("target", nargs="?", help="change, pour accept")
     parser.add_argument("--suspend", action="append", default=[], metavar="CHANGE",
                         help="écarter pour de bon un change bloqué, répétable : la campagne se livre sans lui")
+    parser.add_argument("--reviewer", action="append", default=[], metavar="AGENT",
+                        help="agent qui a relu le change, répétable, obligatoire pour accept")
     args = parser.parse_args()
     try:
         manifest = load_manifest(Path.cwd(), args.manifest)
-        state = run(Path.cwd(), manifest, args.action, args.target, args.suspend)
+        given = Integration(args.target, tuple(args.reviewer)) if args.target or args.reviewer else None
+        state = run(Path.cwd(), manifest, args.action, given, args.suspend)
         print(json.dumps(state, indent=2))
     except (ValueError, KeyError, TypeError, OSError, sqlite3.Error) as exc:
         parser.error(str(exc))

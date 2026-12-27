@@ -9,6 +9,16 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Modifié — FURY 0.7.0, relecture obligatoire et fiche par dépôt
+
+Chaque change est relu par un agent autre que son auteur avant son intégration : le relecteur du projet qui connaît les fichiers touchés, sinon `fury:reviewer`. `fury:reviewer` lit les diffs, vérifie la preuve de chaque scénario et classe ses constats par gravité. `fury:developer` charge les skills du projet, relit son propre diff et rend un rapport au format fixe.
+
+Une fiche `docs/project/fury.md`, créée par la préparation dans chaque dépôt, donne aux agents les contrôles et les relecteurs par zone, les commandes qui demandent une confirmation et les pièges connus.
+
+La préparation relève toutes les règles `ask` et `deny` qui arrêteraient une commande, lecture comprise, et les ADR qui en citent un autre modifié par la campagne. Une réponse aux questions du compte rendu vaut accord pour l'appliquer et la livrer.
+
+Moteur : `accept` exige `--reviewer <agent>`, et le tableau de suivi gagne une colonne « Relecteur ». Une campagne commencée avec la 0.6 se reprend sans modifier son manifeste.
+
 ### Modifié — FURY 0.6.1, accord écrit avant l'application des ADR
 
 La préparation écrit l'accord dans le manifeste, avec la liste `authorized_files` des ADR qu'il permet de modifier, puis applique ces ADR. Un hook de dépôt peut lire cette liste et ne demander qu'une confirmation, celle de l'accord. Le README décrit les conditions que ce hook doit vérifier. À la reprise d'une campagne, le pilote applique d'abord les ADR acceptés qui manquent sur la branche.
