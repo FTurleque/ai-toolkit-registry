@@ -48,7 +48,9 @@ LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 FENCE = re.compile(r"^\s*(```|~~~)")
 ROADMAP_DIR = ("project", "governance")
 ROADMAP = DOCS_PREFIX + "/".join(ROADMAP_DIR) + "/ROADMAP.md"
-ROADMAP_SECTIONS = ("En bref", "Vue d'ensemble", "En cours", "Ensuite", "Décisions attendues", "Livré")
+ROADMAP_OVERVIEW = "Vue d'ensemble"
+ROADMAP_ABSENT = "feuille de route absente"
+ROADMAP_SECTIONS = ("En bref", ROADMAP_OVERVIEW, "En cours", "Ensuite", "Décisions attendues", "Livré")
 ROADMAP_STATES = ("Livré", "En cours", "À faire", "Bloqué", "À décider", "Abandonné")
 ROADMAP_MAX_LINES = 120
 ROADMAP_NAME = re.compile(r"roadmap.*\.md$|.*[-_.]roadmap\.md$|feuille-de-route.*\.md$", re.I)
@@ -104,10 +106,27 @@ def local_target(target):
     return unquote(target.split("#", 1)[0].split("?", 1)[0]) or None
 
 
+def sections_of(text):
+    """Parties de niveau 2, dans l'ordre : couples (titre, corps)."""
+    sections = []
+    for line in text.replace("’", "'").splitlines():
+        if line.startswith("## "):
+            sections.append((line[3:].strip(), []))
+        elif sections:
+            sections[-1][1].append(line)
+    return [(title, "\n".join(body)) for title, body in sections]
+
+
 def section_of(text, title):
     """Corps d'une partie de niveau 2, sans son titre ; "" si elle est absente."""
-    match = re.search(r"^## %s\s*$(.*?)(?=^## |\Z)" % re.escape(title), text.replace("’", "'"), re.M | re.S)
-    return match.group(1) if match else ""
+    return dict(sections_of(text)).get(title, "")
+
+
+def table_rows(text):
+    """Cellules de chaque ligne de tableau, en-tete compris, sans la ligne de separation."""
+    rows = [[cell.strip() for cell in line.strip().strip("|").split("|")]
+            for line in text.splitlines() if line.startswith("|")]
+    return [cells for cells in rows if not set("".join(cells)) <= set("-: ")]
 
 
 def front_matter_id(text):
@@ -270,28 +289,22 @@ class Checker:
 
     def check_roadmap_states(self, text):
         """Colonne « État » de la vue d'ensemble : une valeur de ROADMAP_STATES par ligne."""
-        column = None
-        for line in section_of(text, "Vue d'ensemble").splitlines():
-            if not line.startswith("|"):
-                continue
-            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-            if column is None:
-                if "État" not in cells:
-                    break
-                column = cells.index("État")
-            elif not set("".join(cells)) <= set("-: "):
-                state = cells[column] if column < len(cells) else ""
-                if state not in ROADMAP_STATES:
-                    self.rep.warn(ROADMAP, "etat inconnu %r (admis : %s)" % (state, ", ".join(ROADMAP_STATES)))
-        if column is None:
+        rows = table_rows(section_of(text, ROADMAP_OVERVIEW))
+        if not rows or "État" not in rows[0]:
             self.rep.warn(ROADMAP, "vue d'ensemble sans tableau a colonne « État »")
+            return
+        column = rows[0].index("État")
+        for cells in rows[1:]:
+            state = cells[column] if column < len(cells) else ""
+            if state not in ROADMAP_STATES:
+                self.rep.warn(ROADMAP, "etat inconnu %r (admis : %s)" % (state, ", ".join(ROADMAP_STATES)))
 
     def check_roadmap_content(self, text):
-        titles = re.findall(r"^## (.+?)\s*$", text.replace("’", "'"), re.M)
+        titles = [title for title, _body in sections_of(text)]
         for section in ROADMAP_SECTIONS:
             if section not in titles:
                 self.rep.warn(ROADMAP, "partie absente : %s" % section)
-        if "Vue d'ensemble" in titles:
+        if ROADMAP_OVERVIEW in titles:
             self.check_roadmap_states(text)
         if SHA.search(re.sub(r"\]\([^)]*\)", "]", text)):
             self.rep.warn(ROADMAP, "SHA de commit : contenu de STATUS.md ou d'une preuve")
@@ -303,7 +316,7 @@ class Checker:
         if os.path.isfile(path):
             self.check_roadmap_content(self.read(path))
         else:
-            self.rep.warn(ROADMAP, "feuille de route absente")
+            self.rep.warn(ROADMAP, ROADMAP_ABSENT)
         for parts, _dirs, files in self.walk():
             if len(parts) > 1 and parts[0] == "project" and parts[1] in ROADMAP_PLANS:
                 continue
@@ -473,7 +486,7 @@ def self_test():
         expect(roadmap_warnings == {"partie absente", "etat inconnu", "SHA de commit"}, roadmap_warnings)
         expect(("docs/user/v2-roadmap.md", "seconde feuille de route") in warnings, warnings)
         os.remove(os.path.join(base, *ROADMAP.split("/")))
-        expect(any(w["message"] == "feuille de route absente" for w in run(base).warnings), "feuille de route absente")
+        expect(any(w["message"] == ROADMAP_ABSENT for w in run(base).warnings), ROADMAP_ABSENT)
         expect(not any(w[0].startswith("docs/developer/") for w in warnings), warnings)
     finally:
         shutil.rmtree(base, ignore_errors=True)
