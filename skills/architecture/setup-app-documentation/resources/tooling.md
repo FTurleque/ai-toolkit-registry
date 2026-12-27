@@ -53,7 +53,7 @@ Constaté avec Archgate 0.60.0. Pas besoin de `archgate init`, qui écrit aussi
    `.rules.ts`, dont la référence devient `/// <reference path="../rules.d.ts" />`. Ni `id` ni contenu
    ne changent. Laisser `.archgate/adrs/` vide (ou un `.gitkeep`).
 5. Vérifier : `archgate adr list` donne les mêmes identifiants qu'avant, `archgate check` le même
-   `total`, et `unparsedAdrs` est vide (aucun `.md` non-ADR dans `adr/`).
+   `total`, et `unparsedAdrs` est vide, ou ne cite que `README.md` (aucun autre `.md` non-ADR dans `adr/`).
 
 ### Convertir une ADR d'un autre format
 

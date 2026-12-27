@@ -9,6 +9,14 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Modifié — `setup-app-documentation` 1.1.0, une feuille de route au même format partout
+
+Le skill fixe l'emplacement et le format de la feuille de route : `docs/project/governance/ROADMAP.md`, six parties, des étapes nommées en langage courant, six états. Les règles sont dans `resources/roadmap.md`, le gabarit dans `resources/templates/roadmap.md`.
+
+L'arborescence cible admet `project/sprints/`, `project/history/`, `developer/specifications/` et un `README.md` d'index dans `docs/architecture/adr/`.
+
+`check_docs.py` avertit d'une feuille de route absente, en double ou hors format. Un `README.md` dans le registre d'ADR n'est plus une erreur.
+
 ### Modifié — FURY 0.7.0, relecture obligatoire et fiche par dépôt
 
 Chaque change est relu par un agent autre que son auteur avant son intégration : le relecteur du projet qui connaît les fichiers touchés, sinon `fury:reviewer`. `fury:reviewer` lit les diffs, vérifie la preuve de chaque scénario et classe ses constats par gravité. `fury:developer` charge les skills du projet, relit son propre diff et rend un rapport au format fixe.

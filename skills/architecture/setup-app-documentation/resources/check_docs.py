@@ -9,14 +9,16 @@ Erreurs (code de sortie 1) :
   - fichier a la racine de docs/ autre que README.md ;
   - dossier de premier niveau hors user/, developer/, architecture/, project/ ;
   - lien Markdown relatif vers un fichier absent ;
-  - fichier .md de docs/architecture/adr/ qui n'est pas une ADR (<PREFIXE>-<NNN>-<slug>.md) :
-    Archgate lit chaque .md du dossier et signale les autres (unparsedAdrs) ;
+  - fichier .md de docs/architecture/adr/ qui n'est ni une ADR (<PREFIXE>-<NNN>-<slug>.md) ni
+    l'index README.md : Archgate lit chaque .md du dossier et signale les autres (unparsedAdrs) ;
   - ADR dont l'id du front matter differe du debut du nom de fichier ;
   - ADR restee dans .archgate/adrs/ alors que paths.adrs designe un autre dossier.
 Avertissements (code 0) :
   - dossier de pages sans README.md, page ni liee ni nommee dans l'index de son dossier ;
   - sous-dossier dans le registre d'ADR (Archgate ne le lit pas) ;
   - page de docs/user/ qui cite un chemin src/, une commande de build ou un SHA ;
+  - feuille de route (docs/project/governance/ROADMAP.md) absente, en double, sans ses six parties,
+    avec un etat inconnu, un SHA ou plus de 120 lignes ;
   - fichier qui sort de la racine par un lien symbolique : il n'est pas lu.
 
 Bibliotheque standard seulement (Python 3.8+). Lecture seule, confinee sous --root.
@@ -44,6 +46,14 @@ LOCAL_DIRS = {"rapport-supervisor"}
 ADR_FILE = re.compile(r"^([A-Z][A-Z0-9]*-\d+)-[a-z0-9]+(?:-[a-z0-9]+)*\.(?:md|rules\.ts)$")
 LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 FENCE = re.compile(r"^\s*(```|~~~)")
+ROADMAP_DIR = ("project", "governance")
+ROADMAP = DOCS_PREFIX + "/".join(ROADMAP_DIR) + "/ROADMAP.md"
+ROADMAP_SECTIONS = ("En bref", "Vue d'ensemble", "En cours", "Ensuite", "Décisions attendues", "Livré")
+ROADMAP_STATES = ("Livré", "En cours", "À faire", "Bloqué", "À décider", "Abandonné")
+ROADMAP_MAX_LINES = 120
+ROADMAP_NAME = re.compile(r"roadmap.*\.md$|.*[-_.]roadmap\.md$|feuille-de-route.*\.md$", re.I)
+ROADMAP_PLANS = {"history", "audits", "research", "roadmap"}  # releves dates et plans d'une etape
+SHA = re.compile(r"\b(?=[0-9a-f]*[a-f])(?=[0-9a-f]*\d)[0-9a-f]{7,40}\b")
 USER_SMELLS = [
     (re.compile(r"(?<![\w/])src/"), "chemin src/"),
     (re.compile(r"\./(?:mvnw|gradlew)\b|\bmvn\s+\w|\bnpm\s+run\b|\bgradle\s+\w"), "commande de build"),
@@ -92,6 +102,12 @@ def local_target(target):
     if is_external(target):
         return None
     return unquote(target.split("#", 1)[0].split("?", 1)[0]) or None
+
+
+def section_of(text, title):
+    """Corps d'une partie de niveau 2, sans son titre ; "" si elle est absente."""
+    match = re.search(r"^## %s\s*$(.*?)(?=^## |\Z)" % re.escape(title), text.replace("’", "'"), re.M | re.S)
+    return match.group(1) if match else ""
 
 
 def front_matter_id(text):
@@ -211,6 +227,8 @@ class Checker:
             return
         if not name.endswith(".md"):
             return  # Archgate ne lit que les .md : .gitkeep, .rules.ts, tsconfig.json des regles
+        if name == INDEX:
+            return
         match = ADR_FILE.match(name)
         if not match:
             self.rep.error(rel, "pas une ADR (<PREFIXE>-<NNN>-<slug>.md) : Archgate la signalerait dans unparsedAdrs")
@@ -250,6 +268,50 @@ class Checker:
         if registry is not None:
             self.check_archgate_layout(registry)
 
+    def check_roadmap_states(self, text):
+        """Colonne « État » de la vue d'ensemble : une valeur de ROADMAP_STATES par ligne."""
+        column = None
+        for line in section_of(text, "Vue d'ensemble").splitlines():
+            if not line.startswith("|"):
+                continue
+            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+            if column is None:
+                if "État" not in cells:
+                    break
+                column = cells.index("État")
+            elif not set("".join(cells)) <= set("-: "):
+                state = cells[column] if column < len(cells) else ""
+                if state not in ROADMAP_STATES:
+                    self.rep.warn(ROADMAP, "etat inconnu %r (admis : %s)" % (state, ", ".join(ROADMAP_STATES)))
+        if column is None:
+            self.rep.warn(ROADMAP, "vue d'ensemble sans tableau a colonne « État »")
+
+    def check_roadmap_content(self, text):
+        titles = re.findall(r"^## (.+?)\s*$", text.replace("’", "'"), re.M)
+        for section in ROADMAP_SECTIONS:
+            if section not in titles:
+                self.rep.warn(ROADMAP, "partie absente : %s" % section)
+        if "Vue d'ensemble" in titles:
+            self.check_roadmap_states(text)
+        if SHA.search(re.sub(r"\]\([^)]*\)", "]", text)):
+            self.rep.warn(ROADMAP, "SHA de commit : contenu de STATUS.md ou d'une preuve")
+        if len(text.splitlines()) > ROADMAP_MAX_LINES:
+            self.rep.warn(ROADMAP, "plus de %d lignes : renvoyer le detail par un lien" % ROADMAP_MAX_LINES)
+
+    def check_roadmap(self):
+        path = os.path.join(self.docs, *ROADMAP_DIR, "ROADMAP.md")
+        if os.path.isfile(path):
+            self.check_roadmap_content(self.read(path))
+        else:
+            self.rep.warn(ROADMAP, "feuille de route absente")
+        for parts, _dirs, files in self.walk():
+            if len(parts) > 1 and parts[0] == "project" and parts[1] in ROADMAP_PLANS:
+                continue
+            for name in files:
+                rel = DOCS_PREFIX + "/".join(parts + (name,))
+                if rel != ROADMAP and ROADMAP_NAME.match(name):
+                    self.rep.warn(rel, "seconde feuille de route : la seule est %s" % ROADMAP)
+
     def check_user_page(self, path):
         text = self.read(path)
         for pattern, label in USER_SMELLS:
@@ -272,6 +334,7 @@ class Checker:
         self.check_links()
         self.check_indexes()
         self.check_adr_registry()
+        self.check_roadmap()
         self.check_user_pages()
         return self.rep
 
@@ -308,6 +371,27 @@ def expect(condition, detail):
         raise SelfTestFailure(detail)
 
 
+ROADMAP_OK = """# Feuille de route — App
+
+## En bref
+
+## Vue d'ensemble
+
+| Étape | État |
+|---|---|
+| Installer | Livré |
+| Partager (M2) | En cours |
+
+## En cours
+
+## Ensuite
+
+## Décisions attendues
+
+## Livré
+"""
+
+
 def build_clean_tree(base):
     write(base, "docs/README.md", "[user](user/README.md) [dev](developer/README.md)\n")
     write(base, "docs/user/README.md", "[Installer](INSTALL.md)\n")
@@ -317,6 +401,10 @@ def build_clean_tree(base):
     write(base, "docs/developer/mes notes.md")
     write(base, "docs/developer/BUILD.md", "```\n[pas un lien](absent.md)\n```\n./mvnw verify\n")
     write(base, "docs/architecture/adr/ARCH-001-hexagonal.md", "---\nid: ARCH-001\n---\n")
+    write(base, "docs/architecture/adr/README.md")
+    write(base, "docs/project/README.md", "[Suite](governance/ROADMAP.md)\n")
+    write(base, "docs/project/governance/README.md", "[Feuille de route](ROADMAP.md)\n")
+    write(base, ROADMAP, ROADMAP_OK)
     write(base, "docs/architecture/adr/tsconfig.json", "{}")
     write(base, ".archgate/config.json", '{"paths": {"adrs": "docs/architecture/adr"}}')
     write(base, ".archgate/lint/.gitkeep")
@@ -328,7 +416,9 @@ def break_tree(base):
     write(base, "docs/adr/0001-x.md")
     write(base, USER_INSTALL, "Voir [build](../developer/ABSENT.md), src/Main.java\n")
     write(base, "docs/user/FAQ.md")
-    write(base, "docs/architecture/adr/README.md")
+    write(base, "docs/architecture/adr/template.md")
+    write(base, ROADMAP, ROADMAP_OK.replace("| Livré |", "| Fini |").replace("## Ensuite", "Tag 109464f8ccde"))
+    write(base, "docs/user/v2-roadmap.md")
     write(base, "docs/architecture/adr/ARCH-002-db.md", "---\nid: ARCH-003\n---\n")
     write(base, ".archgate/adrs/GEN-001-example.md", "---\nid: GEN-001\n---\n")
 
@@ -371,7 +461,7 @@ def self_test():
             ("docs/NOTES.md", "fichier a la racine de docs/"),
             ("docs/adr/", "dossier de premier niveau non prevu"),
             (USER_INSTALL, "lien casse"),
-            ("docs/architecture/adr/README.md", "pas une ADR"),
+            ("docs/architecture/adr/template.md", "pas une ADR"),
             ("docs/architecture/adr/ARCH-002-db.md", "id du front matter 'ARCH-003' different du nom de fichier 'ARCH-002'"),
             (".archgate/adrs/GEN-001-example.md", "ADR hors du registre declare"),
         }
@@ -379,6 +469,11 @@ def self_test():
         warnings = {(w["where"], w["message"].split(" :")[0]) for w in rep.warnings}
         expect(("docs/user/FAQ.md", "page absente de l'index docs/user/README.md") in warnings, warnings)
         expect((USER_INSTALL, "page utilisateur qui cite un chemin src/") in warnings, warnings)
+        roadmap_warnings = {message.split(" 'Fini'")[0] for where, message in warnings if where == ROADMAP}
+        expect(roadmap_warnings == {"partie absente", "etat inconnu", "SHA de commit"}, roadmap_warnings)
+        expect(("docs/user/v2-roadmap.md", "seconde feuille de route") in warnings, warnings)
+        os.remove(os.path.join(base, *ROADMAP.split("/")))
+        expect(any(w["message"] == "feuille de route absente" for w in run(base).warnings), "feuille de route absente")
         expect(not any(w[0].startswith("docs/developer/") for w in warnings), warnings)
     finally:
         shutil.rmtree(base, ignore_errors=True)

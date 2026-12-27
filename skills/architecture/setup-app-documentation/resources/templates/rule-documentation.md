@@ -28,15 +28,18 @@ docs/
     release-notes/   RELEASE_NOTES_<version>.md
   developer/         construire, modifier, étendre {application}
     reference/       contrats machine
+    specifications/  fiches fonctionnelles
   architecture/      dossier arc42 (règle arc42-architecture.md)
     adr/             registre unique des ADR, format Archgate
   project/           piloter et auditer le projet
-    governance/      feuille de route, état de la documentation
+    governance/      ROADMAP.md (feuille de route), STATUS.md (état détaillé)
     roadmap/         <jalon>_EXECUTION.md
     validation/      VALIDATION_<jalon>.md
+    sprints/         campagnes et tableaux de suivi
     audits/          un relevé par date
     product/         cadrage produit
     research/        études et expériences
+    history/         documents remplacés
 <!-- si superviseur -->
     rapport-supervisor/  dossier local du superviseur de code, non versionné
 <!-- fin si superviseur -->
@@ -58,7 +61,8 @@ Se poser la question du **lecteur**, pas du sujet :
 | lire un contrat machine (OpenAPI, port, modèle, surfaces publiques) | `docs/developer/reference/` |
 | comprendre l'architecture d'ensemble, un scénario qualité, un risque | `docs/architecture/` |
 | retrouver ou écrire une décision structurante | `docs/architecture/adr/` |
-| connaître l'état, les priorités, l'autorité d'un document | `docs/project/governance/` |
+| savoir où va le projet et ce qui bloque | `docs/project/governance/ROADMAP.md` |
+| connaître l'état détaillé, l'autorité d'un document | `docs/project/governance/` |
 | lire le plan d'un jalon | `docs/project/roadmap/` |
 | lire la preuve d'un jalon ou d'une release | `docs/project/validation/` |
 | lire un audit daté | `docs/project/audits/` |
@@ -77,6 +81,9 @@ construit. Écrire deux pages plutôt qu'une page mixte.
   commandes et de ses fichiers de configuration.
 - Ajouter un audit sous `docs/project/audits/` : `AUDIT_<objet>_<AAAA-MM-JJ>.md`, ou un dossier
   `<AAAA-MM-JJ>/` s'il porte plusieurs fichiers ; l'indexer dans `audits/README.md`.
+- Mettre à jour `docs/project/governance/ROADMAP.md` dans le même changement que le travail qu'elle
+  décrit : six parties (En bref, Vue d'ensemble, En cours, Ensuite, Décisions attendues, Livré),
+  étapes nommées en langage courant, états Livré, En cours, À faire, Bloqué, À décider ou Abandonné.
 - Écrire une ADR selon la règle `arc42-architecture.md` : `docs/architecture/adr/<PRÉFIXE>-<NNN>-<slug>.md`,
   numéro qui suit le plus haut attribué pour ce préfixe, ligne ajoutée à
   `docs/architecture/arc42/09-decisions.md`.
@@ -87,10 +94,10 @@ construit. Écrire deux pages plutôt qu'une page mixte.
 - Jamais de nouveau dossier de premier niveau sous `docs/`, ni de retour d'un ancien emplacement
   (`docs/adr/`, `docs/arc42/`, `docs/openapi/`, `docs/reference/`, `docs/release/`,
   `docs/governance/`, `docs/roadmap/`, `docs/validation/`, `docs/audit/`, `docs/audits/`,
-  `docs/research/`, `docs/product/`).
+  `docs/research/`, `docs/product/`, `docs/specifications/`, `docs/sprints/`).
 - Jamais de second registre d'ADR ni de second dossier d'audits.
-- Jamais d'autre fichier qu'une ADR (et son `.rules.ts`) dans `docs/architecture/adr/` : ni index,
-  ni gabarit. L'index est la section 9 d'arc42.
+- Jamais d'autre fichier qu'une ADR (et son `.rules.ts`) dans `docs/architecture/adr/`, sauf
+  un `README.md` d'index. L'index de référence est la section 9 d'arc42.
 <!-- si Archgate -->
 - Jamais d'ADR dans `.archgate/adrs/` : Archgate lit `docs/architecture/adr/`
   (`paths.adrs` dans `.archgate/config.json`). `.archgate/` porte la configuration d'Archgate, pas
@@ -104,6 +111,8 @@ construit. Écrire deux pages plutôt qu'une page mixte.
 <!-- fin si superviseur -->
 - Jamais dans `docs/user/` : un SHA, un compteur de tests ou de couverture, un numéro d'issue ou de
   PR, une commande de build, un chemin `src/`. C'est du contenu `developer/` ou `project/`.
+- Jamais de seconde feuille de route : une seule par application. Jamais, dans celle-ci, un SHA, un
+  compteur de tests ou un réglage de CI.
 - Jamais de contenu de pilotage (état d'un jalon, priorités, preuve) dans `docs/developer/`.
 
 ## Déplacer ou renommer un fichier de `docs/`
