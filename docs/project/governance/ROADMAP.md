@@ -54,7 +54,7 @@ Les étapes livrées sont repliées : un clic sur leur titre les ouvre.
 - Plugins installables directement depuis le dépôt.
 - Surfaces de Claude déclarées pour chaque outil.
 
-**Détail** : [conventions](../../conventions.md), [surfaces](../../surfaces.md), [installation](../../install.md).
+**Détail** : [conventions](../../developer/conventions.md), [surfaces](../../user/surfaces.md), [installation](../../user/install.md).
 
 </details>
 
@@ -68,7 +68,7 @@ Les étapes livrées sont repliées : un clic sur leur titre les ouvre.
 
 **Limite connue** : aucun contrôle ne vérifie qu'un outil a vraiment été essayé sur une surface.
 
-**Détail** : [contribuer](../../contributing.md), [architecture](../../architecture/README.md).
+**Détail** : [contribuer](../../developer/contributing.md), [architecture](../../architecture/README.md).
 
 </details>
 
@@ -93,7 +93,7 @@ Les étapes livrées sont repliées : un clic sur leur titre les ouvre.
 
 **Limite connue** : le plugin est encore présenté comme un prototype.
 
-**Détail** : [plugin](../../../plugins/fury/README.md), [étude](../../architecture/etudes/fury/README.md).
+**Détail** : [plugin](../../../plugins/fury/README.md), [étude](../research/fury/README.md).
 
 </details>
 

@@ -1,7 +1,7 @@
 # Guide de contribution
 
 Merci de votre intérêt pour ce projet. Ce document décrit l'essentiel ; le processus détaillé est
-dans [docs/contributing.md](docs/contributing.md).
+dans [docs/developer/contributing.md](docs/developer/contributing.md).
 
 ---
 
@@ -9,7 +9,7 @@ dans [docs/contributing.md](docs/contributing.md).
 
 - Savoir quel **type** d'artefact vous ajoutez : la règle de rangement est dans
   [docs/architecture/arc42/04-strategie-solution.md](docs/architecture/arc42/04-strategie-solution.md), et c'est la décision la plus importante.
-- Connaître les conventions du dépôt : [docs/conventions.md](docs/conventions.md).
+- Connaître les conventions du dépôt : [docs/developer/conventions.md](docs/developer/conventions.md).
 - Python 3.8+ avec `pyyaml` et `jsonschema` pour lancer la validation.
 
 ---
@@ -20,7 +20,7 @@ dans [docs/contributing.md](docs/contributing.md).
 2. Renseigner les métadonnées et rédiger la documentation, limites comprises
 3. Ajouter au moins un exemple réel
 4. `python tools/validate.py && python tools/generate_index.py`
-5. Mettre à jour `CHANGELOG.md` et la matrice de `docs/surfaces.md`
+5. Mettre à jour `CHANGELOG.md` et la matrice de `docs/user/surfaces.md`
 6. Ouvrir une pull request avec la checklist complétée
 
 ---

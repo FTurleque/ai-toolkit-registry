@@ -1,7 +1,7 @@
 # 1. Introduction et objectifs
 
 > **Version** : 1.0.0  
-> **LastUpdate** : 2026-12-18  
+> **LastUpdate** : 2026-12-27  
 > **But** : Présenter la mission du registre, ses parties prenantes et ses objectifs qualité priorisés.
 
 ## 1.1 Résumé du système
@@ -19,9 +19,9 @@ Source : [README.md](../../../README.md), sections « Le principe » et « Port�
 | # | Objectif | Origine | Vérifiable par |
 | --- | --- | --- | --- |
 | O-01 | Offrir un endroit unique où retrouver, installer et versionner les artefacts qui outillent Claude | [README.md](../../../README.md) | `INDEX.md` à jour (`python tools/generate_index.py --check`) |
-| O-02 | Dire sans ambiguïté ce qu'un artefact fait et où il fonctionne | [GEN-001](../adr/GEN-001-claude-only-declared-surfaces.md) | Matrice de [docs/surfaces.md](../../surfaces.md) |
+| O-02 | Dire sans ambiguïté ce qu'un artefact fait et où il fonctionne | [GEN-001](../adr/GEN-001-claude-only-declared-surfaces.md) | Matrice de [docs/user/surfaces.md](../../user/surfaces.md) |
 | O-03 | Ne contenir que des artefacts réutilisables par plusieurs projets | [GEN-002](../adr/GEN-002-transversal-artifacts-only.md) (proposée) | Relecture de PR |
-| O-04 | Rendre un artefact installable sans connaître le dépôt | [docs/install.md](../../install.md) | Section « Vérifier qu'une installation a pris » |
+| O-04 | Rendre un artefact installable sans connaître le dépôt | [docs/user/install.md](../../user/install.md) | Section « Vérifier qu'une installation a pris » |
 
 ## 1.3 Parties prenantes
 

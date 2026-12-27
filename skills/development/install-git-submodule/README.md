@@ -19,7 +19,7 @@ finit souvent écrasé. Avec ce skill :
 
 L'autre moitié, côté dépôt source, est le skill
 [`publish-git-submodule`](../publish-git-submodule/README.md). Vue d'ensemble des deux :
-[docs/git-submodule-sync.md](../../../docs/git-submodule-sync.md).
+[docs/user/git-submodule-sync.md](../../../docs/user/git-submodule-sync.md).
 
 ## Installation
 
@@ -37,7 +37,7 @@ python tools/install_skill.py check git-submodule-common publish-git-submodule i
 ```
 
 Le dossier `git-submodule-common` est **obligatoire** et s'installe à côté : il porte le module que
-les scripts importent. Les deux skills restent indépendants à l'usage. Voir [docs/install.md](../../../docs/install.md).
+les scripts importent. Les deux skills restent indépendants à l'usage. Voir [docs/user/install.md](../../../docs/user/install.md).
 
 Prérequis : `git` 2.38+, Python 3.8+. `gh` sert à lire la protection de branche et les exécutions ;
 il n'est obligatoire que pour le mode `pr`, où le workflow l'utilise (il est préinstallé sur les

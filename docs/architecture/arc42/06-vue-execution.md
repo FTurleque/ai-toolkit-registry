@@ -1,7 +1,7 @@
 # 6. Vue d'exécution
 
 > **Version** : 1.0.0  
-> **LastUpdate** : 2026-12-18  
+> **LastUpdate** : 2026-12-27  
 > **But** : Montrer comment les blocs collaborent dans le temps : ajout d'un artefact, rejet par la validation, installation d'une skill.
 
 > Les noms d'éléments sont identiques à ceux de la [section 5](05-vue-blocs.md). Le registre n'a pas
@@ -29,7 +29,7 @@ sequenceDiagram
     outillage-->>mainteneur: Aucun problème, ou liste d'erreurs et d'avertissements
     mainteneur->>outillage: python tools/generate_index.py
     outillage->>index: Réécrit INDEX.md
-    mainteneur->>artefacts: Met à jour CHANGELOG.md et la matrice docs/surfaces.md
+    mainteneur->>artefacts: Met à jour CHANGELOG.md et la matrice docs/user/surfaces.md
     mainteneur->>ci: Ouvre une pull request
     ci->>outillage: Rejoue les contrôles
     outillage-->>ci: Code de sortie
@@ -37,7 +37,7 @@ sequenceDiagram
 ```
 
 Source : [README.md](../../../README.md), section « Ajouter un artefact », et
-[docs/contributing.md](../../contributing.md).
+[docs/developer/contributing.md](../../developer/contributing.md).
 
 ## 6.2 Scénario d'erreur — un artefact ne respecte pas le schéma ou le rangement
 
@@ -97,6 +97,6 @@ Après une modification de la skill dans le dépôt, la même commande `install`
 
 | Élément | Preuve | Hypothèse | Question ouverte | Risque |
 | --- | --- | --- | --- | --- |
-| 6.1 | [README.md](../../../README.md), [docs/contributing.md](../../contributing.md) | — | — | — |
+| 6.1 | [README.md](../../../README.md), [docs/developer/contributing.md](../../developer/contributing.md) | — | — | — |
 | 6.2 | [tools/README.md](../../../tools/README.md), [validate.yml](../../../.github/workflows/validate.yml) | — | La protection de branche impose-t-elle le job `validate` ? | [R-07](../risks/register.md) |
 | 6.3 | [tools/README.md](../../../tools/README.md) | — | — | — |

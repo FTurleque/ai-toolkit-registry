@@ -41,7 +41,7 @@ python tools/install_skill.py check pr-autopilot
 
 La copie va dans `~/.claude/skills/pr-autopilot/` et sert à tous les projets ouverts avec Claude
 Code, y compris depuis l'onglet Code de l'application de bureau. Voir
-[docs/install.md](../../../docs/install.md) pour les autres surfaces.
+[docs/user/install.md](../../../docs/user/install.md) pour les autres surfaces.
 
 ## Usage
 

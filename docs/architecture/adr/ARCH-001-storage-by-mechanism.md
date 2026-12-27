@@ -64,5 +64,5 @@ Périmètre : tous les dossiers d'artefacts et `templates/`. Hors périmètre : 
 ## References
 
 - [arc42 §4](../arc42/04-strategie-solution.md) et [§5](../arc42/05-vue-blocs.md) — règle, vue d'ensemble, ajout d'un type
-- [docs/contributing.md](../../contributing.md) — choisir le type
+- [docs/developer/contributing.md](../../developer/contributing.md) — choisir le type
 - [ARCH-002](ARCH-002-single-metadata-schema.md)

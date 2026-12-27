@@ -134,7 +134,7 @@ qui casse un usage existant, renommage inclus : `MAJOR`.
 |-------|---------|
 | `INDEX.md` est à jour | oui |
 | `INDEX.md` n'est jamais édité à la main | non |
-| Chaque artefact figure dans la matrice de `docs/surfaces.md` | oui (avertissement) |
+| Chaque artefact figure dans la matrice de `docs/user/surfaces.md` | oui (avertissement) |
 
 ---
 

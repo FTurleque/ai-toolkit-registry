@@ -16,7 +16,7 @@ cette variante n'a pas été essayée.
 | Moyen | Appels du modèle | `/nom` tapés | Journal permanent | Mise en place |
 |-------|------------------|--------------|-------------------|---------------|
 | `/skill-doctor` (Claude Code 2.1.252 ou plus) | non distingués | non distingués | non | aucune |
-| Hook [`skill-usage-log`](../hooks/skill-usage-log/README.md) | oui | non | oui | un hook |
+| Hook [`skill-usage-log`](../../hooks/skill-usage-log/README.md) | oui | non | oui | un hook |
 | OpenTelemetry | oui (`claude-proactive`) | oui (`user-slash`) | selon le récepteur | un collecteur, et des données plus larges |
 
 `/skill-doctor` donne le coût de chaque skill dans le contexte, son usage sur sept jours et une

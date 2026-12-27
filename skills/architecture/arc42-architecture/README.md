@@ -48,7 +48,7 @@ python tools/install_skill.py install arc42-architecture
 ```
 
 L'installateur copie le dossier dans `~/.claude/skills/` (sous Windows, `~` est `%USERPROFILE%`).
-Voir [docs/install.md](../../../docs/install.md).
+Voir [docs/user/install.md](../../../docs/user/install.md).
 
 ## Usage
 

@@ -31,6 +31,7 @@ __pycache__/
 .pytest_cache/
 
 # Rapports du superviseur de code : jamais commités
+docs/project/rapport-supervisor/
 docs/rapport-supervisor/
 
 # Artefacts de build

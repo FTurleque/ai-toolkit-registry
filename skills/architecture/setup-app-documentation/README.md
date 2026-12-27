@@ -48,7 +48,7 @@ python tools/install_skill.py install setup-app-documentation arc42-architecture
 ```
 
 Installer aussi `arc42-architecture`, auquel ce skill délègue `docs/architecture/`. Python 3.8+
-n'est nécessaire que pour `check_docs.py`. Voir [docs/install.md](../../../docs/install.md).
+n'est nécessaire que pour `check_docs.py`. Voir [docs/user/install.md](../../../docs/user/install.md).
 
 ## Usage
 

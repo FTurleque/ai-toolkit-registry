@@ -1,7 +1,7 @@
 # 8. Concepts transverses
 
 > **Version** : 1.0.0  
-> **LastUpdate** : 2026-12-18  
+> **LastUpdate** : 2026-12-27  
 > **But** : Documenter les mécanismes qui traversent tous les blocs et qu'aucune section structurelle ne porte seule.
 
 Chaque concept suit le même format : **Décision** · **Implémentation** · **Limite connue** · **ADR**.
@@ -22,7 +22,7 @@ celui de GitHub.
   ([validate.yml](../../../.github/workflows/validate.yml)) ; un hook décrit ses effets de bord et ses
   garde-fous dans son `README.md`.
 - **Limite connue** : la détection ne couvre que les formats connus ; un mot de passe quelconque dans
-  une chaîne de connexion passe les motifs ([docs/conventions.md](../../conventions.md)).
+  une chaîne de connexion passe les motifs ([docs/developer/conventions.md](../../developer/conventions.md)).
 - **ADR** : aucun.
 
 ## 8.3 Données
@@ -68,7 +68,7 @@ celui de GitHub.
 
 - **Décision** : `.claude/` ne contient que la configuration versionnée de Claude Code pour ce
   dépôt (`CLAUDE.md`, `settings.json`, `supervisor.config.json`, `rules/`) ; rien de généré n'y
-  atterrit. Les rapports du superviseur vont dans `docs/rapport-supervisor/`, ignoré par Git.
+  atterrit. Les rapports du superviseur vont dans `docs/project/rapport-supervisor/`, ignoré par Git.
 - **Implémentation** : [.claude/CLAUDE.md](../../../.claude/CLAUDE.md), [.gitignore](../../../.gitignore).
 - **Limite connue** : les rapports du superviseur dépendent du répertoire de travail des commandes.
 - **ADR** : [GEN-002](../adr/GEN-002-transversal-artifacts-only.md) délimite ce qui est la
@@ -79,7 +79,7 @@ celui de GitHub.
 - **Décision** : l'usage réel des skills se mesure hors du registre, par le hook `skill-usage-log` ou
   par la télémétrie OpenTelemetry de Claude Code.
 - **Implémentation** : [hooks/skill-usage-log](../../../hooks/skill-usage-log/README.md) ;
-  [guide de mesure](../../mesure-usage-skills.md).
+  [guide de mesure](../../user/mesure-usage-skills.md).
 - **Limite connue** : le hook ne voit que les appels du modèle, pas les `/nom` tapés. La télémétrie
   OpenTelemetry les distingue, au prix de données plus larges.
 - **ADR** : aucun.
@@ -125,7 +125,7 @@ Voir [section 7.5](07-vue-deploiement.md).
 
 | Élément | Preuve | Hypothèse | Question ouverte | Risque |
 | --- | --- | --- | --- | --- |
-| 8.2, 8.3, 8.5 | [tools/README.md](../../../tools/README.md), [docs/conventions.md](../../conventions.md) | — | — | [R-03](../risks/register.md) |
+| 8.2, 8.3, 8.5 | [tools/README.md](../../../tools/README.md), [docs/developer/conventions.md](../../developer/conventions.md) | — | — | [R-03](../risks/register.md) |
 | 8.6 | [hooks/skill-usage-log](../../../hooks/skill-usage-log/README.md), scénario [QS-03](../quality/scenarios.md#qs-03) | — | Les autres hooks tiennent-ils la même garantie ? | — |
 | 8.11 | — | — | Durée de la CI : Non déterminé | — |
 | 8.13 | [validate.yml](../../../.github/workflows/validate.yml) | — | Faut-il ajouter `claude plugin validate` à la CI ? | [R-05](../risks/register.md) |

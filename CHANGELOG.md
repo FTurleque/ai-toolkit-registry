@@ -9,6 +9,12 @@ et ce projet respecte le [Versionnement Sémantique](https://semver.org/lang/fr/
 
 ## [Non publié]
 
+### Modifié — `docs/` rangé par lecteur
+
+La documentation du registre suit l'arborescence du skill `setup-app-documentation` : `docs/user/` (installation, surfaces, sous-modules, mesure d'usage), `docs/developer/` (contribution, conventions), `docs/architecture/`, `docs/project/` (feuille de route, études). `docs/README.md` oriente, et `docs/project/README.md` donne la correspondance des anciens chemins.
+
+La règle `.claude/rules/documentation.md` garde ce rangement. Le superviseur écrit ses rapports dans `docs/project/rapport-supervisor/`, ignoré par Git. `tools/validate.py` lit la matrice des surfaces dans `docs/user/surfaces.md`.
+
 ### Modifié — `setup-app-documentation` 1.1.0, une feuille de route au même format partout
 
 Le skill fixe l'emplacement et le format de la feuille de route : `docs/project/governance/ROADMAP.md`, dix parties, dont les améliorations envisagées et les idées de fonctionnalités à la fin, un détail par étape (pourquoi, fait, reste, terminée quand), replié quand l'étape est livrée, six états. Les règles sont dans `resources/roadmap.md`, le gabarit dans `resources/templates/roadmap.md`.
@@ -97,7 +103,7 @@ Planification locale par vagues, préparation groupée, revue en lecture seule e
 
 ### Ajouté — étude FURY
 
-[Étude d’architecture v0.1](docs/architecture/etudes/fury/) et [exemple de suivi de sprint](docs/architecture/etudes/fury/SUIVI-exemple.md).
+[Étude d’architecture v0.1](docs/project/research/fury/) et [exemple de suivi de sprint](docs/project/research/fury/SUIVI-exemple.md).
 Aucun changement des plugins installables.
 
 ### Ajouté — modèles de décision

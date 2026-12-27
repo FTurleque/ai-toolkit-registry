@@ -1,7 +1,7 @@
 # 3. Contexte et périmètre
 
 > **Version** : 1.0.0  
-> **LastUpdate** : 2026-12-18  
+> **LastUpdate** : 2026-12-27  
 > **But** : Fixer la frontière du registre et décrire ses échanges avec les acteurs et systèmes externes.
 
 ## 3.1 Frontière du système
@@ -59,7 +59,7 @@ C4Context
 | GitHub | «Software System» | Héberge le dépôt, sert de source à la marketplace, exécute la CI | ↔ registre | Dépôt Git, résultats de CI |
 
 Les quatre surfaces de Claude (`claude-code`, `claude-desktop`, `claude-ai`, `claude-api`) et ce
-que chacune sait charger sont décrites dans [docs/surfaces.md](../../surfaces.md).
+que chacune sait charger sont décrites dans [docs/user/surfaces.md](../../user/surfaces.md).
 
 ## 3.4 Contexte technique
 

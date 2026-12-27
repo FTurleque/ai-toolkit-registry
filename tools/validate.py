@@ -373,15 +373,15 @@ def check_index(root: str, artifacts: list, rep: Report):
 
 
 def check_surfaces_doc(root: str, artifacts: list, metas: dict, rep: Report):
-    path = os.path.join(root, "docs", "surfaces.md")
+    path = os.path.join(root, "docs", "user", "surfaces.md")
     if not os.path.isfile(path):
-        rep.warn("docs/surfaces.md", "absent")
+        rep.warn("docs/user/surfaces.md", "absent")
         return
     with open(path, "r", encoding="utf-8") as fh:
         text = fh.read()
     for kind, ident, rel, _ in artifacts:
         if ("`%s`" % ident) not in text:
-            rep.warn("docs/surfaces.md",
+            rep.warn("docs/user/surfaces.md",
                      "`%s` absent de la matrice des surfaces" % ident)
 
 

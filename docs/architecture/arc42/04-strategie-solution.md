@@ -1,7 +1,7 @@
 # 4. Stratégie de solution
 
 > **Version** : 1.0.0  
-> **LastUpdate** : 2026-12-18  
+> **LastUpdate** : 2026-12-27  
 > **But** : Exposer les principes, le style de décomposition et les mécanismes qui servent les objectifs qualité du registre, dont la règle de rangement des artefacts.
 
 ## 4.1 La règle de rangement
@@ -40,7 +40,7 @@ Raisons et conséquences : [ARCH-001](../adr/ARCH-001-storage-by-mechanism.md).
 | P-02 | Un schéma unique et fermé, une seule source par artefact | Un `metadata.yaml` ou un front matter, jamais les deux ; `INDEX.md` généré | [ARCH-002](../adr/ARCH-002-single-metadata-schema.md) |
 | P-03 | Ne cibler que Claude, sur des surfaces déclarées et vérifiées | `compatibility` énumère quatre valeurs ; la matrice ne porte que des coches vérifiées | [GEN-001](../adr/GEN-001-claude-only-declared-surfaces.md) |
 | P-04 | Toolkit, pas gouvernance | Aucune configuration IA d'application dans `instructions/` | [GEN-002](../adr/GEN-002-transversal-artifacts-only.md) (proposée) |
-| P-05 | Un artefact dit ses limites | Le `README.md` répond à quatre questions, dont les limites | [docs/conventions.md](../../conventions.md) |
+| P-05 | Un artefact dit ses limites | Le `README.md` répond à quatre questions, dont les limites | [docs/developer/conventions.md](../../developer/conventions.md) |
 | P-06 | Une seule source par décision d'architecture | Les ADR vivent dans `docs/architecture/adr/`, indexés en section 9 | [GEN-003](../adr/GEN-003-registre-adr-dans-arc42.md) (proposée) |
 
 ## 4.3 Style de décomposition
@@ -106,9 +106,9 @@ premier artefact.
 | Objectif qualité (§1.4) | Mécanisme retenu | Où c'est implémenté | ADR |
 | --- | --- | --- | --- |
 | Cohérence vérifiable | Schéma fermé, validateur, index généré et contrôlé en CI | `schemas/artifact.schema.json`, `tools/validate.py`, `tools/generate_index.py`, `.github/workflows/validate.yml` | [ARCH-002](../adr/ARCH-002-single-metadata-schema.md) |
-| Fidélité des promesses | Énumération des surfaces, statut d'artefact, matrice de compatibilité ; **vérité des coches : relecture de PR** | `compatibility` du schéma, `docs/surfaces.md` | [GEN-001](../adr/GEN-001-claude-only-declared-surfaces.md) |
+| Fidélité des promesses | Énumération des surfaces, statut d'artefact, matrice de compatibilité ; **vérité des coches : relecture de PR** | `compatibility` du schéma, `docs/user/surfaces.md` | [GEN-001](../adr/GEN-001-claude-only-declared-surfaces.md) |
 | Portabilité et hygiène | Contrôles de chemins absolus locaux et de secrets reconnaissables | `tools/validate.py` | — |
-| Sûreté des artefacts exécutants | Règle « aucun code dont l'effet n'est pas documenté dans son README » ; `README` de hook avec effets de bord, garde-fous et limites | `docs/conventions.md`, `templates/hook-template/` | — |
+| Sûreté des artefacts exécutants | Règle « aucun code dont l'effet n'est pas documenté dans son README » ; `README` de hook avec effets de bord, garde-fous et limites | `docs/developer/conventions.md`, `templates/hook-template/` | — |
 
 > Un objectif qualité sans ligne dans ce tableau est un vœu, pas un objectif. Les quatre objectifs
 > de la section 1.4 en ont une.
