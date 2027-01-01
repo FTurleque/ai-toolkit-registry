@@ -51,6 +51,9 @@ Les limites de ce document priment sur celles d’un skill.
 Tout ce que le change crée dans Docker est retiré avant de rendre le travail, même après un échec. Le
 pilote donne un préfixe et dit ce que l’accord permet de retirer.
 
+- **Images téléchargées.** Noter `docker image ls` avant de démarrer quoi que ce soit. Rapporter les
+  images qu’un Dockerfile, un fichier Compose ou une commande du change nomme et qui manquaient : le
+  pilote les retire en fin de campagne.
 - **Nommer.** Donner le préfixe reçu, ou un nom qui commence par lui suivi de `-`, à chaque conteneur,
   volume, réseau et projet Compose, et l’employer comme étiquette d’image. Lancer avec
   `docker run --rm` ce qui ne sert qu’une fois.
@@ -104,7 +107,7 @@ Scénarios : <scénario → test qui le prouve>
 Contrôles : <commande → résultat> ; non exécutés : <commande et raison>
 Fichiers communs touchés : <index, journaux, configuration>
 Choix faits : <choix et motif>
-Docker : <ressources créées → retirées> ; restantes : <nom et raison>
+Docker : <ressources créées → retirées> ; restantes : <nom et raison> ; images téléchargées : <nom:étiquette>
 Blocages : <décision ou accès manquant, avec une recommandation>
 Défauts hors du change : <fichier:ligne, preuve>
 Pièges à retenir : <ce que la fiche devrait dire au prochain agent>

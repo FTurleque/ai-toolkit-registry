@@ -14,6 +14,8 @@ from typing import NamedTuple
 
 SPRINTS = Path("docs", "project", "sprints")
 MAX_PARALLEL = 3
+MAX_CHANGES = 12
+MAX_OPEN_TASKS = 15
 
 
 def check(ok, message):
@@ -143,6 +145,22 @@ def count_tasks(root, names):
                 errors.append(f"{name} — {error}")
     check(not errors, "\n".join(errors))
     return counts
+
+
+def motivated(spec):
+    """Raison écrite pour laquelle un gros change ne se découpe pas."""
+    reason = spec.get("indivisible")
+    return isinstance(reason, str) and bool(reason.strip())
+
+
+def check_size(specs, counts):
+    """Bornes d'un plan en préparation. Un plan déjà approuvé garde celles de son accord."""
+    check(len(specs) <= MAX_CHANGES,
+          f"{len(specs)} changes, {MAX_CHANGES} au plus par campagne : garder les premiers, le reste ensuite")
+    large = [f"{name} ({counts[name][1]})" for name, spec in specs.items()
+             if counts[name][1] > MAX_OPEN_TASKS and not motivated(spec)]
+    check(not large, f"Plus de {MAX_OPEN_TASKS} tâches ouvertes, à découper ou motiver dans indivisible : "
+                     + ", ".join(large))
 
 
 def delivery_mode(plan):
@@ -319,7 +337,10 @@ def run(root, plan, action, integration=None, suspended=()):
     sprints, specs, batches = read_schedule(plan)
     mode, files = delivery_mode(plan), authorized_files(plan)
     if action == "plan":
-        return {"sprints": sprints, "waves": batches, "tasks_total_open": count_tasks(root, specs),
+        counts = count_tasks(root, specs)
+        if plan.get("approved") is not True:
+            check_size(specs, counts)
+        return {"sprints": sprints, "waves": batches, "tasks_total_open": counts,
                 "delivery": mode, "authorized_files": files}
     check(specs.keys() >= set(suspended), "Change suspendu inconnu")
     check((action == "accept") == (integration is not None), "Change et relecteur attendus pour accept seulement")

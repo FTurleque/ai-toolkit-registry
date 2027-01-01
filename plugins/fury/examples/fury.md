@@ -33,6 +33,19 @@ noms obtenus. Au-delà de deux, garder ceux des lignes les plus hautes.
 
 Si la ressource existe déjà, ne pas lancer le script : il peut détruire celle d’une autre session.
 
+## Sécurité
+
+Relecteur des changes sensibles : `relecteur-securite`. Sans ligne, `fury:security`.
+Frontières de confiance : les entrées HTTP et les fichiers importés.
+
+## Release
+
+| Étape | Commande |
+|---|---|
+| Construire | `scripts/paquet.ps1`, sortie dans `target/dist/` |
+| Essayer dans le Bac à sable | `scripts/essai-release.ps1`, réseau coupé |
+| Publier | workflow `release.yml` sur `main`, après accord |
+
 ## Skills du projet
 
 | Travail | Skill |

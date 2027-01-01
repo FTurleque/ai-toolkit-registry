@@ -315,6 +315,33 @@ class Campaign(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.go()
 
+    def test_campaign_size_is_bounded(self):
+        self.plan["approved"] = False
+        for rank in range(10):
+            name = f"extra-{rank}"
+            self.group.append({"id": name, "after": [], "locks": [name]})
+            self.folder(name).mkdir()
+            (self.folder(name) / "proposal.md").write_text("Example")
+            (self.folder(name) / "tasks.md").write_text("- [ ] task")
+        with self.assertRaises(ValueError):
+            self.go("plan")
+        self.plan["approved"] = True
+        self.assertEqual(len(self.go("plan")["tasks_total_open"]), 13)
+
+    def test_large_change_is_split_or_motivated(self):
+        self.plan["approved"] = False
+        (self.folder("storage") / "tasks.md").write_text("- [x] done\n" + "- [ ] task\n" * 15)
+        self.go("plan")
+        (self.folder("storage") / "tasks.md").write_text("- [ ] task\n" * 16)
+        with self.assertRaisesRegex(ValueError, "storage \\(16\\)"):
+            self.go("plan")
+        for empty in (" ", "", None, False, 0, ["raison"]):
+            self.group[0]["indivisible"] = empty
+            with self.subTest(empty=empty), self.assertRaises(ValueError):
+                self.go("plan")
+        self.group[0]["indivisible"] = "migration en une seule transaction"
+        self.go("plan")
+
     def test_archived_change(self):
         self.finish("storage")
         archive = self.folder("archive")
