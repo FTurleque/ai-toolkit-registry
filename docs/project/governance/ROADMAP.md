@@ -176,6 +176,7 @@ Les étapes livrées sont repliées : un clic sur leur titre les ouvre.
 
 | Date | Résultat |
 |---|---|
+| 2 janvier 2027 | FURY 0.8.1 |
 | 2 janvier 2027 | FURY 0.8.0 |
 | 27 décembre 2026 | FURY 0.7.1 |
 | 19 décembre 2026 | Première version de FURY |

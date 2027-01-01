@@ -2,7 +2,7 @@ kind: plugin
 name: fury
 displayName: FURY
 description: Prépare des sprints OpenSpec, les développe, documente et sécurise, les livre en une PR et essaie les releases.
-version: 0.8.0
+version: 0.8.1
 status: experimental
 category: development
 tags: [openspec, planning, automation]

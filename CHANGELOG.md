@@ -27,6 +27,10 @@ L'arborescence cible admet `project/sprints/`, `project/history/`, `developer/sp
 
 `check_docs.py` avertit d'une feuille de route absente, en double ou hors format. Un `README.md` dans le registre d'ADR n'est plus une erreur.
 
+### Corrigé — FURY 0.8.1, message d'entrée invalide du Bac à sable
+
+`sandbox.ps1` écrit ses messages d'entrée invalide dans le flux de sortie, ce que demande l'analyse SonarCloud.
+
 ### Ajouté — FURY 0.8.0, documentation, sécurité, releases et actions de l'utilisateur
 
 Deux agents : `fury:documenter` met la documentation au niveau de chaque change avant sa relecture, puis vérifie toute la campagne ; `fury:security` relit les changes sensibles et le diff entier avant le push. Trois commandes : `/fury:actions` fait faire à l'utilisateur, une par une, ce qui reste à sa charge ; `/fury:release` essaie le paquet dans le Bac à sable Windows avant de le publier, puis le paquet publié ; `/fury:security` audite l'application.
