@@ -1,12 +1,12 @@
 kind: plugin
 name: fury
 displayName: FURY
-description: Prépare des sprints OpenSpec en une séance, puis les développe et les livre en une seule pull request, sans autre question.
-version: 0.7.1
+description: Prépare des sprints OpenSpec, les développe, documente et sécurise, les livre en une PR et essaie les releases.
+version: 0.8.0
 status: experimental
 category: development
 tags: [openspec, planning, automation]
 compatibility: [claude-code]
-requires: ["python>=3.10", "git", "GitHub CLI (gh) authentifiée", "OpenSpec"]
+requires: ["python>=3.10", "git", "GitHub CLI (gh) authentifiée", "OpenSpec", "Bac à sable Windows pour /fury:release"]
 authors: [Fabrice Turleque]
 license: MIT

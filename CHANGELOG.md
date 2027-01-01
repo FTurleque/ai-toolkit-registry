@@ -27,6 +27,14 @@ L'arborescence cible admet `project/sprints/`, `project/history/`, `developer/sp
 
 `check_docs.py` avertit d'une feuille de route absente, en double ou hors format. Un `README.md` dans le registre d'ADR n'est plus une erreur.
 
+### Ajouté — FURY 0.8.0, documentation, sécurité, releases et actions de l'utilisateur
+
+Deux agents : `fury:documenter` met la documentation au niveau de chaque change avant sa relecture, puis vérifie toute la campagne ; `fury:security` relit les changes sensibles et le diff entier avant le push. Trois commandes : `/fury:actions` fait faire à l'utilisateur, une par une, ce qui reste à sa charge ; `/fury:release` essaie le paquet dans le Bac à sable Windows avant de le publier, puis le paquet publié ; `/fury:security` audite l'application.
+
+Le ménage suit chaque pull request fusionnée. En fin de campagne, le cache de build inutilisé est purgé et le disque Docker compacté quand rien d'autre ne tourne. Une campagne se relance seule après une limite d'usage.
+
+Moteur : `plan` refuse, sur un plan non approuvé, plus de douze changes ou un change de plus de quinze tâches ouvertes sans `indivisible`. Une campagne approuvée se reprend sans modification.
+
 ### Corrigé — FURY 0.7.1, ressources Docker libérées
 
 Chaque agent retire les conteneurs, volumes, réseaux et images d'essai qu'il a créés, même après un échec. Celles dont l'agent choisit le nom portent le préfixe `fury-<dépôt>-<campagne>-` : le pilote le cherche après chaque change et en fin de campagne. L'accord sur le plan couvre ce retrait. La préparation inscrit dans la fiche du dépôt comment arrêter chaque ressource sans rien laisser.

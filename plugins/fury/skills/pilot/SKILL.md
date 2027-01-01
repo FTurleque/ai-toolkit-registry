@@ -40,7 +40,7 @@ Ne jamais interpoler dans une commande un argument non vérifié. Le résultat d
 | `worktrees` | Nom du worktree de chaque change prêt |
 | `left_out` | Changes écartés de la campagne, avec ceux qui en dépendent |
 | `reviewers` | Relecteurs enregistrés de chaque change intégré |
-| `to_deliver` à true | Tous les changes sont intégrés ou écartés : finir les corrections hors plan et la fiche, puis livrer (étape 3) |
+| `to_deliver` à true | Tous les changes sont intégrés ou écartés : finir les corrections hors plan, la fiche et la revue d’ensemble, puis livrer (étape 3) |
 | `delivered` à true | La pull request est fusionnée : terminer (étape 4) |
 | `ready` vide et `delivery` à `local` | Tout est intégré ou écarté : terminer (étape 4) |
 
@@ -60,6 +60,8 @@ Son dossier OpenSpec reste actif pour une prochaine campagne. Grouper les blocag
 
 Ne proposer ni session ni carte de tâche : après une attente, l’application n’en démarre aucune sans l’utilisateur. Ne pas proposer d’archiver la session du pilote.
 
+**Reprise après une limite d’usage.** Une limite d’usage arrête la session sans rien pour la relancer. Au début, si l’outil CronCreate existe et qu’aucune tâche de reprise n’existe (`CronList`), créer une tâche récurrente, `23 * * * *`, avec la consigne : « Reprise FURY de `<manifeste>` : si un agent ou une commande en arrière-plan tourne, terminer le tour sans rien faire ; sinon relire `${CLAUDE_PLUGIN_ROOT}/skills/pilot/SKILL.md` et relancer `resume`. Si la campagne est livrée et nettoyée, supprimer cette tâche avec CronDelete. » La supprimer au compte rendu. Elle disparaît avec la session.
+
 **Dire ce qui est en cours.** Avant de terminer un tour sur une attente, écrire en une ou deux lignes ce qui tourne, depuis quand, la durée habituelle si elle est connue, ce qui réveillera la session, et l’avancement (changes intégrés sur le total). L’utilisateur n’a pas à deviner s’il doit relancer. Vérifier d’abord qu’un agent ou une commande en arrière-plan est bien en cours : sinon, rien ne réveillera la session, et il faut poursuivre.
 
 **Réponses aux questions du compte rendu.** Une réponse de l’utilisateur vaut accord pour l’appliquer et la livrer : ne pas lui demander ensuite s’il faut committer, pousser ou ouvrir la pull request. Attendre toutes les réponses et les appliquer ensemble :
@@ -78,7 +80,7 @@ Dans un manifeste existant, ne rien modifier : le moteur refuse un plan qui a ch
 
 **ADR.** `authorized_files` liste les seuls ADR que l’accord permet de modifier, avec l’effet décrit dans `decisions`. Avant de confier le premier change, vérifier sur la branche de campagne que chaque ADR accepté par l’utilisateur y est appliqué : la préparation a pu s’interrompre juste après l’accord. Appliquer d’abord ceux qui manquent, un commit par ADR, en citant la réponse inscrite dans `decisions`. Un ADR absent de la liste ne se modifie pas : suspendre le change qui le demande. Si le manifeste n’a pas ce champ, il vient de FURY 0.6.0 : suivre `decisions` pour savoir quels ADR modifier, et ne suspendre aucun change pour cette seule absence.
 
-Rester hors de l’accord dans tous les cas : tag, release, publication, réglage du dépôt absent de `decisions`, suppression d’une ressource Docker que la campagne n’a pas créée, contournement d’un contrôle.
+Rester hors de l’accord d’une campagne dans tous les cas : tag, release, publication, qui passent par `/fury:release`, réglage du dépôt absent de `decisions`, suppression d’une ressource Docker que la campagne n’a pas créée, contournement d’un contrôle.
 
 **Docker.** Ce que la campagne crée, elle le retire dès que son utilisateur a fini, même après un échec, et rien d’autre : d’autres sessions et d’autres projets partagent le même moteur.
 
@@ -91,6 +93,21 @@ Rester hors de l’accord dans tous les cas : tag, release, publication, réglag
 - *Retrait* : chaque ressource par son nom, avec les commandes de la section « Libérer Docker » de `${CLAUDE_PLUGIN_ROOT}/agents/developer.md`, que le pilote suit aussi pour ses propres contrôles. Si une règle ou un hook demande une confirmation, ne pas lancer la commande ni l’écrire autrement : la donner dans le compte rendu.
 - *Ressource à nom fixe*, comme la base de test qu’un script du projet nomme lui-même : le change qui en tient le verrou la démarre et la retire, avec la preuve décrite dans « Libérer Docker ». Le pilote suit la même règle pour une suite complète : il ne la démarre que si aucun change en cours n’en tient le verrou, et ne confie aucun change qui le tient avant de l’avoir retirée. Un volume `…-preuve` trouvé par la recherche désigne un conteneur de la campagne : comparer les identifiants avant de le retirer.
 - *Ressource occupée par une autre session* : ne pas y toucher et avancer sur le reste. Dès qu’elle est libre, faire relancer par le même agent le contrôle qu’il a rendu non exécuté. Si elle ne se libère pas et que rien d’autre n’avance, laisser ce contrôle à la CI en le disant dans la pull request, quand elle le lance ; sinon, suspendre le change.
+
+## Disque Docker
+
+En fin de campagne seulement, une fois les ressources de la campagne retirées, si `decisions` le permet :
+
+1. Retirer les images téléchargées pour la campagne : nommées par un Dockerfile, un fichier Compose ou une commande de ses rapports, absentes avant elle et qu’aucun conteneur n’utilise, par leur nom et sans `--force`. Signaler les autres images apparues, sans les retirer : le moteur Docker est partagé.
+2. `docker builder prune --force` : le cache de build inutilisé, qui se reconstruit. Aucun autre `prune`.
+3. Si le skill docker-cleanup est installé, lancer son script, sous la forme `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$HOME/.claude/skills/docker-cleanup/resources/docker-cleanup.ps1" -Action Report -Json`. Compacter seulement si **toutes** ces conditions sont vérifiées, et aucune n’est supposée :
+   - `CompactableEstimate` atteint 5 Go ;
+   - la liste des sessions est lisible (`list_sessions`) et aucune autre session n’est au travail ou en attente ;
+   - aucun conteneur `fury-` d’une autre campagne ;
+   - aucun conteneur en cours n’a `AutoRemove` à true : `docker ps -q | xargs -r docker inspect --format '{{.Name}} {{.HostConfig.AutoRemove}}'`. L’arrêt de Docker détruirait un tel conteneur et ses volumes sans nom ;
+   - aucune distribution WSL active hormis `docker-desktop` (`wsl -l --running`).
+4. Le compactage arrête Docker Desktop et ses conteneurs, et demande les droits administrateur : noter avant `docker ps --format '{{.Names}}'`, lancer le script avec `-Action Compact` en arrière-plan, puis vérifier que chaque conteneur noté est reparti et relancer avec `docker start` ceux qui ne le sont pas.
+5. Sans le skill, si une condition manque ou ne peut pas être vérifiée, ou si la demande administrateur reste sans réponse : ajouter une action avec la commande exacte, et vérifier que Docker et les conteneurs tournent toujours.
 
 ## 1. Réaliser les changes prêts
 
@@ -115,8 +132,10 @@ Points d’attention : <migration, contrat partagé, piège de la fiche>
 
 Un change à la fois, dans le worktree de campagne :
 
+0. **Documenter.** Dès que l’auteur rend son travail, lancer un agent `fury:documenter` sur le worktree du change, avec la plage `<point de départ>..<tête du change>`, le dossier OpenSpec, les ADR à modifier et les effets annoncés par l’auteur. La relecture attend ses commits, pour couvrir le code et la documentation.
 1. **Faire relire** le diff par un autre agent que son auteur, pour chaque change, documentation comprise. Ce que le pilote lit lui-même ne remplace pas cette relecture.
    - *Qui* : le relecteur que la fiche associe aux fichiers touchés, et le second quand elle le demande. Sans fiche, celui des agents du projet dont la description couvre ces fichiers, à condition qu’il dispose de Bash et ne modifie rien. Sinon, ou si l’agent n’est pas disponible dans la session, `fury:reviewer`. Deux relecteurs au plus par change.
+   - *Sécurité* : un change qui touche un accès ou un droit, une entrée venue de l’extérieur, un processus ou un shell, un chemin, un secret, du chiffrement, une désérialisation, du SQL, une dépendance, un workflow, un hook, une image Docker ou l’installeur a le relecteur de sécurité de la fiche, sinon `fury:security`, avec la consigne « relire un diff ». Dans le doute, le lui confier. Il compte parmi les deux relecteurs.
    - *Consigne* : le chemin absolu du worktree du change, la plage exacte `<point de départ>..<tête du change>`, dont le départ est le `git merge-base` de l’étape 1, le dossier OpenSpec, les ADR applicables et le compte rendu de l’auteur, donné comme non vérifié. La plage compte : beaucoup de relecteurs comparent par défaut à la branche par défaut, et liraient toute la campagne. Un relecteur du projet ne connaît pas FURY. Lui dire aussi : lire `docs/project/fury.md`, ne modifier aucun fichier, ne lancer aucune commande soumise à confirmation mais la signaler, ne pas lancer de build ni utiliser les ressources réservées par un autre agent, donner le préfixe Docker du change à ce que ses tests créent, le retirer et le dire, et vérifier que chaque scénario des spécifications a un test qui le prouve. Avec deux relecteurs, confier cette dernière vérification à un seul.
    - *Pendant ce temps* : lancer la relecture en arrière-plan, intégrer ou confier d’autres changes.
    - *Suite* : trier les constats sans attendre de consigne, en vérifiant chacun dans le code. Renvoyer à l’auteur les défauts réels, en une fois, puis faire vérifier les corrections par le même relecteur. Si l’auteur n’est plus joignable, confier les corrections à un nouvel agent `fury:developer`. Trois allers-retours au plus. Suspendre ensuite le change seulement s’il reste un défaut bloquant ou important que le pilote confirme ; les points mineurs vont dans le compte rendu. Noter les fausses alertes avec leur raison.
@@ -142,6 +161,13 @@ python "${CLAUDE_PLUGIN_ROOT}/fury.py" accept <manifeste> <change> --reviewer <a
 
 **Fiche du dépôt.** Avant la dernière suite complète, si `follow_ups` est à true et si la fiche existe, reporter dans `docs/project/fury.md` ce que la campagne a appris et qui resservira : piège rencontré par un agent, durée d’un contrôle, commande qui a demandé une confirmation. Une ligne par point, vérifiée, sans récit. Retirer ce qui est devenu faux, garder la fiche sur une page et la committer. Sans fiche, la campagne vient de FURY 0.6 : ne pas en créer.
 
+**Revue d’ensemble.** Avant la dernière suite complète, une fois tous les changes intégrés ou écartés, lancer en même temps sur `origin/<branche par défaut>..HEAD` du worktree de campagne :
+
+- `fury:security`, consigne « relire un diff » : corriger chaque constat Critique, Élevé ou Moyen que la campagne introduit, dans un commit distinct relu par le même agent. Un défaut qui résiste à trois corrections se traite comme au point 6 de l’étape 3 : annuler son change si aucun autre n’en dépend, sinon s’arrêter, « Pas terminé ». Rien ne part tant qu’il en reste un ;
+- `fury:documenter`, consigne « la campagne entière » : ses commits rejoignent la branche.
+
+Un défaut de sécurité qui existait avant la campagne ne va ni dans un commit, ni dans la pull request, ni dans le manifeste, le dépôt pouvant être public : l’écrire dans `docs/rapport-securite/<AAAAMMJJ-HHMMSS>.md` du dossier principal, créé avec un `.gitignore` contenant `*`, et ajouter une action « lire ce rapport » sans détail.
+
 **Suite complète.** Lancer sur la branche de campagne tous les contrôles de la CI qui peuvent tourner sur le poste, en arrière-plan, à la fin de chaque sprint et avant la livraison ; une seule fois si les deux moments se suivent. Pendant ce temps, ne rien écrire dans le worktree de campagne, y compris le tableau : relire le travail des agents en cours. Un échec se corrige dans un commit distinct, avant d’intégrer le change suivant.
 
 ## 3. Livrer la campagne
@@ -151,7 +177,7 @@ Quand `to_deliver` est à true. Chaque push sur une pull request relance toute l
 1. **Reprise.** Si une pull request de la branche existe déjà (`gh pr list --head <branche> --state all`), ne pas en ouvrir une autre. Ouverte, reprendre au point 5. Fusionnée, passer au point 7. Fermée sans fusion, s’arrêter et le signaler.
 2. **Solder la branche sur le poste.**
    - Si aucun change n’est intégré, ne rien pousser : appeler `deliver`, puis terminer (étape 4) en gardant la branche et le worktree de campagne.
-   - Finir dans cet ordre, avant la suite complète : les corrections hors plan, relues et committées, puis la fiche, committée.
+   - Finir dans cet ordre, avant la suite complète : les corrections hors plan, relues et committées, puis la fiche, committée, puis la « Revue d’ensemble » de sécurité et de documentation, corrections comprises. Aucun push sans cette revue sur la tête de la branche : après une reprise sans preuve qu’elle a eu lieu, la refaire.
    - Vérifier que `git status` est vide dans le worktree de campagne, tableaux de suivi compris.
    - Vérifier que chaque change intégré est archivé et qu’aucun ne reste actif.
    - *Laisser passer les pull requests des autres sessions qui vont fusionner seules* : celles où la fusion automatique est active (`gh pr list --state open --json number,autoMergeRequest,headRefName`). Lancer en arrière-plan `gh pr checks <n> --watch` sur chacune et reprendre à la fin : fusionnée, continuer ; en échec, ne pas l’attendre. Ne pas attendre une pull request sans fusion automatique.
@@ -164,7 +190,12 @@ Quand `to_deliver` est à true. Chaque push sur une pull request relance toute l
    - relire l’état de la pull request (`get_status`) : `auto_fix` et `auto_merge` y sont à vrai. Sinon, rappeler le réglage manquant.
 
    Si le dépôt ne permet pas la fusion automatique ou n’exige aucun contrôle, fusionner au point 5. Si les permissions de Claude Code la refusent, ne pas fusionner par un autre moyen : le signaler avec la règle à autoriser.
-5. **Attendre la fusion.** Une CI verte ou une fusion ne réveille pas la session. Quand les contrôles sont apparus, lancer en arrière-plan une seule commande, `gh pr checks <n> --watch`, qui rend la main quand tous les contrôles sont finis, et reprendre à sa fin.
+5. **Attendre la fusion.** Une CI verte ou une fusion ne réveille pas la session. Quand les contrôles sont apparus, lancer en arrière-plan une seule commande, qui rend la main à la fusion, à la fermeture ou à l’échec des contrôles, et reprendre à sa fin :
+
+   ```sh
+   gh pr checks <n> --watch && for i in $(seq 60); do [ "$(gh pr view <n> --json state --jq .state)" = OPEN ] || break; sleep 60; done; gh pr view <n> --json state,mergedAt
+   ```
+
    - *Vert, fusion automatique active* : GitHub fusionne. Vérifier l’état `MERGED`.
    - *Vert, sans fusion automatique possible* : `gh pr merge <n> --<méthode> --match-head-commit <sha>` sur le dernier commit vérifié.
    - *Branche en retard et exigée à jour* : y fusionner la branche par défaut, résoudre les conflits, rejouer les contrôles touchés, pousser une fois et attendre de nouveau. Ne pas mettre la branche à jour tant que GitHub ne l’exige pas.
@@ -179,6 +210,24 @@ python "${CLAUDE_PLUGIN_ROOT}/fury.py" deliver <manifeste>
 ```
 
 Une campagne a **une seule pull request**, quel que soit le motif d’en vouloir une autre : preuve disponible après la fusion, correction tardive, change débloqué. Ce qui apparaît après la fusion va dans le compte rendu.
+
+## Après chaque fusion
+
+Cela vaut pour **toute** pull request que la session ouvre ou suit, celle de la campagne comme celle des réponses, d’une correction, de la documentation ou d’une release. Dès qu’elle est ouverte, attendre sa fin avec la commande du point 5 de l’étape 3. Dès qu’elle est fusionnée, sans attendre qu’on le demande. Pour la pull request **de la campagne**, ce ménage est celui de l’étape 4, après `deliver` et la copie des rapports locaux, et non la liste qui suit :
+
+1. `git fetch --prune`, puis mettre à jour la branche par défaut locale, `main` ou `master`, comme au point 1 de l’étape 4 ;
+2. supprimer sa branche distante si GitHub ne l’a pas fait, son worktree et sa branche locale ;
+3. vérifier avec `git status -sb`, `git worktree list` et `git branch` qu’il n’en reste rien.
+
+Un ménage impossible, par exemple un dossier principal avec des modifications d’une autre session, se dit et devient une action.
+
+## Actions de l’utilisateur
+
+Ce que seul l’utilisateur peut faire va dans `docs/project/actions.md` du **dossier principal**, au format de `${CLAUDE_PLUGIN_ROOT}/examples/actions.md` : essai à la main, écran à regarder, relecture humaine, secret à poser, commande réservée, décision, release à lancer, change écarté à débloquer. Ce fichier n’est pas versionné. **Au début du travail, l’utilisateur encore devant l’écran** (préparation, release, audit, ou reprise), et avant la première écriture : si `git check-ignore -q docs/project/actions.md` échoue, ajouter la ligne `docs/project/actions.md` au fichier `info/exclude` du dossier que donne `git rev-parse --git-common-dir`, puis revérifier. Si cette écriture est refusée, donner les actions dans le compte rendu sans créer le fichier. S’il est déjà suivi par Git, ne pas l’exclure et le signaler.
+
+- **N’y inscrire que ce que FURY ne peut pas faire.** Ce qu’une commande, un test ou le Bac à sable peut prouver, le faire.
+- Chaque action a un numéro, un titre qui commence par un verbe, une durée estimée, pourquoi, ce qu’elle bloque, des étapes numérotées avec commandes et chemins exacts, et un résultat observable. Sans étapes, elle n’est pas écrite.
+- Ne pas redoubler une action ouverte. Cocher celle qu’une preuve montre faite.
 
 ## 4. Terminer
 
@@ -195,6 +244,8 @@ Avec `delivery` à `local`, ou si rien n’a été poussé, ne supprimer ni la b
 2. **Changes.** Vérifier sur `origin/<branche par défaut>` que chaque change livré est archivé et qu’aucun ne reste actif en double. Nommer ceux que la campagne laisse actifs : écartés ou exclus du plan.
 3. **Vérifications d’après fusion.** Faire celles inscrites sous « À vérifier » et noter leur résultat.
 4. **Branches et worktrees.** Copier dans le dossier principal les rapports locaux du superviseur. Vérifier que la tête de la branche de campagne est le dernier commit de la pull request fusionnée, puis supprimer la branche distante si GitHub ne l’a pas fait (`git push origin --delete <branche>`), le worktree et la branche locale. Après une fusion squash, `git branch -D`, une fois la fusion vérifiée. Supprimer aussi les worktrees de changes restants. Garder la branche de chaque change écarté ou annulé et la nommer dans le compte rendu. Ne pas toucher aux branches et worktrees des autres sessions. Si la session travaille dans un de ces worktrees, la déplacer d’abord dans le dossier principal avec `change_directory`. Si une suppression reste impossible, donner la commande dans le compte rendu.
-5. **Docker.** Si la campagne s’en est servie, chercher ses ressources avec la forme bornée du paragraphe « Docker », images comprises, et retirer chacune par son nom, dans les limites de l’accord. Retirer aussi les ressources à nom fixe que désigne une preuve restante, identifiant vérifié. Aucun `docker … prune` : le cache de build et les images de base servent aux autres projets. Donner dans le compte rendu ce qui reste, avec la raison, et la place que prend le cache (`docker system df`). Ce point s’applique aussi avec `delivery` à `local`.
+5. **Docker.** Si la campagne s’en est servie, chercher ses ressources avec la forme bornée du paragraphe « Docker », images comprises, et retirer chacune par son nom, dans les limites de l’accord. Retirer aussi les ressources à nom fixe que désigne une preuve restante, identifiant vérifié. Puis rendre l’espace à Windows (« Disque Docker »). Donner dans le compte rendu ce qui reste, avec la raison, et la place gagnée. Ce point s’applique aussi avec `delivery` à `local`.
 6. **Sessions liées.** Dans l’application de bureau, lister les sessions liées (`list_sessions` avec `linked` à vrai). Cette liste contient aussi la session qui a lancé celle du pilote et ses autres sessions : retenir seulement celles dont `startedBy` désigne la session du pilote. Archiver avec `archive_session` celles qui sont à l’arrêt, sans pull request ouverte, et dont le travail est fusionné ou sans modification à garder. Ne jamais archiver la session du pilote, celle qui l’a lancée, une session au travail ou une session qui attend une réponse.
-7. **Compte rendu.** Commencer par « Terminé » ou « Pas terminé » : la pull request et son commit de fusion, le commit et le relecteur de chaque change (« non enregistré » pour un change intégré avec FURY 0.6), les défauts que les relectures ont fait corriger, les corrections hors plan, les contrôles exécutés et non exécutés, les vérifications faites après la fusion, l’état de Docker si la campagne s’en est servie, puis en une fois les changes écartés, les blocages et les corrections non traitées, chacun avec une recommandation. Poser les choix qui restent dans un seul bloc interactif, en disant que les réponses seront appliquées et livrées ensemble, dans une pull request à part, sans autre demande.
+7. **Compte rendu.** Supprimer la tâche de reprise (`CronDelete`). Commencer par « Terminé » ou « Pas terminé » : la pull request et son commit de fusion, le commit et le relecteur de chaque change (« non enregistré » pour un change intégré avec FURY 0.6), les défauts que les relectures ont fait corriger, les corrections hors plan, les contrôles exécutés et non exécutés, les vérifications faites après la fusion, l’état de Docker si la campagne s’en est servie, puis en une fois les changes écartés, les blocages et les corrections non traitées, chacun avec une recommandation. Poser les choix qui restent dans un seul bloc interactif, en disant que les réponses seront appliquées et livrées ensemble, dans une pull request à part, sans autre demande.
+
+   Finir par **« Ce qu’il te reste à faire »** : les actions ouvertes, numérotées, chacune avec son titre, sa durée et ce qu’elle bloque, puis le lien vers `docs/project/actions.md` et la commande `/fury:actions`. Sans action, écrire « Rien à faire de ton côté ». Envoyer une notification si l’outil PushNotification existe.
