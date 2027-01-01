@@ -24,7 +24,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 function Stop-Invalid([string]$Message) {
-    Write-Host $Message
+    Write-Output $Message
     exit 2
 }
 
